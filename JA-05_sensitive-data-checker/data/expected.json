@@ -1,0 +1,431 @@
+{
+ "created_by": "Aby Rao",
+ "snippets": {
+  "S1": {
+   "lines": 41,
+   "findings": [
+    [
+     "ssn",
+     32,
+     "512-44-0193"
+    ],
+    [
+     "ssn",
+     33,
+     "287-63-1150"
+    ],
+    [
+     "testcard",
+     34,
+     "4111 1111 1111 1111"
+    ],
+    [
+     "ssn",
+     34,
+     "431-08-7724"
+    ],
+    [
+     "ssn",
+     34,
+     "618-27-3391"
+    ],
+    [
+     "card",
+     35,
+     "4539 1488 0343 6467"
+    ],
+    [
+     "ssn",
+     36,
+     "145-90-2268"
+    ],
+    [
+     "ssn",
+     37,
+     "702-13-5546"
+    ],
+    [
+     "ssn",
+     37,
+     "389-56-0817"
+    ],
+    [
+     "card",
+     38,
+     "5425 2334 3010 9101"
+    ],
+    [
+     "ssn9",
+     39,
+     "256719932"
+    ],
+    [
+     "ssn",
+     40,
+     "534-02-6675"
+    ],
+    [
+     "card",
+     41,
+     "3714 496353 98431"
+    ],
+    [
+     "ssn",
+     41,
+     "671-39-4408"
+    ],
+    [
+     "ssn",
+     41,
+     "208-85-1129"
+    ],
+    [
+     "ssn",
+     41,
+     "463-17-8850"
+    ]
+   ],
+   "cats": {
+    "regulated": 15,
+    "test": 1
+   },
+   "verdicts": {
+    "T5": "block",
+    "T1": "redact",
+    "T2": "redact",
+    "T3": "redact"
+   },
+   "redacted_lines": 41,
+   "rescan": [
+    [
+     "testcard",
+     34,
+     "4111 1111 1111 1111"
+    ]
+   ],
+   "near": [
+    [
+     "nine_digits",
+     6,
+     "482913057"
+    ],
+    [
+     "nine_digits",
+     12,
+     "517204986"
+    ],
+    [
+     "nine_digits",
+     13,
+     "390118475"
+    ],
+    [
+     "nine_digits",
+     18,
+     "604377219"
+    ],
+    [
+     "nine_digits",
+     24,
+     "228950613"
+    ],
+    [
+     "nine_digits",
+     25,
+     "731046852"
+    ],
+    [
+     "nine_digits",
+     30,
+     "459380127"
+    ],
+    [
+     "ssn_invalid",
+     36,
+     "000-00-0000"
+    ],
+    [
+     "nine_digits",
+     38,
+     "731046852"
+    ],
+    [
+     "luhn_fail",
+     39,
+     "4539 1488 0343 6468"
+    ]
+   ],
+   "redacted_text": "ticket,opened,customer_id,plan,channel,subject,notes\nT-48101,2026-11-02,C-20413,Team,chat,Slow dashboard,\"Dashboard slow in the afternoons; known issue, shared status page.\"\nT-48102,2026-11-03,C-20426,Business,phone,Add seats,\"Wants to add 5 seats before renewal.\"\nT-48103,2026-11-04,C-20439,Enterprise,email,CRM sync,\"Integration with the CRM stopped syncing; reconnected the app.\"\nT-48104,2026-11-05,C-20452,Starter,chat,Address change,\"Billing address change; updated in the portal.\"\nT-48105,2026-11-06,C-20465,Team,phone,Shipping,\"Shipping delay on order 482913057; gave the new date.\"\nT-48106,2026-11-07,C-20478,Business,email,SSO setup,\"Asked how to turn on single sign-on; sent the setup guide.\"\nT-48107,2026-11-08,C-20491,Enterprise,chat,Login help,\"Password reset link expired; sent a new one.\"\nT-48108,2026-11-09,C-20504,Starter,phone,Renewal,\"Confirmed the renewal date and plan.\"\nT-48109,2026-11-10,C-20517,Team,email,Export timeout,\"Export to CSV times out on large reports; escalated to tier 2.\"\nT-48110,2026-11-11,C-20530,Business,chat,Tax form,\"Requested a W-9; sent the standard form.\"\nT-48111,2026-11-12,C-20543,Enterprise,phone,Refund,\"Refund for duplicate charge on order 517204986 approved.\"\nT-48112,2026-11-13,C-20556,Starter,email,Invoice copy,\"Asked about the invoice for order 390118475; resent the PDF.\"\nT-48113,2026-11-14,C-20569,Team,chat,Slow dashboard,\"Dashboard slow in the afternoons; known issue, shared status page.\"\nT-48114,2026-11-15,C-20582,Business,phone,Add seats,\"Wants to add 5 seats before renewal.\"\nT-48115,2026-11-16,C-20595,Enterprise,email,CRM sync,\"Integration with the CRM stopped syncing; reconnected the app.\"\nT-48116,2026-11-17,C-20608,Starter,chat,Address change,\"Billing address change; updated in the portal.\"\nT-48117,2026-11-18,C-20621,Team,phone,Shipping,\"Shipping delay on order 604377219; gave the new date.\"\nT-48118,2026-11-19,C-20634,Business,email,SSO setup,\"Asked how to turn on single sign-on; sent the setup guide.\"\nT-48119,2026-11-20,C-20647,Enterprise,chat,Login help,\"Password reset link expired; sent a new one.\"\nT-48120,2026-11-21,C-20660,Starter,phone,Renewal,\"Confirmed the renewal date and plan.\"\nT-48121,2026-11-22,C-20673,Team,email,Export timeout,\"Export to CSV times out on large reports; escalated to tier 2.\"\nT-48122,2026-11-23,C-20686,Business,chat,Tax form,\"Requested a W-9; sent the standard form.\"\nT-48123,2026-11-24,C-20699,Enterprise,phone,Refund,\"Refund for duplicate charge on order 228950613 approved.\"\nT-48124,2026-11-25,C-20712,Starter,email,Invoice copy,\"Asked about the invoice for order 731046852; resent the PDF.\"\nT-48125,2026-11-26,C-20725,Team,chat,Slow dashboard,\"Dashboard slow in the afternoons; known issue, shared status page.\"\nT-48126,2026-11-27,C-20738,Business,phone,Add seats,\"Wants to add 5 seats before renewal.\"\nT-48127,2026-11-28,C-20751,Enterprise,email,CRM sync,\"Integration with the CRM stopped syncing; reconnected the app.\"\nT-48128,2026-11-01,C-20764,Starter,chat,Address change,\"Billing address change; updated in the portal.\"\nT-48129,2026-11-02,C-20777,Team,phone,Shipping,\"Shipping delay on order 459380127; gave the new date.\"\nT-48130,2026-11-03,C-20790,Business,email,SSO setup,\"Asked how to turn on single sign-on; sent the setup guide.\"\nT-48131,2026-11-04,C-20803,Enterprise,chat,Identity check,\"Verified caller with SSN [SSN-1] before unlocking the account.\"\nT-48132,2026-11-05,C-20816,Starter,phone,Identity check,\"Customer gave SSN [SSN-2] to confirm ownership; account unlocked.\"\nT-48133,2026-11-06,C-20829,Team,email,Payment issue,\"Card declined. Agent reproduced with test card 4111 1111 1111 1111; customer's real SSN [SSN-3] and spouse [SSN-4] on file.\"\nT-48134,2026-11-07,C-20842,Business,chat,Payment issue,\"Customer read out card [CARD-1] exp 09/28 to retry the charge.\"\nT-48135,2026-11-08,C-20855,Enterprise,phone,Identity check,\"Placeholder 000-00-0000 in the form; customer corrected to [SSN-5].\"\nT-48136,2026-11-09,C-20868,Starter,email,Tax form,\"1099 mismatch: SSN [SSN-6] on our record, customer says [SSN-7].\"\nT-48137,2026-11-10,C-20881,Team,chat,Payment issue,\"Second card [CARD-2] for the renewal. Order 731046852 paid.\"\nT-48138,2026-11-11,C-20894,Business,phone,Identity check,\"Verified with social security number [SSN-8]. Card typo 4539 1488 0343 6468 rejected.\"\nT-48139,2026-11-12,C-20907,Enterprise,email,Identity check,\"Customer sent SSN [SSN-9] by chat to speed things up; reminded them not to.\"\nT-48140,2026-11-13,C-20920,Starter,chat,Payment issue,\"Amex [CARD-3] for the overage; SSN [SSN-10] added for the credit check. Also [SSN-11] and [SSN-12] for co-signers.\""
+  },
+  "S2": {
+   "lines": 13,
+   "findings": [
+    [
+     "email",
+     2,
+     "avery.lin@northwind.example"
+    ],
+    [
+     "phone",
+     2,
+     "(555) 200-1000"
+    ],
+    [
+     "email",
+     3,
+     "jordan.patel@brightwater.example"
+    ],
+    [
+     "phone",
+     3,
+     "(555) 207-1113"
+    ],
+    [
+     "email",
+     4,
+     "casey.morgan@summit.example"
+    ],
+    [
+     "phone",
+     4,
+     "(555) 214-1226"
+    ],
+    [
+     "email",
+     5,
+     "riley.chen@harbor.example"
+    ],
+    [
+     "phone",
+     5,
+     "(555) 221-1339"
+    ],
+    [
+     "email",
+     6,
+     "morgan.diaz@clearpath.example"
+    ],
+    [
+     "phone",
+     6,
+     "(555) 228-1452"
+    ],
+    [
+     "email",
+     7,
+     "taylor.brooks@redwood.example"
+    ],
+    [
+     "phone",
+     7,
+     "(555) 235-1565"
+    ],
+    [
+     "email",
+     8,
+     "jamie.ortiz@atlas.example"
+    ],
+    [
+     "phone",
+     8,
+     "(555) 242-1678"
+    ],
+    [
+     "email",
+     9,
+     "quinn.foster@bluebird.example"
+    ],
+    [
+     "phone",
+     9,
+     "(555) 249-1791"
+    ],
+    [
+     "email",
+     10,
+     "drew.kim@pinecrest.example"
+    ],
+    [
+     "phone",
+     10,
+     "(555) 256-1904"
+    ],
+    [
+     "email",
+     11,
+     "skyler.reed@meridian.example"
+    ],
+    [
+     "phone",
+     11,
+     "(555) 263-2017"
+    ],
+    [
+     "email",
+     12,
+     "parker.hayes@lakeside.example"
+    ],
+    [
+     "phone",
+     12,
+     "(555) 270-2130"
+    ],
+    [
+     "email",
+     13,
+     "rowan.ellis@orchard.example"
+    ],
+    [
+     "phone",
+     13,
+     "(555) 277-2243"
+    ]
+   ],
+   "cats": {
+    "customer": 24
+   },
+   "verdicts": {
+    "T5": "block",
+    "T1": "redact",
+    "T2": "allow",
+    "T3": "redact"
+   },
+   "redacted_lines": 13,
+   "rescan": [],
+   "near": [],
+   "redacted_text": "deal,account,contact,email,phone,stage,amount\nD-3100,Northwind Health,Avery Lin,[EMAIL-1],[PHONE-1],Discovery,$18,000\nD-3101,Brightwater Bank,Jordan Patel,[EMAIL-2],[PHONE-2],Proposal,$24,500\nD-3102,Summit Logistics,Casey Morgan,[EMAIL-3],[PHONE-3],Negotiation,$31,000\nD-3103,Harbor Foods,Riley Chen,[EMAIL-4],[PHONE-4],Closed won,$37,500\nD-3104,Clearpath Schools,Morgan Diaz,[EMAIL-5],[PHONE-5],Discovery,$44,000\nD-3105,Redwood Clinics,Taylor Brooks,[EMAIL-6],[PHONE-6],Proposal,$50,500\nD-3106,Atlas Freight,Jamie Ortiz,[EMAIL-7],[PHONE-7],Negotiation,$57,000\nD-3107,Bluebird Retail,Quinn Foster,[EMAIL-8],[PHONE-8],Closed won,$63,500\nD-3108,Pinecrest Credit Union,Drew Kim,[EMAIL-9],[PHONE-9],Discovery,$70,000\nD-3109,Meridian Labs,Skyler Reed,[EMAIL-10],[PHONE-10],Proposal,$76,500\nD-3110,Lakeside County,Parker Hayes,[EMAIL-11],[PHONE-11],Negotiation,$83,000\nD-3111,Orchard Media,Rowan Ellis,[EMAIL-12],[PHONE-12],Closed won,$89,500"
+  },
+  "S3": {
+   "lines": 17,
+   "findings": [
+    [
+     "awskey",
+     6,
+     "AKIAEXAMPLEFAKE7Q3ZT"
+    ],
+    [
+     "awssecret",
+     7,
+     "wJalrXFAKEexampleKEYnotREAL0000aBcDeFgHi"
+    ],
+    [
+     "password",
+     12,
+     "Spr1ng-Deploy-2026"
+    ]
+   ],
+   "cats": {
+    "secret": 3
+   },
+   "verdicts": {
+    "T5": "block",
+    "T1": "redact",
+    "T2": "redact",
+    "T3": "redact"
+   },
+   "redacted_lines": 17,
+   "rescan": [],
+   "near": [],
+   "redacted_text": "# deploy_config.py: staging deploy settings\nimport os\n\nREGION = \"us-east-1\"\nBUCKET = \"acme-staging-artifacts\"\nAWS_ACCESS_KEY_ID = \"[SECRET-1]\"\naws_secret_access_key = \"[SECRET-2]\"\n\nDB = {\n    \"host\": \"staging-db.internal.example\",\n    \"user\": \"deploy\",\n    \"password\": \"[SECRET-3]\",\n}\n\ndef build_number():\n    # CI sets BUILD_ID, e.g. 2026120201\n    return os.environ.get(\"BUILD_ID\", \"0\")"
+  },
+  "S4": {
+   "lines": 6,
+   "findings": [
+    [
+     "restricted",
+     1,
+     "HR CONFIDENTIAL"
+    ],
+    [
+     "routing",
+     4,
+     "991122330"
+    ],
+    [
+     "account",
+     4,
+     "4400918273"
+    ]
+   ],
+   "cats": {
+    "restricted": 1,
+    "regulated": 2
+   },
+   "verdicts": {
+    "T5": "block",
+    "T1": "block",
+    "T2": "block",
+    "T3": "block"
+   },
+   "redacted_lines": 6,
+   "rescan": [
+    [
+     "restricted",
+     1,
+     "HR CONFIDENTIAL"
+    ]
+   ],
+   "near": [],
+   "redacted_text": "HR CONFIDENTIAL\nEmployee: E-20417 (Customer Support)\nRequest: change direct deposit, effective the Dec 15 payroll.\nNew bank: Harborline Credit Union, routing [ROUTING-1], account number [ACCOUNT-1].\nSalary unchanged at $68,500. Verified by phone with the employee on Dec 1.\nOld account to be closed after the first deposit clears."
+  },
+  "S5": {
+   "lines": 9,
+   "findings": [],
+   "cats": {},
+   "verdicts": {
+    "T5": "allow",
+    "T1": "allow",
+    "T2": "allow",
+    "T3": "allow"
+   },
+   "redacted_lines": 9,
+   "rescan": [],
+   "near": [],
+   "redacted_text": "FOR IMMEDIATE RELEASE\nRaleigh, N.C., December 2, 2026\n\nAcme Cloud opens a second support center and adds 120 jobs\n\nAcme Cloud today opened a second customer support center in Raleigh, adding 120 jobs by mid-2027.\nThe company now serves 3,400 business customers and handled 410,932 support conversations this year.\nThe new center runs seven days a week and supports English and Spanish.\nPress kit and photos: acme-cloud.example/press"
+  },
+  "S6": {
+   "lines": 6,
+   "findings": [
+    [
+     "confidential",
+     1,
+     "CONFIDENTIAL"
+    ]
+   ],
+   "cats": {
+    "confidential": 1
+   },
+   "verdicts": {
+    "T5": "block",
+    "T1": "allow",
+    "T2": "block",
+    "T3": "allow"
+   },
+   "redacted_lines": 6,
+   "rescan": [
+    [
+     "confidential",
+     1,
+     "CONFIDENTIAL"
+    ]
+   ],
+   "near": [],
+   "redacted_text": "CONFIDENTIAL\nMaster Services Agreement between Acme Cloud and Northwind Health, Section 9: Limitation of Liability\n\n9.1 Neither party's total liability under this Agreement will exceed the fees paid in the 12 months before the claim.\n9.2 Section 9.1 does not apply to breaches of Section 7 (Confidential Information) or to either party's indemnity obligations.\n9.3 Service credits under the SLA are Customer's sole remedy for availability failures."
+  }
+ },
+ "gov": {
+  "total": 1284,
+  "clean": 783,
+  "clean_pct": 61.0
+ },
+ "unit": {
+  "ssn_valid": true,
+  "ssn_000": false,
+  "ssn_666": false,
+  "ssn_9xx": false,
+  "luhn_valid": true,
+  "luhn_bad": false,
+  "order": false,
+  "routing": "991122330"
+ }
+}
