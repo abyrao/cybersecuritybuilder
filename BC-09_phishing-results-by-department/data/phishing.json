@@ -1,0 +1,811 @@
+{
+ "created_by": "Aby Rao",
+ "company": "JA-01's company (fictional)",
+ "quarter": "Q4 2026",
+ "as_of": "2026-12-02",
+ "campaigns": [
+  {
+   "id": "C1",
+   "name": "Fake invoice",
+   "lure": "An overdue invoice from a known supplier, with a link to 'view and pay'",
+   "date": "2026-10-07"
+  },
+  {
+   "id": "C2",
+   "name": "MFA reset",
+   "lure": "IT says your multi-factor sign-in expires today: 'reset now'",
+   "date": "2026-10-28"
+  },
+  {
+   "id": "C3",
+   "name": "Shared document",
+   "lure": "A colleague shared 'Q4 bonus plan.xlsx' with you",
+   "date": "2026-11-12"
+  },
+  {
+   "id": "C4",
+   "name": "Package delivery",
+   "lure": "A courier couldn't deliver your package: 'reschedule'",
+   "date": "2026-11-25"
+  }
+ ],
+ "depts": [
+  {
+   "id": "FIN",
+   "name": "Finance",
+   "headcount": 380,
+   "median_report_min": 14,
+   "training_pct": 96,
+   "leader": "Carla Ortiz",
+   "leader_title": "VP Finance",
+   "cells": [
+    {
+     "campaign": "C1",
+     "sent": 380,
+     "opened": 145,
+     "clicked": 36,
+     "creds": 3,
+     "reported": 95
+    },
+    {
+     "campaign": "C2",
+     "sent": 380,
+     "opened": 144,
+     "clicked": 23,
+     "creds": 3,
+     "reported": 73
+    },
+    {
+     "campaign": "C3",
+     "sent": 380,
+     "opened": 150,
+     "clicked": 18,
+     "creds": 1,
+     "reported": 99
+    },
+    {
+     "campaign": "C4",
+     "sent": 380,
+     "opened": 139,
+     "clicked": 14,
+     "creds": 0,
+     "reported": 98
+    }
+   ],
+   "cred_tiers": {
+    "approver": 4,
+    "standard": 3
+   },
+   "tier_headcount": {
+    "approver": 22
+   },
+   "repeat": 1
+  },
+  {
+   "id": "HR",
+   "name": "HR",
+   "headcount": 160,
+   "median_report_min": 18,
+   "training_pct": 98,
+   "leader": "Dana Brooks",
+   "leader_title": "Chief People Officer",
+   "cells": [
+    {
+     "campaign": "C1",
+     "sent": 160,
+     "opened": 66,
+     "clicked": 12,
+     "creds": 0,
+     "reported": 37
+    },
+    {
+     "campaign": "C2",
+     "sent": 160,
+     "opened": 65,
+     "clicked": 15,
+     "creds": 2,
+     "reported": 28
+    },
+    {
+     "campaign": "C3",
+     "sent": 160,
+     "opened": 68,
+     "clicked": 14,
+     "creds": 1,
+     "reported": 38
+    },
+    {
+     "campaign": "C4",
+     "sent": 160,
+     "opened": 63,
+     "clicked": 10,
+     "creds": 0,
+     "reported": 38
+    }
+   ],
+   "cred_tiers": {
+    "standard": 3
+   },
+   "tier_headcount": {},
+   "repeat": 1
+  },
+  {
+   "id": "SAL",
+   "name": "Sales",
+   "headcount": 720,
+   "median_report_min": 9,
+   "training_pct": 71,
+   "leader": "Marcus Webb",
+   "leader_title": "VP Sales",
+   "cells": [
+    {
+     "campaign": "C1",
+     "sent": 720,
+     "opened": 375,
+     "clicked": 97,
+     "creds": 2,
+     "reported": 232
+    },
+    {
+     "campaign": "C2",
+     "sent": 720,
+     "opened": 374,
+     "clicked": 121,
+     "creds": 9,
+     "reported": 179
+    },
+    {
+     "campaign": "C3",
+     "sent": 720,
+     "opened": 389,
+     "clicked": 109,
+     "creds": 3,
+     "reported": 241
+    },
+    {
+     "campaign": "C4",
+     "sent": 720,
+     "opened": 360,
+     "clicked": 76,
+     "creds": 3,
+     "reported": 241
+    }
+   ],
+   "cred_tiers": {
+    "standard": 17
+   },
+   "tier_headcount": {},
+   "repeat": 8
+  },
+  {
+   "id": "MKT",
+   "name": "Marketing",
+   "headcount": 260,
+   "median_report_min": 22,
+   "training_pct": 84,
+   "leader": "Nina Patel",
+   "leader_title": "VP Marketing",
+   "cells": [
+    {
+     "campaign": "C1",
+     "sent": 260,
+     "opened": 122,
+     "clicked": 27,
+     "creds": 1,
+     "reported": 49
+    },
+    {
+     "campaign": "C2",
+     "sent": 260,
+     "opened": 122,
+     "clicked": 34,
+     "creds": 3,
+     "reported": 37
+    },
+    {
+     "campaign": "C3",
+     "sent": 260,
+     "opened": 127,
+     "clicked": 31,
+     "creds": 1,
+     "reported": 51
+    },
+    {
+     "campaign": "C4",
+     "sent": 260,
+     "opened": 118,
+     "clicked": 22,
+     "creds": 1,
+     "reported": 50
+    }
+   ],
+   "cred_tiers": {
+    "standard": 6
+   },
+   "tier_headcount": {},
+   "repeat": 2
+  },
+  {
+   "id": "ENG",
+   "name": "Engineering",
+   "headcount": 1100,
+   "median_report_min": 11,
+   "training_pct": 88,
+   "leader": "Ana Ruiz",
+   "leader_title": "VP Engineering",
+   "cells": [
+    {
+     "campaign": "C1",
+     "sent": 1100,
+     "opened": 396,
+     "clicked": 64,
+     "creds": 0,
+     "reported": 286
+    },
+    {
+     "campaign": "C2",
+     "sent": 1100,
+     "opened": 396,
+     "clicked": 79,
+     "creds": 4,
+     "reported": 220
+    },
+    {
+     "campaign": "C3",
+     "sent": 1100,
+     "opened": 412,
+     "clicked": 71,
+     "creds": 1,
+     "reported": 297
+    },
+    {
+     "campaign": "C4",
+     "sent": 1100,
+     "opened": 380,
+     "clicked": 50,
+     "creds": 1,
+     "reported": 297
+    }
+   ],
+   "cred_tiers": {
+    "admin": 2,
+    "standard": 4
+   },
+   "tier_headcount": {
+    "admin": 40
+   },
+   "repeat": 2
+  },
+  {
+   "id": "SUP",
+   "name": "Customer Support",
+   "headcount": 940,
+   "median_report_min": 4,
+   "training_pct": 79,
+   "leader": "Tom Becker",
+   "leader_title": "VP Customer Support",
+   "cells": [
+    {
+     "campaign": "C1",
+     "sent": 940,
+     "opened": 461,
+     "clicked": 90,
+     "creds": 2,
+     "reported": 147
+    },
+    {
+     "campaign": "C2",
+     "sent": 940,
+     "opened": 460,
+     "clicked": 113,
+     "creds": 7,
+     "reported": 113
+    },
+    {
+     "campaign": "C3",
+     "sent": 940,
+     "opened": 479,
+     "clicked": 102,
+     "creds": 3,
+     "reported": 152
+    },
+    {
+     "campaign": "C4",
+     "sent": 940,
+     "opened": 442,
+     "clicked": 71,
+     "creds": 3,
+     "reported": 152
+    }
+   ],
+   "cred_tiers": {
+    "standard": 15
+   },
+   "tier_headcount": {},
+   "repeat": 6
+  },
+  {
+   "id": "LEG",
+   "name": "Legal",
+   "headcount": 60,
+   "median_report_min": 26,
+   "training_pct": 100,
+   "leader": "Grace Kim",
+   "leader_title": "General Counsel",
+   "cells": [
+    {
+     "campaign": "C1",
+     "sent": 60,
+     "opened": 20,
+     "clicked": 3,
+     "creds": 0,
+     "reported": 12
+    },
+    {
+     "campaign": "C2",
+     "sent": 60,
+     "opened": 20,
+     "clicked": 5,
+     "creds": 1,
+     "reported": 10
+    },
+    {
+     "campaign": "C3",
+     "sent": 60,
+     "opened": 20,
+     "clicked": 4,
+     "creds": 0,
+     "reported": 13
+    },
+    {
+     "campaign": "C4",
+     "sent": 60,
+     "opened": 19,
+     "clicked": 0,
+     "creds": 0,
+     "reported": 13
+    }
+   ],
+   "cred_tiers": {
+    "standard": 1
+   },
+   "tier_headcount": {},
+   "repeat": 0
+  },
+  {
+   "id": "OPS",
+   "name": "Operations",
+   "headcount": 520,
+   "median_report_min": 31,
+   "training_pct": 62,
+   "leader": "Luis Romero",
+   "leader_title": "VP Operations",
+   "cells": [
+    {
+     "campaign": "C1",
+     "sent": 520,
+     "opened": 229,
+     "clicked": 45,
+     "creds": 2,
+     "reported": 65
+    },
+    {
+     "campaign": "C2",
+     "sent": 520,
+     "opened": 229,
+     "clicked": 56,
+     "creds": 3,
+     "reported": 50
+    },
+    {
+     "campaign": "C3",
+     "sent": 520,
+     "opened": 238,
+     "clicked": 50,
+     "creds": 2,
+     "reported": 68
+    },
+    {
+     "campaign": "C4",
+     "sent": 520,
+     "opened": 219,
+     "clicked": 36,
+     "creds": 2,
+     "reported": 67
+    }
+   ],
+   "cred_tiers": {
+    "approver": 1,
+    "standard": 8
+   },
+   "tier_headcount": {
+    "approver": 6
+   },
+   "repeat": 3
+  },
+  {
+   "id": "EXE",
+   "name": "Executive",
+   "headcount": 60,
+   "median_report_min": 47,
+   "training_pct": 55,
+   "leader": "Jamie Lin",
+   "leader_title": "Chief of Staff",
+   "cells": [
+    {
+     "campaign": "C1",
+     "sent": 60,
+     "opened": 24,
+     "clicked": 3,
+     "creds": 0,
+     "reported": 6
+    },
+    {
+     "campaign": "C2",
+     "sent": 60,
+     "opened": 24,
+     "clicked": 4,
+     "creds": 1,
+     "reported": 5
+    },
+    {
+     "campaign": "C3",
+     "sent": 60,
+     "opened": 25,
+     "clicked": 4,
+     "creds": 0,
+     "reported": 7
+    },
+    {
+     "campaign": "C4",
+     "sent": 60,
+     "opened": 23,
+     "clicked": 3,
+     "creds": 1,
+     "reported": 6
+    }
+   ],
+   "cred_tiers": {
+    "executive": 2
+   },
+   "tier_headcount": {
+    "executive": 12
+   },
+   "repeat": 0
+  }
+ ],
+ "tiers": [
+  {
+   "id": "approver",
+   "label": "Payment approver",
+   "weight": 5
+  },
+  {
+   "id": "admin",
+   "label": "IT admin",
+   "weight": 4
+  },
+  {
+   "id": "executive",
+   "label": "Executive",
+   "weight": 3
+  },
+  {
+   "id": "standard",
+   "label": "Standard",
+   "weight": 1
+  }
+ ],
+ "repeaters": [
+  {
+   "id": "E-10437",
+   "dept": "FIN",
+   "campaigns": [
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-10474",
+   "dept": "HR",
+   "campaigns": [
+    "C1",
+    "C2",
+    "C4"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-10511",
+   "dept": "SAL",
+   "campaigns": [
+    "C1",
+    "C3",
+    "C4"
+   ],
+   "creds": 1
+  },
+  {
+   "id": "E-10548",
+   "dept": "SAL",
+   "campaigns": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-10585",
+   "dept": "SAL",
+   "campaigns": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-10622",
+   "dept": "SAL",
+   "campaigns": [
+    "C1",
+    "C2",
+    "C4"
+   ],
+   "creds": 1
+  },
+  {
+   "id": "E-10659",
+   "dept": "SAL",
+   "campaigns": [
+    "C1",
+    "C3",
+    "C4"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-10696",
+   "dept": "SAL",
+   "campaigns": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-10733",
+   "dept": "SAL",
+   "campaigns": [
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "creds": 1
+  },
+  {
+   "id": "E-10770",
+   "dept": "SAL",
+   "campaigns": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-10807",
+   "dept": "MKT",
+   "campaigns": [
+    "C1",
+    "C3",
+    "C4"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-10844",
+   "dept": "MKT",
+   "campaigns": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "creds": 1
+  },
+  {
+   "id": "E-10881",
+   "dept": "ENG",
+   "campaigns": [
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-10918",
+   "dept": "ENG",
+   "campaigns": [
+    "C1",
+    "C2",
+    "C4"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-10955",
+   "dept": "SUP",
+   "campaigns": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "creds": 1
+  },
+  {
+   "id": "E-10992",
+   "dept": "SUP",
+   "campaigns": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-11029",
+   "dept": "SUP",
+   "campaigns": [
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-11066",
+   "dept": "SUP",
+   "campaigns": [
+    "C1",
+    "C2",
+    "C4"
+   ],
+   "creds": 1
+  },
+  {
+   "id": "E-11103",
+   "dept": "SUP",
+   "campaigns": [
+    "C1",
+    "C3",
+    "C4"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-11140",
+   "dept": "SUP",
+   "campaigns": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-11177",
+   "dept": "OPS",
+   "campaigns": [
+    "C2",
+    "C3",
+    "C4"
+   ],
+   "creds": 1
+  },
+  {
+   "id": "E-11214",
+   "dept": "OPS",
+   "campaigns": [
+    "C1",
+    "C2",
+    "C4"
+   ],
+   "creds": 0
+  },
+  {
+   "id": "E-11251",
+   "dept": "OPS",
+   "campaigns": [
+    "C1",
+    "C3",
+    "C4"
+   ],
+   "creds": 0
+  }
+ ],
+ "steps": [
+  {
+   "id": "N1",
+   "title": "All staff: IT never sends MFA reset links",
+   "detail": "A 60-second note in Monday's digest, with a screenshot of the MFA-reset lure and the report button.",
+   "depts": "all",
+   "hr": false,
+   "owner": "Awareness lead"
+  },
+  {
+   "id": "N2",
+   "title": "Payment approvers: 30-minute session before the year-end payment run",
+   "detail": "Invoice and MFA lures, for the 22 approvers in Finance and 6 in Operations. Live, with the actual lures from this quarter.",
+   "depts": [
+    "FIN",
+    "OPS"
+   ],
+   "hr": false,
+   "owner": "Awareness lead"
+  },
+  {
+   "id": "N3",
+   "title": "Bank-detail changes need a call-back to a number on file",
+   "detail": "A process control, not training: no supplier bank change is paid until someone calls a number already on file.",
+   "depts": [
+    "FIN"
+   ],
+   "hr": false,
+   "owner": "VP Finance"
+  },
+  {
+   "id": "N4",
+   "title": "1:1 coaching for the 23 repeat clickers",
+   "detail": "Their managers lead it with HR. A conversation, not a penalty: what made the lures convincing, and how to report.",
+   "depts": [
+    "SAL",
+    "SUP",
+    "OPS",
+    "MKT",
+    "ENG",
+    "FIN",
+    "HR"
+   ],
+   "hr": true,
+   "owner": "HR business partner"
+  },
+  {
+   "id": "N5",
+   "title": "Confirm a password reset for every credential entry",
+   "detail": "IT confirms each of the 66 entries led to a reset and a sign-in review. Counts only go to leaders.",
+   "depts": "creds",
+   "hr": false,
+   "owner": "IT service desk"
+  },
+  {
+   "id": "N6",
+   "title": "Operations: a report button on the shared floor terminals",
+   "detail": "Operations reports least (12%) and slowest (31 minutes). Most of the team reads email on shared terminals without the button.",
+   "depts": [
+    "OPS"
+   ],
+   "hr": false,
+   "owner": "Awareness lead"
+  },
+  {
+   "id": "N7",
+   "title": "Sales: keep the weekly 'caught one' shout-out",
+   "detail": "Sales clicks most but reports most (31%). Keep what works and add the MFA lure to Monday's sales call.",
+   "depts": [
+    "SAL"
+   ],
+   "hr": false,
+   "owner": "VP Sales"
+  }
+ ],
+ "company_median_report_min": 12
+}

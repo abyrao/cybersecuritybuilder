@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Aby Rao">
+<title>Phish Report · Q4 2026 results by department</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+    <div><div class="brand-title">Phish Report</div><div class="brand-sub">BC-09 · Q4 2026 · 9 departments</div></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab active" data-view="overview" role="tab" aria-selected="true"><kbd>1</kbd>Overview</button>
+    <button class="tab" data-view="depts" role="tab" aria-selected="false"><kbd>2</kbd>Departments</button>
+    <button class="tab" data-view="dept" role="tab" aria-selected="false"><kbd>3</kbd><span id="deptTab">Finance</span></button>
+    <button class="tab" data-view="steps" role="tab" aria-selected="false"><kbd>4</kbd>Next steps</button>
+    <button class="tab" data-view="report" role="tab" aria-selected="false"><kbd>5</kbd>Leader reports</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="tools">
+    <div class="persona" data-tip="Who is reading the report. Approvals and what you can see depend on this role.">
+      <label for="persona">Viewing as</label>
+      <select id="persona"></select>
+    </div>
+    <button class="btn" id="btnChecks" data-tip="Known-answer checks K1 to K10, run live against the engine.">Checks <span class="count" id="checkCount">–</span></button>
+    <button class="btn" id="btnLog" data-tip="Every approval, rejection, release, and download, with who did it and when.">Log <span class="count" id="logCount">0</span></button>
+    <button class="btn icon" id="btnPresenter" aria-label="Presenter mode" data-tip="Presenter mode: larger type for the projector (P).">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    </button>
+    <button class="btn" id="btnReset" data-tip="Start over: clears approvals, releases, and the log.">Reset</button>
+  </div>
+</header>
+
+<div class="strip" id="strip"></div>
+
+<main id="main">
+  <section class="view active" id="view-overview" role="tabpanel" aria-label="Overview">
+    <div class="view-head"><div><h1>Who took the bait, and does it matter?</h1><div class="sub">Four simulated phishing campaigns, October to November 2026. Everyone got all four.</div></div></div>
+    <div class="ov-body">
+      <div class="card lead" id="lead"></div>
+      <div class="ov-right">
+        <div class="card"><div class="card-h">By lure <span class="sub">clicked and reported, % of 4,200 sent</span></div><div class="chart" id="lureChart"></div></div>
+        <div class="card"><div class="card-h">What stands out</div><ul class="finds" id="finds"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-depts" role="tabpanel" aria-label="Departments">
+    <div class="view-head"><div><h1>Which departments need help first?</h1><div class="sub" id="dSub">Click rate ranks one way. Whose passwords were taken ranks another.</div></div></div>
+    <div class="dp-body">
+      <div class="card"><div class="card-h">Clicked vs reported <span class="sub">bubble size is headcount; lines are the company average</span></div><div class="chart" id="scatter"></div></div>
+      <div class="card"><div class="card-h">Ranking <div class="spacer"></div><div class="seg" role="group" aria-label="Rank by"><button data-rank="click" class="on">Click rate</button><button data-rank="risk">Password risk</button></div><button class="why" data-why="risk">Why?</button></div><ol class="rank" id="rank"></ol></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-dept" role="tabpanel" aria-label="Department">
+    <div class="view-head"><div><h1 id="dTitle">Finance</h1><div class="sub" id="dLead"></div></div><div class="spacer"></div><div class="chips" id="dChips" role="group" aria-label="Department"></div></div>
+    <div class="dd-body">
+      <div class="card"><div class="card-h">Campaign by campaign <span class="sub" id="funSub"></span></div><div class="funnel" id="funnel"></div></div>
+      <div class="dd-side">
+        <div class="card"><div class="card-h">Who entered a password <span class="sub">by access</span><div class="spacer"></div><button class="why" data-why="tiers">Why?</button></div><div id="tiers"></div></div>
+        <div class="card"><div class="card-h">Against the company</div><div class="vs" id="vs"></div></div>
+        <div class="card grow"><div class="card-h">Repeat clickers <span class="sub" id="repSub"></span></div><div id="repeat"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-steps" role="tabpanel" aria-label="Next steps">
+    <div class="view-head"><div><h1>What do we do next?</h1><div class="sub">Drafted from these results. The awareness lead approves each one; HR also approves anything about individuals.</div></div><div class="spacer"></div><span class="sim-tag big" data-tip="Next steps drafted by a simulated AI from the results. No model is called.">drafted · simulated</span></div>
+    <div class="card steps-card"><ul class="steps" id="steps"></ul></div>
+  </section>
+
+  <section class="view" id="view-report" role="tabpanel" aria-label="Leader reports">
+    <div class="view-head"><div><h1>What does each leader get?</h1><div class="sub">One page per department. Counts only, never names. Released after its next steps are decided.</div></div></div>
+    <div class="rp-body">
+      <div class="card"><div class="card-h">Departments <span class="sub" id="relSub"></span></div><ul class="rel" id="rel"></ul></div>
+      <div class="card paper-wrap"><div class="card-h"><span id="pgTitle">One-pager</span><div class="spacer"></div><span class="state" id="pgState"></span><button class="btn sm" id="dlPage" data-tip="Download this one-pager as Markdown.">Download</button><button class="btn sm primary" id="relBtn">Release</button></div><div class="pg-msg" id="pgMsg"></div><div class="paper" id="paper"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">For demo purposes only. All data is fictional and does not represent any organization. · Built by Aby Rao</footer>
+
+<aside class="sheet" id="logSheet" aria-label="Activity log" aria-hidden="true">
+  <div class="sheet-h">Activity log <div class="spacer"></div><button class="btn sm" data-close="logSheet">Close</button></div>
+  <ol class="log" id="logList"></ol>
+</aside>
+<aside class="sheet wide" id="checksSheet" aria-label="Known-answer checks" aria-hidden="true">
+  <div class="sheet-h">Known-answer checks <span class="sub" id="checksSub"></span><div class="spacer"></div><button class="btn sm" id="rerunChecks">Run again</button><button class="btn sm" data-close="checksSheet">Close</button></div>
+  <div class="checks" id="checksList"></div>
+</aside>
+<div class="dialog-wrap" id="dlgWrap" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dialog-h"><span id="dlgTitle"></span><div class="spacer"></div><button class="btn sm" data-close="dlgWrap">Close</button></div>
+    <div class="dialog-b" id="dlgBody"></div>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
