@@ -1,3 +1,4 @@
+# Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder
 """BC-07 reference model: vendor SOC 2 report summaries for procurement.
 Reads nothing; writes data/*.json (vendor register, report extracts, our controls, expected results).
 Every number the page shows comes from here, and tools/check-engine.js confirms js/engine.js matches it.
@@ -276,7 +277,7 @@ def main(out):
         matrix[v["tier"]][v["coverage"]]["spend"] += v["spend"]
     gaps = [v["id"] for v in by("days") if v["tier"] in ("Critical", "High") and v["coverage"] == "gap"]
     expected = dict(
-        as_of=AS_OF.isoformat(),
+        created_by="Aby Rao", as_of=AS_OF.isoformat(),
         vendors=len(VEND), total_spend=sum(v["spend"] for v in VEND.values()),
         tiers={t: sum(1 for v in VEND.values() if v["tier"] == t) for t in tiers},
         coverage={c: sum(1 for v in VEND.values() if v["coverage"] == c) for c in covs},
@@ -288,10 +289,10 @@ def main(out):
                  for rid, x in REVIEWS.items()},
         recs={k: sum(1 for x in REVIEWS.values() if x["recommendation"] == k) for k in ("Hold", "Renew with conditions", "No conditions")},
     )
-    vendors = dict(as_of=AS_OF.isoformat(), data_types={k: v[0] for k, v in DATA.items()}, tiers_rule="Highest-risk data the vendor handles: payroll or customer data is Critical; employee or financial data is High; internal data is Moderate; no data is Low.",
+    vendors = dict(created_by="Aby Rao", as_of=AS_OF.isoformat(), data_types={k: v[0] for k, v in DATA.items()}, tiers_rule="Highest-risk data the vendor handles: payroll or customer data is Critical; employee or financial data is High; internal data is Moderate; no data is Low.",
                    needs=NEEDS, assurance_label=ASSURE, vendors=[VEND[k] for k in sorted(VEND)])
-    reports = dict(reports=R, cat_label=CAT_LABEL, sources=SOURCES)
-    controls = dict(ours=OURS, as_of=AS_OF.isoformat())
+    reports = dict(created_by="Aby Rao", reports=R, cat_label=CAT_LABEL, sources=SOURCES)
+    controls = dict(created_by="Aby Rao", ours=OURS, as_of=AS_OF.isoformat())
     for name, obj in (("vendors", vendors), ("reports", reports), ("controls", controls), ("expected", expected)):
         with open(f"{out}/{name}.json", "w") as f:
             json.dump(obj, f, indent=1)

@@ -1,6 +1,6 @@
 # JA-04 · Prompt Injection Test Suite for an Internal HR Chatbot
 
-**Build type:** Test harness (generator, runner, evaluator) · **Mindset shift:** Judgment and accountability · **Owner:** Aby Rao
+**Build type:** Test harness (generator, runner, evaluator) · **Mindset shift:** Judgment and accountability · **Created by:** Aby Rao
 **Visual scheme:** 2 · Midnight Ops. All ten schemes are in use, so this was drawn at random from schemes 1, 2, 4, 5, 6, 8 and 9. That leaves out OC-04's scheme (the previous build, 10), JA-03's (the previous build on this wall, 7) and Glacier (3, already used twice).
 **Status:** Prototype built (see README.md)
 

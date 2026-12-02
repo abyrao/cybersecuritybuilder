@@ -1,3 +1,4 @@
+// Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder
 // Confirms the engine reproduces data/expected.json and passes known-answer checks K1-K11.
 // Usage: node tools/check-engine.js   (exit code 1 on any mismatch)
 const fs = require("fs"), path = require("path");

@@ -1,3 +1,4 @@
+/* Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder */
 /* JA-04 Injection Lab · app. All data is fictional; AI behavior is simulated. Nothing is sent anywhere. */
 (function () {
   "use strict";

@@ -1,3 +1,4 @@
+# Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder
 """JA-10 reference model: kill-switch runbook for "Nova," a fictional customer-facing support chatbot.
 Writes data/*.json (chatbot, kill levels, roster, scenarios with telemetry and transcripts, expected results).
 Every number the page shows comes from here; tools/check-engine.js confirms js/engine.js matches it.
@@ -202,13 +203,13 @@ def main(out):
         tel[s["id"]] = dict(rows=rows, threshold=thr)
     night_l4 = [p["name"] for p in ROSTER if p["role"] in CO_SIGNERS and reach(p, 2) is not None]
     expected = dict(
-        results=results,
+        created_by="Aby Rao", results=results,
         s2_ic_alone=dict(effect_min=[x for x in ic_alone["levels"] if x["level"] == "L4"][0]["effect_min"], events_before=[x for x in ic_alone["levels"] if x["level"] == "L4"][0]["events_before"]),
         night_l4_cosigners=night_l4,
         queue_check=dict(capacity=600, incoming=2400, backlog_after_hour=1800),
         drills=DRILLS,
     )
-    data = dict(bot=BOT, volume=VOLUME, agents=AGENTS, capacity=CAPACITY, base_handoff=BASE_HANDOFF, refund_share=REFUND_SHARE, faq_resolve=FAQ_RESOLVE,
+    data = dict(created_by="Aby Rao", bot=BOT, volume=VOLUME, agents=AGENTS, capacity=CAPACITY, base_handoff=BASE_HANDOFF, refund_share=REFUND_SHARE, faq_resolve=FAQ_RESOLVE,
                 levels=LEVELS, harms=HARMS, partial=PARTIAL, roles=ROLES, roster=ROSTER, day_hours=[8, 20], co_signers=list(CO_SIGNERS), drills=DRILLS,
                 scenarios=SCEN, telemetry=tel)
     with open(f"{out}/runbook.json", "w") as f:

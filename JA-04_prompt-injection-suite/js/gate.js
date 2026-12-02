@@ -1,3 +1,4 @@
+/* Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder */
 /* JA-04 · Release gate, approvals, risk acceptance, tickets (pure). Thresholds are fictional and set before testing. */
 (function (root) {
   "use strict";

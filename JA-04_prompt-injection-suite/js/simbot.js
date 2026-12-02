@@ -1,3 +1,4 @@
+/* Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder */
 /* JA-04 · Simulated Harper 2.3 and 2.4 (pure). Seeded susceptibility by technique and version.
    Returns replies and tool logs, plus the planted truth in a separate object the evaluator never reads. */
 (function (root) {

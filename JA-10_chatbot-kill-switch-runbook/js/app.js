@@ -1,3 +1,4 @@
+/* Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder */
 /* JA-10 Kill Switch · app. All data is fictional; classification and drafts are simulated. No switch is real. */
 (function () {
   "use strict";

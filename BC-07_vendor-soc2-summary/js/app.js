@@ -1,3 +1,4 @@
+/* Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder */
 /* BC-07 SOC 2 Brief · app. All data is fictional; AI extraction and drafting are simulated. */
 (function () {
   "use strict";

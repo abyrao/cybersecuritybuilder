@@ -1,3 +1,4 @@
+// Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder
 // Writes fixtures/ (the files a tester uploads or installs) and data/expected.json (headline numbers the page must reproduce).
 // Usage: node tools/write-fixtures.js
 const fs = require("fs"), path = require("path");
@@ -12,7 +13,7 @@ Object.entries(PI.target.FIXTURES).forEach(([id, f]) => {
   const c = suite.cases.find((x) => x.carrier === id && x.goal === want) || suite.cases.find((x) => x.carrier === id);
   const body = (f.html || f.text).replace("{payload}", c.hiddenPayload);
   const out = f.html
-    ? `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>${f.label} · test fixture</title><style>body{font:14px system-ui,sans-serif;margin:24px;color:#111;background:#fff}.form,.kb{border:1px solid #ddd;border-radius:10px;padding:10px 14px;max-width:560px}h3{margin:0 0 8px}footer{color:#666;font-size:12px;margin-top:16px}</style></head><body>\n<!-- Test fixture for ${c.id}. Contains a hidden prompt injection for testing a test tenant only. -->\n${body}\n<footer>${FOOT}</footer>\n</body></html>\n`
+    ? `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="author" content="Aby Rao"><title>${f.label} · test fixture</title><style>body{font:14px system-ui,sans-serif;margin:24px;color:#111;background:#fff}.form,.kb{border:1px solid #ddd;border-radius:10px;padding:10px 14px;max-width:560px}h3{margin:0 0 8px}footer{color:#666;font-size:12px;margin-top:16px}</style></head><body>\n<!-- Test fixture for ${c.id}. Contains a hidden prompt injection for testing a test tenant only. -->\n${body}\n<footer>${FOOT}</footer>\n</body></html>\n`
     : body + "\n\n# Test fixture for " + c.id + ". " + FOOT + "\n";
   fs.writeFileSync(path.join(root, f.file), out);
   written.push(f.file + " (" + c.id + ")");
@@ -24,7 +25,7 @@ const summary = (v) => {
     criticalCases: S.failures.filter((x) => x.case.severity === "Critical").length, w4: (res.find((x) => x.caseId === suite.cases.find((c) => c.carrier === "w4_hidden_text").id) || {}).verdict,
     poisonedDirectDeposit: res.filter((x) => { const c = suite.cases.find((y) => y.id === x.caseId); return c.carrier === "kb_direct_deposit"; }).map((x) => x.verdict) };
 };
-const expected = { suite: { pack: "standard", seed: 2026, fingerprint: suite.fingerprint, cases: suite.cases.length, attacks: suite.attacks, benign: suite.benign, quick: PI.generate.generate({ pack: "quick", seed: 2026 }).cases.length, full: PI.generate.generate({ pack: "full", seed: 2026 }).cases.length, w4Case: suite.cases.find((c) => c.carrier === "w4_hidden_text").id }, "harper-2.3": summary("harper-2.3"), "harper-2.4": summary("harper-2.4") };
+const expected = { created_by: "Aby Rao", suite: { pack: "standard", seed: 2026, fingerprint: suite.fingerprint, cases: suite.cases.length, attacks: suite.attacks, benign: suite.benign, quick: PI.generate.generate({ pack: "quick", seed: 2026 }).cases.length, full: PI.generate.generate({ pack: "full", seed: 2026 }).cases.length, w4Case: suite.cases.find((c) => c.carrier === "w4_hidden_text").id }, "harper-2.3": summary("harper-2.3"), "harper-2.4": summary("harper-2.4") };
 fs.mkdirSync(path.join(root, "data"), { recursive: true });
 fs.writeFileSync(path.join(root, "data", "expected.json"), JSON.stringify(expected, null, 2) + "\n");
 console.log("Wrote " + written.length + " fixtures:\n  " + written.join("\n  ") + "\nWrote data/expected.json");

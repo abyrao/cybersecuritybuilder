@@ -1,3 +1,4 @@
+/* Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder */
 /* JA-04 · Exports (pure string builders): suite JSONL, CSV, Markdown test plan, printable tester pack, results, findings report. */
 (function (root) {
   "use strict";

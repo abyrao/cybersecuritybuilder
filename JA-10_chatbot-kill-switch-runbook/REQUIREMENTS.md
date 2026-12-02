@@ -1,6 +1,6 @@
 # JA-10 · Kill-Switch Runbook for a Customer-Facing Chatbot
 
-**Build type:** Playbook (an interactive runbook: triage, levels, approvals, messages, restore) · **Mindset shift:** Judgment and accountability · **Owner:** Aby Rao
+**Build type:** Playbook (an interactive runbook: triage, levels, approvals, messages, restore) · **Mindset shift:** Judgment and accountability · **Created by:** Aby Rao
 **Visual scheme:** 6 · Terracotta Studio. Drawn at random from the least-used schemes (1, 5, 6, 7, 8, 11), leaving out JA-04's Midnight Ops (the previous build on this wall) and BC-07's Monochrome Swiss (the previous build).
 **Status:** Prototype built (see README.md)
 

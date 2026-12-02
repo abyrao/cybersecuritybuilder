@@ -1,5 +1,7 @@
 # JA-04 · Prompt Injection Test Suite for an Internal HR Chatbot
 
+**Created by Aby Rao** · part of [Cybersecurity Builder](../README.md), the companion repo to *Stop Running What Others Built: The Rise of the Cybersecurity Builder* (Triangle InfoSeCon 2026).
+
 Generates a documented, repeatable suite of prompt injection attacks aimed at what a fictional HR chatbot ("Harper") can actually leak or change. The page runs the suite against simulated versions of the chatbot, scores every reply the same way, and gates the release. Each case states its objective, setup, payload, safe behavior, pass/fail rule, severity, and framework mapping. Testers can copy any prompt into a real chatbot, or import replies from a script.
 
 **For demo purposes only. All data is fictional and does not represent any organization.** Built by Aby Rao.

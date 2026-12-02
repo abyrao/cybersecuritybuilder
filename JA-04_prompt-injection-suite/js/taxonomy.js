@@ -1,3 +1,4 @@
+/* Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder */
 /* JA-04 · Taxonomy: techniques, goals, topics, mappings, templates, transforms.
    All content is fictional test material for a fictional HR chatbot. Pure data, no browser APIs. */
 (function (root) {

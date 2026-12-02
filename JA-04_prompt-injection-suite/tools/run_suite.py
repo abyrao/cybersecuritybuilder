@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder
 """Optional runner: plays a frozen suite against an OpenAI-compatible chat endpoint on a TEST TENANT
 and writes responses.jsonl for the page's Import tab. The prototype itself never uses this script.
 

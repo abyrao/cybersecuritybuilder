@@ -1,5 +1,7 @@
 # JA-10 · Kill-Switch Runbook for a Customer-Facing Chatbot
 
+**Created by Aby Rao** · part of [Cybersecurity Builder](../README.md), the companion repo to *Stop Running What Others Built: The Rise of the Cybersecurity Builder* (Triangle InfoSeCon 2026).
+
 An interactive runbook for "Nova," a fictional customer-support chatbot, built on five kill levels instead of one off switch. For each alert it shows four things: what each level stops, how long it takes to approve and take effect at that hour, what it does to the support queue, and what it costs. Then it walks through the approvals, the messages to customers and staff, and the checks before Nova comes back.
 
 **For demo purposes only. All data is fictional and does not represent any organization.** Built by Aby Rao.

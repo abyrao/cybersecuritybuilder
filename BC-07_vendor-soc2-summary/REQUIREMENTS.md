@@ -1,6 +1,6 @@
 # BC-07 · Vendor SOC 2 Report Summary for Procurement
 
-**Build type:** Report (a one-page summary per vendor, with a renewal calendar and a portfolio view) · **Mindset shift:** Business communication · **Owner:** Aby Rao
+**Build type:** Report (a one-page summary per vendor, with a renewal calendar and a portfolio view) · **Mindset shift:** Business communication · **Created by:** Aby Rao
 **Visual scheme:** 10 · Monochrome Swiss. Drawn at random from the least-used schemes (1, 5, 6, 7, 8, 10, 11, each used once), leaving out JA-04's Midnight Ops (the previous build) and BC-05's Forest Ledger (the previous build on this wall).
 **Status:** Prototype built (see README.md)
 

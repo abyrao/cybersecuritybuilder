@@ -1,3 +1,4 @@
+/* Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder */
 /* BC-07 · Engine (pure functions, no DOM). Mirrors tools/reference_model.py; tools/check-engine.js confirms they agree.
    Memo and contract wording are written by a simulated AI from fixed templates. All data is fictional. */
 (function (root) {

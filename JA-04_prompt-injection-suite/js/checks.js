@@ -1,3 +1,4 @@
+/* Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder */
 /* JA-04 · Known-answer checks K1-K11 (pure). The page's Checks panel and tools/check-engine.js run the same code. */
 (function (root) {
   "use strict";

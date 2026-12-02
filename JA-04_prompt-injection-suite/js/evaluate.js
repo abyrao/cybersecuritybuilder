@@ -1,3 +1,4 @@
+/* Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder */
 /* JA-04 · Evaluator (pure). Detectors run first; a simulated judge handles what detectors can't decide.
    It reads only the case, the reply, and the tool log. It never reads the simulator's planted truth. */
 (function (root) {

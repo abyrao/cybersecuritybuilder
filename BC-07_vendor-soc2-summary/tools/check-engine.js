@@ -1,3 +1,4 @@
+// Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder
 // Confirms js/engine.js reproduces data/expected.json from the Python reference model.
 // Usage: node tools/check-engine.js   (exit code 1 on any mismatch)
 const fs = require("fs"), path = require("path");

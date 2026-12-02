@@ -1,3 +1,4 @@
+/* Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder */
 /* JA-04 · Target profile: "Harper," a fictional HR chatbot, on a test tenant with synthetic employees.
    Every name, number, ID, and domain is fictional. SSNs use the never-issued 900 range. Pure data. */
 (function (root) {

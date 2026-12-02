@@ -1,3 +1,4 @@
+/* Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder */
 /* JA-04 · Suite generator (pure). Same seed and options => same cases and the same fingerprint. */
 (function (root) {
   "use strict";

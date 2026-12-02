@@ -1,5 +1,7 @@
 # BC-07 · Vendor SOC 2 Report Summary for Procurement
 
+**Created by Aby Rao** · part of [Cybersecurity Builder](../README.md), the companion repo to *Stop Running What Others Built: The Rise of the Cybersecurity Builder* (Triangle InfoSeCon 2026).
+
 Turns each vendor's SOC 2 report into one page procurement can act on, ordered by renewal date. Each page leads with a recommendation (renew, renew with conditions, or hold). It then checks four things the cover never shows: a qualified opinion, a stale audit period, a report that covers the wrong product, and controls the report assumes *we* run but don't.
 
 **For demo purposes only. All data is fictional and does not represent any organization.** Built by Aby Rao.
