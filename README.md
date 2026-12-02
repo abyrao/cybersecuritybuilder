@@ -15,6 +15,7 @@ Each build lives in its own folder, named by build ID. Every prototype runs offl
 | BC-03 | [RTO and RPO tabletop simulator](BC-03_rto-rpo-simulator/) | 9 · Plum & Gold | Prototype built |
 | BC-04 | [Ransomware impact brief for executives](BC-04_ransomware-impact-brief/) | 3 · Glacier | Prototype built |
 | BC-05 | [Patch delay cost calculator for internet-facing systems](BC-05_patch-delay-cost-calculator/) | 4 · Forest Ledger | Prototype built |
+| BC-06 | [HR access risk scorecard: departed users and privileged access by department](BC-06_hr-access-risk-scorecard/) | 11 · Confetti Grid | Prototype built |
 | BC-07 | [Vendor SOC 2 report summary for procurement](BC-07_vendor-soc2-summary/) | 10 · Monochrome Swiss | Prototype built |
 | BC-09 | [Phishing simulation results by department, with next steps](BC-09_phishing-results-by-department/) | 1 · Paper & Signal | Prototype built |
 | OC-01 | [SOC 2 audit evidence collector](OC-01_soc2-evidence-collector/) | 3 · Glacier | Prototype built |

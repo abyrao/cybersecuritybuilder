@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Aby Rao">
+<title>Leaver Watch · HR access risk scorecard</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="m16 9 5 5M21 9l-5 5"/></svg></div>
+    <div><div class="brand-title">Leaver Watch</div><div class="brand-sub">BC-06 · HR access risk scorecard</div></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab active" data-view="score" role="tab" aria-selected="true"><kbd>1</kbd>Scorecard</button>
+    <button class="tab" data-view="dept" role="tab" aria-selected="false"><kbd>2</kbd><span id="deptTab">Engineering</span></button>
+    <button class="tab" data-view="cause" role="tab" aria-selected="false"><kbd>3</kbd>Root cause</button>
+    <button class="tab" data-view="act" role="tab" aria-selected="false"><kbd>4</kbd>Actions</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="tools">
+    <div class="persona" data-tip="Who is reading the scorecard. Approvals and what you can see depend on this role.">
+      <label for="persona">Viewing as</label>
+      <select id="persona"></select>
+    </div>
+    <button class="btn" id="btnChecks" data-tip="Known-answer checks K1 to K9, run live against the engine.">Checks <span class="count" id="checkCount">–</span></button>
+    <button class="btn" id="btnLog" data-tip="Every confirmation, approval, disable, and release, with who did it and when.">Log <span class="count" id="logCount">0</span></button>
+    <button class="btn icon" id="btnPresenter" aria-label="Presenter mode" data-tip="Presenter mode: larger type for the projector (P).">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    </button>
+    <button class="btn" id="btnReset" data-tip="Start over: clears approvals, disables, the release, and the log.">Reset</button>
+  </div>
+</header>
+
+<div class="strip" id="strip"></div>
+
+<main id="main">
+  <section class="view active" id="view-score" role="tabpanel" aria-label="Scorecard">
+    <div class="view-head"><div><h1>Who still has access after they leave?</h1><div class="sub">Last 90 days, by department: departed users still active, privileged access, and how fast HR and IT close the door.</div></div><div class="spacer"></div><div class="seg" role="group" aria-label="Sort"><button data-sort="score" class="on">Sort by score</button><button data-sort="count">Sort by departed accounts</button></div></div>
+    <div class="sc-body">
+      <div class="card"><div class="hm" id="hm"></div></div>
+      <div class="card callout" id="callout"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-dept" role="tabpanel" aria-label="Department">
+    <div class="view-head"><div><h1 id="dTitle">Engineering</h1><div class="sub" id="dLead"></div></div><div class="spacer"></div><div class="chips" id="dChips" role="group" aria-label="Department"></div></div>
+    <div class="dd-body" id="ddBody">
+      <div class="dd-left">
+        <div class="card"><div class="card-h">Score <span class="sub">100, minus four deductions</span><div class="spacer"></div><button class="why" data-why="score">Why?</button></div><div class="wf" id="wf"></div></div>
+        <div class="card"><div class="card-h">Against the company</div><div class="vs" id="vs"></div></div>
+      </div>
+      <div class="card"><div class="card-h">Departed, still active <span class="sub" id="accSub"></span></div><div class="accs" id="accs"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-cause" role="tabpanel" aria-label="Root cause">
+    <div class="view-head"><div><h1>Why does access linger?</h1><div class="sub">It mostly starts in HR: when a termination is entered after the last day, IT can't disable what it doesn't know about.</div></div></div>
+    <div class="ca-body">
+      <div class="card"><div class="card-h">Late HR entries vs days to disable <span class="sub">bubble size is departures in 90 days</span></div><div class="chart" id="scatter"></div></div>
+      <div class="ca-side">
+        <div class="card big" id="lateCard"></div>
+        <div class="card grow"><div class="card-h">What would fix it <span class="sim-tag" data-tip="Suggestions drafted by a simulated AI from these numbers. No model is called.">drafted · simulated</span></div><ul class="fixes" id="fixes"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-act" role="tabpanel" aria-label="Actions">
+    <div class="view-head"><div><h1>What do we close first?</h1><div class="sub">Highest risk first. HR confirms each departure, the CISO signs off on admin and executive accounts, and IAM disables.</div></div></div>
+    <div class="ac-body" id="acBody">
+      <div class="card"><div class="card-h">Departed accounts still active <span class="sub" id="queueSub"></span></div><div class="queue" id="queue"></div></div>
+      <div class="card" id="release"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">For demo purposes only. All data is fictional and does not represent any organization. · Built by Aby Rao</footer>
+
+<aside class="sheet" id="logSheet" aria-label="Activity log" aria-hidden="true">
+  <div class="sheet-h">Activity log <div class="spacer"></div><button class="btn sm" data-close="logSheet">Close</button></div>
+  <ol class="log" id="logList"></ol>
+</aside>
+<aside class="sheet wide" id="checksSheet" aria-label="Known-answer checks" aria-hidden="true">
+  <div class="sheet-h">Known-answer checks <span class="sub" id="checksSub"></span><div class="spacer"></div><button class="btn sm" id="rerunChecks">Run again</button><button class="btn sm" data-close="checksSheet">Close</button></div>
+  <div class="checks" id="checksList"></div>
+</aside>
+<div class="dialog-wrap" id="dlgWrap" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dialog-h"><span id="dlgTitle"></span><div class="spacer"></div><button class="btn sm" data-close="dlgWrap">Close</button></div>
+    <div class="dialog-b" id="dlgBody"></div>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
