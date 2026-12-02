@@ -1,0 +1,619 @@
+{
+ "created_by": "Aby Rao",
+ "as_of": "2026-12-02",
+ "exception_days": 90,
+ "systems": [
+  {
+   "id": "PAY",
+   "name": "Payments"
+  },
+  {
+   "id": "PRL",
+   "name": "Payroll"
+  },
+  {
+   "id": "CRM",
+   "name": "CRM"
+  },
+  {
+   "id": "SUP",
+   "name": "Support desk"
+  },
+  {
+   "id": "CODE",
+   "name": "Code repositories"
+  },
+  {
+   "id": "PROD",
+   "name": "Production cloud"
+  },
+  {
+   "id": "HRS",
+   "name": "HR system"
+  },
+  {
+   "id": "MAIL",
+   "name": "Email and calendar"
+  },
+  {
+   "id": "DW",
+   "name": "Data warehouse"
+  }
+ ],
+ "people": {
+  "Marisol Vega": "Active",
+  "Tom Becker": "Active",
+  "Kenji Mori": "Active",
+  "Marcus Webb": "Active",
+  "Dana Brooks": "Active",
+  "Bea Lopez": "Active",
+  "Luis Romero": "Active",
+  "Dale Whitford": "Left the company",
+  "Sam Okoye": "On leave",
+  "Jen Alvarez": "Active",
+  "Omar Haddad": "Active"
+ },
+ "identities": [
+  {
+   "id": "AG1",
+   "name": "invoice-agent",
+   "kind": "agent",
+   "owner": "Marisol Vega",
+   "purpose": "Reads supplier invoices from email and enters them for payment"
+  },
+  {
+   "id": "AG2",
+   "name": "expense-agent",
+   "kind": "agent",
+   "owner": "Marisol Vega",
+   "purpose": "Checks expense reports against policy"
+  },
+  {
+   "id": "AG3",
+   "name": "support-copilot",
+   "kind": "agent",
+   "owner": "Tom Becker",
+   "purpose": "Drafts replies in the support desk (Support Copilot)"
+  },
+  {
+   "id": "AG4",
+   "name": "code-review-bot",
+   "kind": "agent",
+   "owner": "Kenji Mori",
+   "purpose": "Comments on pull requests"
+  },
+  {
+   "id": "AG5",
+   "name": "sales-email-agent",
+   "kind": "agent",
+   "owner": "Marcus Webb",
+   "purpose": "Drafts and sends follow-up emails from the CRM"
+  },
+  {
+   "id": "AG6",
+   "name": "hr-chatbot",
+   "kind": "agent",
+   "owner": "Dana Brooks",
+   "purpose": "Answers HR policy questions (Harper, tested in JA-04)"
+  },
+  {
+   "id": "AG7",
+   "name": "meeting-notes-agent",
+   "kind": "agent",
+   "owner": "Bea Lopez",
+   "purpose": "Summarizes meetings and emails the notes"
+  },
+  {
+   "id": "AG8",
+   "name": "ops-forecast-agent",
+   "kind": "agent",
+   "owner": "Luis Romero",
+   "purpose": "Forecasts warehouse demand"
+  },
+  {
+   "id": "SA1",
+   "name": "svc-payroll-sync",
+   "kind": "service",
+   "owner": "Dale Whitford",
+   "purpose": "Sends payroll files to PayCadence and funds the payroll account"
+  },
+  {
+   "id": "SA2",
+   "name": "svc-backup",
+   "kind": "service",
+   "owner": "Sam Okoye",
+   "purpose": "Nightly backups"
+  },
+  {
+   "id": "SA3",
+   "name": "svc-deploy",
+   "kind": "service",
+   "owner": "Kenji Mori",
+   "purpose": "Deploys releases to production"
+  },
+  {
+   "id": "SA4",
+   "name": "svc-crm-sync",
+   "kind": "service",
+   "owner": "Jen Alvarez",
+   "purpose": "Syncs orders into the CRM"
+  },
+  {
+   "id": "SA5",
+   "name": "svc-reporting",
+   "kind": "service",
+   "owner": "Omar Haddad",
+   "purpose": "Builds finance reports"
+  },
+  {
+   "id": "SA6",
+   "name": "svc-legacy-ftp",
+   "kind": "service",
+   "owner": null,
+   "purpose": "Old file transfer job; no intake on file"
+  }
+ ],
+ "grants": [
+  {
+   "id": "G01",
+   "identity": "AG1",
+   "system": "PAY",
+   "level": "read",
+   "declared": true,
+   "used30": 2104,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G02",
+   "identity": "AG1",
+   "system": "PAY",
+   "level": "write",
+   "declared": true,
+   "used30": 612,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G03",
+   "identity": "AG1",
+   "system": "PAY",
+   "level": "approve",
+   "declared": false,
+   "used30": 41,
+   "last_used": 0,
+   "approved_value": 118400
+  },
+  {
+   "id": "G04",
+   "identity": "AG1",
+   "system": "MAIL",
+   "level": "read",
+   "declared": true,
+   "used30": 880,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G05",
+   "identity": "AG1",
+   "system": "MAIL",
+   "level": "write",
+   "declared": false,
+   "used30": 0,
+   "last_used": null,
+   "approved_value": null
+  },
+  {
+   "id": "G06",
+   "identity": "AG1",
+   "system": "DW",
+   "level": "read",
+   "declared": false,
+   "used30": 0,
+   "last_used": 140,
+   "approved_value": null
+  },
+  {
+   "id": "G07",
+   "identity": "AG2",
+   "system": "PAY",
+   "level": "read",
+   "declared": true,
+   "used30": 455,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G08",
+   "identity": "AG2",
+   "system": "MAIL",
+   "level": "read",
+   "declared": true,
+   "used30": 300,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G09",
+   "identity": "AG2",
+   "system": "HRS",
+   "level": "read",
+   "declared": false,
+   "used30": 0,
+   "last_used": 200,
+   "approved_value": null
+  },
+  {
+   "id": "G10",
+   "identity": "AG3",
+   "system": "SUP",
+   "level": "read",
+   "declared": true,
+   "used30": 5120,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G11",
+   "identity": "AG3",
+   "system": "SUP",
+   "level": "write",
+   "declared": true,
+   "used30": 1940,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G12",
+   "identity": "AG3",
+   "system": "CRM",
+   "level": "read",
+   "declared": true,
+   "used30": 760,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G13",
+   "identity": "AG3",
+   "system": "CRM",
+   "level": "write",
+   "declared": false,
+   "used30": 0,
+   "last_used": null,
+   "approved_value": null
+  },
+  {
+   "id": "G14",
+   "identity": "AG3",
+   "system": "MAIL",
+   "level": "write",
+   "declared": true,
+   "used30": 410,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G15",
+   "identity": "AG4",
+   "system": "CODE",
+   "level": "read",
+   "declared": true,
+   "used30": 3300,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G16",
+   "identity": "AG4",
+   "system": "CODE",
+   "level": "write",
+   "declared": true,
+   "used30": 920,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G17",
+   "identity": "AG4",
+   "system": "CODE",
+   "level": "approve",
+   "declared": false,
+   "used30": 0,
+   "last_used": 95,
+   "approved_value": null
+  },
+  {
+   "id": "G18",
+   "identity": "AG5",
+   "system": "CRM",
+   "level": "read",
+   "declared": true,
+   "used30": 1210,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G19",
+   "identity": "AG5",
+   "system": "CRM",
+   "level": "write",
+   "declared": true,
+   "used30": 330,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G20",
+   "identity": "AG5",
+   "system": "MAIL",
+   "level": "write",
+   "declared": true,
+   "used30": 2050,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G21",
+   "identity": "AG6",
+   "system": "HRS",
+   "level": "read",
+   "declared": true,
+   "used30": 4400,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G22",
+   "identity": "AG6",
+   "system": "HRS",
+   "level": "write",
+   "declared": false,
+   "used30": 0,
+   "last_used": null,
+   "approved_value": null
+  },
+  {
+   "id": "G23",
+   "identity": "AG7",
+   "system": "MAIL",
+   "level": "read",
+   "declared": true,
+   "used30": 1600,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G24",
+   "identity": "AG7",
+   "system": "MAIL",
+   "level": "write",
+   "declared": true,
+   "used30": 140,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G25",
+   "identity": "AG8",
+   "system": "DW",
+   "level": "read",
+   "declared": true,
+   "used30": 270,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G26",
+   "identity": "AG8",
+   "system": "DW",
+   "level": "write",
+   "declared": false,
+   "used30": 0,
+   "last_used": 120,
+   "approved_value": null
+  },
+  {
+   "id": "G27",
+   "identity": "AG8",
+   "system": "PROD",
+   "level": "read",
+   "declared": false,
+   "used30": 0,
+   "last_used": null,
+   "approved_value": null
+  },
+  {
+   "id": "G28",
+   "identity": "SA1",
+   "system": "PRL",
+   "level": "read",
+   "declared": true,
+   "used30": 30,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G29",
+   "identity": "SA1",
+   "system": "PRL",
+   "level": "write",
+   "declared": true,
+   "used30": 30,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G30",
+   "identity": "SA1",
+   "system": "PAY",
+   "level": "write",
+   "declared": true,
+   "used30": 4,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G31",
+   "identity": "SA2",
+   "system": "PROD",
+   "level": "read",
+   "declared": true,
+   "used30": 30,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G32",
+   "identity": "SA2",
+   "system": "DW",
+   "level": "read",
+   "declared": true,
+   "used30": 30,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G33",
+   "identity": "SA2",
+   "system": "HRS",
+   "level": "read",
+   "declared": true,
+   "used30": 30,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G34",
+   "identity": "SA3",
+   "system": "CODE",
+   "level": "read",
+   "declared": true,
+   "used30": 900,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G35",
+   "identity": "SA3",
+   "system": "PROD",
+   "level": "write",
+   "declared": true,
+   "used30": 210,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G36",
+   "identity": "SA3",
+   "system": "PROD",
+   "level": "approve",
+   "declared": true,
+   "used30": 205,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G37",
+   "identity": "SA4",
+   "system": "CRM",
+   "level": "write",
+   "declared": true,
+   "used30": 8800,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G38",
+   "identity": "SA4",
+   "system": "DW",
+   "level": "write",
+   "declared": true,
+   "used30": 30,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G39",
+   "identity": "SA5",
+   "system": "DW",
+   "level": "read",
+   "declared": true,
+   "used30": 60,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G40",
+   "identity": "SA5",
+   "system": "PAY",
+   "level": "read",
+   "declared": true,
+   "used30": 30,
+   "last_used": 0,
+   "approved_value": null
+  },
+  {
+   "id": "G41",
+   "identity": "SA5",
+   "system": "PRL",
+   "level": "read",
+   "declared": false,
+   "used30": 0,
+   "last_used": 120,
+   "approved_value": null
+  },
+  {
+   "id": "G42",
+   "identity": "SA6",
+   "system": "PAY",
+   "level": "read",
+   "declared": false,
+   "used30": 0,
+   "last_used": 400,
+   "approved_value": null
+  },
+  {
+   "id": "G43",
+   "identity": "SA6",
+   "system": "MAIL",
+   "level": "write",
+   "declared": false,
+   "used30": 0,
+   "last_used": 400,
+   "approved_value": null
+  }
+ ],
+ "policies": [
+  {
+   "id": "P1",
+   "title": "AI agents never hold approve",
+   "text": "An agent can draft, enter, and recommend. A person approves (JA-08)."
+  },
+  {
+   "id": "P2",
+   "title": "No write and approve on the same system",
+   "text": "Whoever creates a payment, change, or merge can't also approve it."
+  },
+  {
+   "id": "P3",
+   "title": "Unused for 90 days or never used: remove",
+   "text": "Access nobody uses is access an attacker can."
+  },
+  {
+   "id": "P4",
+   "title": "Every identity has a current human owner",
+   "text": "From HR: an owner who has left can't answer for the access."
+  },
+  {
+   "id": "P5",
+   "title": "Every grant was declared at intake",
+   "text": "Compared with the JA-02 intake form. Anything else is drift."
+  }
+ ],
+ "suggested_owner": {
+  "SA1": "Priya Nair",
+  "SA6": null
+ }
+}

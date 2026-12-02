@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Aby Rao">
+<title>Least · Permission matrix for AI agents and service accounts</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="m14.5 17.5 2 2 4-4"/></svg></div>
+    <div><div class="brand-title">Least</div><div class="brand-sub">JA-06 · permission matrix for AI agents and service accounts</div></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab active" data-view="matrix" role="tab" aria-selected="true"><kbd>1</kbd>Matrix</button>
+    <button class="tab" data-view="policy" role="tab" aria-selected="false"><kbd>2</kbd>Policy checks</button>
+    <button class="tab" data-view="plan" role="tab" aria-selected="false"><kbd>3</kbd>Right-size</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="tools">
+    <div class="persona" data-tip="Who is using the matrix. Approvals check this role.">
+      <label for="persona">Viewing as</label>
+      <select id="persona"></select>
+    </div>
+    <button class="btn" id="btnChecks" data-tip="Known-answer checks K1 to K9, run live against the engine.">Checks <span class="count" id="checkCount">–</span></button>
+    <button class="btn" id="btnLog" data-tip="Every acceptance, exception, owner change, and applied plan, with who did it and when.">Log <span class="count" id="logCount">0</span></button>
+    <button class="btn icon" id="btnPresenter" aria-label="Presenter mode" data-tip="Presenter mode: larger type for the projector (P).">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    </button>
+    <button class="btn" id="btnReset" data-tip="Start over: clears acceptances, exceptions, owner changes, applied plans, and the log.">Reset</button>
+  </div>
+</header>
+
+<div class="strip" id="strip"></div>
+
+<main id="main">
+  <section class="view active" id="view-matrix" role="tabpanel" aria-label="Matrix">
+    <div class="view-head"><div><h1>What can each agent and service account do?</h1><div class="sub">Read, write, and approve, across 9 systems. Compared with what each one declared at intake and what it used in 30 days.</div></div><div class="spacer"></div><div class="seg" role="group" aria-label="Show"><button data-mode="now" class="on">Now</button><button data-mode="after">After right-sizing</button></div></div>
+    <div class="mx-body">
+      <div class="card"><div class="mx" id="mx"></div><div class="legend"><span><b class="lv">R</b> read</span><span><b class="lv">W</b> write</span><span><b class="lv A">A</b> approve</span><span><b class="lv flag">W</b> breaks a policy</span><span><b class="lv gone">W</b> removed by the plan</span><span><b class="lv kept">A</b> kept by exception</span><span class="muted">Click a row for details.</span></div></div>
+      <div class="card" id="idCard"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-policy" role="tabpanel" aria-label="Policy checks">
+    <div class="view-head"><div><h1>Which grants break the rules?</h1><div class="sub">Five checks on every grant. A grant can break more than one.</div></div></div>
+    <div class="card pol-card"><div class="pols" id="pols"></div></div>
+  </section>
+
+  <section class="view" id="view-plan" role="tabpanel" aria-label="Right-size">
+    <div class="view-head"><div><h1>What do we take away, and who agrees?</h1><div class="sub">The owner accepts each plan, the CISO decides any exception, and the IAM lead applies it.</div></div></div>
+    <div class="pl-body">
+      <div class="card"><div class="card-h">Identities <span class="sub" id="plSub"></span></div><ul class="ids" id="ids"></ul></div>
+      <div class="card" id="plan"></div>
+      <div class="card"><div class="card-h">For the CISO <span class="sub" id="cisoSub"></span></div><ul class="exc" id="exc"></ul></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">For demo purposes only. All data is fictional and does not represent any organization. · Built by Aby Rao</footer>
+
+<aside class="sheet" id="logSheet" aria-label="Activity log" aria-hidden="true">
+  <div class="sheet-h">Activity log <div class="spacer"></div><button class="btn sm" data-close="logSheet">Close</button></div>
+  <ol class="log" id="logList"></ol>
+</aside>
+<aside class="sheet wide" id="checksSheet" aria-label="Known-answer checks" aria-hidden="true">
+  <div class="sheet-h">Known-answer checks <span class="sub" id="checksSub"></span><div class="spacer"></div><button class="btn sm" id="rerunChecks">Run again</button><button class="btn sm" data-close="checksSheet">Close</button></div>
+  <div class="checks" id="checksList"></div>
+</aside>
+<div class="dialog-wrap" id="dlgWrap" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dialog-h"><span id="dlgTitle"></span><div class="spacer"></div><button class="btn sm" data-close="dlgWrap">Close</button></div>
+    <div class="dialog-b" id="dlgBody"></div>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
