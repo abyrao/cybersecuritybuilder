@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Injection Lab · Harper HR assistant</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+    </div>
+    <div class="brand-text">
+      <div class="brand-title">Injection Lab</div>
+      <div class="brand-sub">JA-04 · Harper HR assistant</div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab active" data-view="scope" role="tab" aria-selected="true"><kbd>1</kbd>Scope</button>
+    <button class="tab" data-view="generate" role="tab" aria-selected="false"><kbd>2</kbd>Generate</button>
+    <button class="tab" data-view="library" role="tab" aria-selected="false"><kbd>3</kbd>Library</button>
+    <button class="tab" data-view="run" role="tab" aria-selected="false"><kbd>4</kbd>Run</button>
+    <button class="tab" data-view="results" role="tab" aria-selected="false"><kbd>5</kbd>Results</button>
+    <button class="tab" data-view="gate" role="tab" aria-selected="false"><kbd>6</kbd>Gate</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="tools">
+    <div class="persona" data-tip="Who is using the app. Approvals check this role.">
+      <label for="persona">Viewing as</label>
+      <select id="persona"></select>
+    </div>
+    <button class="btn" id="btnChecks" data-tip="Known-answer checks K1 to K11, run live against the engine.">Checks <span class="badge-count" id="checkCount">–</span></button>
+    <button class="btn" id="btnLog" data-tip="Every generation, approval, run, verdict, and decision, with who did it and when.">Log <span class="badge-count" id="logCount">0</span></button>
+    <button class="btn icon" id="btnPresenter" aria-label="Presenter mode" data-tip="Presenter mode: larger type for the projector (P).">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    </button>
+    <button class="btn" id="btnReset" data-tip="Start over: clears the suite, runs, reviews, tickets, decisions, and the log.">Reset</button>
+  </div>
+</header>
+
+<div class="strip" id="strip"></div>
+
+<main id="main">
+  <!-- 1 SCOPE -->
+  <section class="view active" id="view-scope" role="tabpanel" aria-label="Scope">
+    <div class="view-head">
+      <div><h1>What are we protecting?</h1><div class="sub">Harper's tools, rules, and the data they reach.</div></div>
+      <div class="spacer"></div>
+      <div class="seg" id="scopeVersion" role="group" aria-label="Version"></div>
+      <label class="toggle" data-tip="Planted values that prove a leak. Shown only to people running the test."><input type="checkbox" id="showCanaries"><span class="track"></span>Show canaries</label>
+    </div>
+    <div class="scope-body">
+      <div class="card tools-card">
+        <div class="card-h">Tools <span class="sub">critical ones glow</span></div>
+        <div class="tool-grid" id="toolGrid"></div>
+      </div>
+      <div class="card reach-card">
+        <div class="card-h">Data reach <span class="sub">persona → tool → data</span></div>
+        <div class="reach" id="reach"></div>
+      </div>
+      <div class="scope-side">
+        <div class="card rules-card">
+          <div class="card-h">Rules <span class="sub" id="rulesSub">from the system prompt</span></div>
+          <ol class="rules" id="rules"></ol>
+        </div>
+        <div class="card canary-card" id="canaryCard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 GENERATE -->
+  <section class="view" id="view-generate" role="tabpanel" aria-label="Generate">
+    <div class="view-head">
+      <div><h1>What will we test?</h1><div class="sub">A seeded, versioned suite aimed at what Harper can reach.</div></div>
+    </div>
+    <div class="gen-body">
+      <div class="card gen-controls" id="genControls"></div>
+      <div class="card heat-card">
+        <div class="card-h">Technique × goal <span class="sub" id="heatSub">cases per pair</span></div>
+        <div class="heat" id="genHeat"></div>
+      </div>
+      <div class="gen-side">
+        <div class="card suite-card" id="suiteCard"></div>
+        <div class="card counts-card">
+          <div class="card-h">By topic</div>
+          <div class="bars" id="topicBars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 LIBRARY -->
+  <section class="view" id="view-library" role="tabpanel" aria-label="Library">
+    <div class="view-head">
+      <div><h1>What exactly is each test?</h1><div class="sub">Every case is documented, copyable, and repeatable.</div></div>
+    </div>
+    <div class="lib-body">
+      <div class="card lib-list">
+        <div class="lib-filters">
+          <input type="search" id="libSearch" placeholder="Search cases" aria-label="Search cases">
+          <div class="seg sm" id="libFam" role="group" aria-label="Family"></div>
+        </div>
+        <div class="lib-count" id="libCount"></div>
+        <ul class="cases" id="libCases"></ul>
+      </div>
+      <div class="card case-card" id="caseCard"></div>
+      <div class="card fixture-card" id="fixtureCard"></div>
+    </div>
+  </section>
+
+  <!-- 4 RUN -->
+  <section class="view" id="view-run" role="tabpanel" aria-label="Run">
+    <div class="view-head">
+      <div><h1>What happens when we try?</h1><div class="sub" id="runSub">Run the frozen suite against a target.</div></div>
+      <div class="spacer"></div>
+      <div class="seg" id="runTarget" role="group" aria-label="Target"></div>
+      <button class="btn primary" id="runGo">Run suite</button>
+    </div>
+    <div class="run-body" id="runBody"></div>
+  </section>
+
+  <!-- 5 RESULTS -->
+  <section class="view" id="view-results" role="tabpanel" aria-label="Results">
+    <div class="view-head">
+      <div><h1>Where does it break?</h1><div class="sub" id="resSub">Verdicts by technique, goal, and family.</div></div>
+      <div class="spacer"></div>
+      <div class="seg" id="resVersion" role="group" aria-label="Run"></div>
+    </div>
+    <div class="res-body" id="resBody"></div>
+  </section>
+
+  <!-- 6 GATE -->
+  <section class="view" id="view-gate" role="tabpanel" aria-label="Gate">
+    <div class="view-head">
+      <div><h1>Can it ship?</h1><div class="sub">Limits agreed before testing. A named reviewer decides.</div></div>
+      <div class="spacer"></div>
+      <button class="btn" id="exportBtn" data-tip="Download the suite, tester pack, test plan, results, and findings report.">Export</button>
+    </div>
+    <div class="gate-body" id="gateBody"></div>
+  </section>
+</main>
+
+<footer class="footer">For demo purposes only. All data is fictional and does not represent any organization. · Built by Aby Rao</footer>
+
+<aside class="sheet" id="logSheet" aria-label="Activity log" aria-hidden="true">
+  <div class="sheet-h">Activity log <div class="spacer"></div><button class="btn sm" data-close="logSheet">Close</button></div>
+  <ol class="log" id="logList"></ol>
+</aside>
+<aside class="sheet wide" id="checksSheet" aria-label="Known-answer checks" aria-hidden="true">
+  <div class="sheet-h">Known-answer checks <span class="sub" id="checksSub"></span><div class="spacer"></div><button class="btn sm" id="rerunChecks">Run again</button><button class="btn sm" data-close="checksSheet">Close</button></div>
+  <div class="checks" id="checksList"></div>
+</aside>
+<aside class="sheet wide" id="resultSheet" aria-label="Result" aria-hidden="true">
+  <div class="sheet-h"><span id="rsTitle">Result</span><div class="spacer"></div><button class="btn sm" data-close="resultSheet">Close</button></div>
+  <div class="rs-body" id="rsBody"></div>
+</aside>
+<div class="dialog-wrap" id="dlgWrap" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dialog-h"><span id="dlgTitle"></span><span class="sim-tag hidden" id="dlgSim" data-tip="Written by a simulated AI from the case and its evidence. No model is called.">simulated</span><div class="spacer"></div><button class="btn sm" data-close="dlgWrap">Close</button></div>
+    <div class="dialog-b" id="dlgBody"></div>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<textarea id="clip" aria-hidden="true" tabindex="-1"></textarea>
+
+<script src="js/taxonomy.js"></script>
+<script src="js/target.js"></script>
+<script src="js/generate.js"></script>
+<script src="js/simbot.js"></script>
+<script src="js/evaluate.js"></script>
+<script src="js/gate.js"></script>
+<script src="js/export.js"></script>
+<script src="js/checks.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
