@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Aby Rao">
+<title>Context · Asset context finder</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M8 10.5h5M10.5 8v5"/></svg></div>
+    <div><div class="brand-title">Context</div><div class="brand-sub">OC-08 · asset context finder</div></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab active" data-view="lookup" role="tab" aria-selected="true"><kbd>1</kbd>Lookup</button>
+    <button class="tab" data-view="sources" role="tab" aria-selected="false"><kbd>2</kbd>Sources</button>
+    <button class="tab" data-view="map" role="tab" aria-selected="false"><kbd>3</kbd>Impact</button>
+    <button class="tab" data-view="actions" role="tab" aria-selected="false"><kbd>4</kbd>Actions</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="tools">
+    <div class="persona" data-tip="Who is using the finder. Approvals check this role.">
+      <label for="persona">Viewing as</label>
+      <select id="persona"></select>
+    </div>
+    <button class="btn" id="btnChecks" data-tip="Known-answer checks K1 to K11, run live against the engine.">Checks <span class="count" id="checkCount">–</span></button>
+    <button class="btn" id="btnLog" data-tip="Every lookup, request, approval, and note, with who did it and when.">Log <span class="count" id="logCount">0</span></button>
+    <button class="btn icon" id="btnPresenter" aria-label="Presenter mode" data-tip="Presenter mode: larger type for the projector (P).">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    </button>
+    <button class="btn" id="btnReset" data-tip="Start over: clears lookups, requests, approvals, notes, and the log.">Reset</button>
+  </div>
+</header>
+
+<div class="strip" id="strip"></div>
+
+<main id="main">
+  <section class="view active" id="view-lookup" role="tabpanel" aria-label="Lookup">
+    <div class="view-head"><div><h1>What is this thing?</h1><div class="sub">One lookup across 10 sources: what it is, who owns it, and who to call.</div></div></div>
+    <div class="lk-body">
+      <div class="lk-left">
+        <div class="card search">
+          <form id="searchForm" autocomplete="off"><label for="q" class="card-h">IP, hostname, or app</label>
+            <div class="qrow"><input id="q" type="text" spellcheck="false" placeholder="10.42.8.17" data-tip="Type an IP address, a hostname, or an app or service name, then press Enter."><button class="btn primary" type="submit">Find</button></div>
+          </form>
+          <div class="hint" id="hint"></div>
+        </div>
+        <div class="card alert" id="alertCard"></div>
+        <div class="card grow"><div class="card-h">Try <span class="sub">demo lookups</span></div><div class="tries" id="tries"></div></div>
+      </div>
+      <div class="card asset" id="assetCard"></div>
+      <div class="lk-right">
+        <div class="card grow"><div class="card-h">Sources checked <span class="sub" id="srcSub"></span></div><ul class="srcs" id="srcs"></ul></div>
+        <div class="card"><div class="card-h">Who to call</div><ul class="calls" id="calls"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-sources" role="tabpanel" aria-label="Sources">
+    <div class="view-head"><div><h1>Where do the sources disagree?</h1><div class="sub" id="srcViewSub">Every field, every source. The highlighted cell is the one the card uses.</div></div></div>
+    <div class="card matrix-card"><div class="matrix" id="matrix"></div>
+      <div class="legend"><span><i class="lg win"></i>Used on the card</span><span><i class="lg ok"></i>Agrees</span><span><i class="lg bad"></i>Disagrees</span><span><i class="lg old"></i>Record older than 180 days</span><span class="muted">Click a source name to open its record.</span></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-map" role="tabpanel" aria-label="Impact">
+    <div class="view-head"><div><h1>What breaks if we touch it?</h1><div class="sub">What it connects to, the business service behind it, and the supplier.</div></div></div>
+    <div class="map-body">
+      <div class="card"><div class="card-h">Connections <span class="sub">from flow logs and the identity provider</span></div><div class="graph" id="graph"></div></div>
+      <div class="map-side">
+        <div class="card" id="impact"></div>
+        <div class="card" id="supplier"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-actions" role="tabpanel" aria-label="Actions">
+    <div class="view-head"><div><h1>What do we do about it?</h1><div class="sub">The finder suggests. People request, approve, and send.</div></div></div>
+    <div class="act-body">
+      <div class="card" id="actFix"></div>
+      <div class="card" id="actBlock"></div>
+      <div class="card" id="actNote"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">For demo purposes only. All data is fictional and does not represent any organization. · Built by Aby Rao</footer>
+
+<aside class="sheet" id="logSheet" aria-label="Activity log" aria-hidden="true">
+  <div class="sheet-h">Activity log <div class="spacer"></div><button class="btn sm" data-close="logSheet">Close</button></div>
+  <ol class="log" id="logList"></ol>
+</aside>
+<aside class="sheet wide" id="checksSheet" aria-label="Known-answer checks" aria-hidden="true">
+  <div class="sheet-h">Known-answer checks <span class="sub" id="checksSub"></span><div class="spacer"></div><button class="btn sm" id="rerunChecks">Run again</button><button class="btn sm" data-close="checksSheet">Close</button></div>
+  <div class="checks" id="checksList"></div>
+</aside>
+<div class="dialog-wrap" id="dlgWrap" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dialog-h"><span id="dlgTitle"></span><span class="sim-tag hidden" id="dlgSim" data-tip="Written by a simulated AI. No model is called.">simulated</span><div class="spacer"></div><button class="btn sm" data-close="dlgWrap">Close</button></div>
+    <div class="dialog-b" id="dlgBody"></div>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

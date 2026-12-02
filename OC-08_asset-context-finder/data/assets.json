@@ -1,0 +1,892 @@
+{
+ "created_by": "Aby Rao",
+ "as_of": "2026-12-02",
+ "sources": [
+  {
+   "id": "cmdb",
+   "name": "CMDB",
+   "knows": "Configuration items, owners, status",
+   "minutes": 5
+  },
+  {
+   "id": "dns",
+   "name": "DNS",
+   "knows": "Hostname and address records",
+   "minutes": 2
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud inventory",
+   "knows": "Instances, tags, running state",
+   "minutes": 6
+  },
+  {
+   "id": "ipam",
+   "name": "IP address management",
+   "knows": "Subnet allocations and environments",
+   "minutes": 3
+  },
+  {
+   "id": "idp",
+   "name": "Identity provider",
+   "knows": "App catalog and app owners",
+   "minutes": 4
+  },
+  {
+   "id": "asm",
+   "name": "Attack surface scan",
+   "knows": "Internet-exposed ports and services",
+   "minutes": 5
+  },
+  {
+   "id": "flows",
+   "name": "Flow logs",
+   "knows": "Traffic seen in the last 7 days",
+   "minutes": 6
+  },
+  {
+   "id": "hr",
+   "name": "HR directory",
+   "knows": "Employment status and managers",
+   "minutes": 3
+  },
+  {
+   "id": "proc",
+   "name": "Procurement",
+   "knows": "Suppliers, contracts, SOC 2 status",
+   "minutes": 4
+  },
+  {
+   "id": "bia",
+   "name": "Business impact analysis",
+   "knows": "Criticality and data held",
+   "minutes": 3
+  }
+ ],
+ "fields": [
+  {
+   "id": "hostname",
+   "label": "Hostname",
+   "authority": [
+    "dns",
+    "cloud",
+    "cmdb"
+   ]
+  },
+  {
+   "id": "ips",
+   "label": "IP addresses",
+   "authority": [
+    "dns",
+    "cloud",
+    "ipam",
+    "cmdb"
+   ]
+  },
+  {
+   "id": "environment",
+   "label": "Environment",
+   "authority": [
+    "cloud",
+    "ipam",
+    "cmdb"
+   ]
+  },
+  {
+   "id": "status",
+   "label": "Status",
+   "authority": [
+    "flows",
+    "cloud",
+    "cmdb"
+   ]
+  },
+  {
+   "id": "service",
+   "label": "Business service",
+   "authority": [
+    "idp",
+    "cloud",
+    "cmdb"
+   ]
+  },
+  {
+   "id": "criticality",
+   "label": "Criticality",
+   "authority": [
+    "bia",
+    "cmdb"
+   ]
+  },
+  {
+   "id": "owner",
+   "label": "Owner",
+   "authority": [
+    "idp",
+    "cmdb"
+   ]
+  },
+  {
+   "id": "owner_status",
+   "label": "Owner status",
+   "authority": [
+    "hr"
+   ]
+  },
+  {
+   "id": "data",
+   "label": "Data held",
+   "authority": [
+    "bia",
+    "cmdb"
+   ]
+  },
+  {
+   "id": "exposure",
+   "label": "Internet exposure",
+   "authority": [
+    "asm"
+   ]
+  },
+  {
+   "id": "supplier",
+   "label": "Supplier",
+   "authority": [
+    "proc",
+    "idp",
+    "cmdb"
+   ]
+  },
+  {
+   "id": "last_seen",
+   "label": "Last seen",
+   "authority": [
+    "flows",
+    "cloud"
+   ]
+  }
+ ],
+ "carries": {
+  "cmdb": [
+   "hostname",
+   "ips",
+   "environment",
+   "status",
+   "service",
+   "criticality",
+   "owner",
+   "data",
+   "supplier"
+  ],
+  "dns": [
+   "hostname",
+   "ips"
+  ],
+  "cloud": [
+   "hostname",
+   "ips",
+   "environment",
+   "status",
+   "service",
+   "last_seen"
+  ],
+  "ipam": [
+   "ips",
+   "environment"
+  ],
+  "idp": [
+   "service",
+   "owner",
+   "supplier"
+  ],
+  "asm": [
+   "exposure",
+   "ips"
+  ],
+  "flows": [
+   "status",
+   "last_seen"
+  ],
+  "hr": [
+   "owner_status"
+  ],
+  "proc": [
+   "supplier"
+  ],
+  "bia": [
+   "criticality",
+   "data"
+  ]
+ },
+ "people": {
+  "Dale Whitford": {
+   "status": "Left the company",
+   "since": "2026-08-03",
+   "manager": "Priya Nair",
+   "manager_title": "Director, Payroll Systems",
+   "phone": "x4417"
+  },
+  "Priya Nair": {
+   "status": "Active",
+   "manager": "VP Payroll",
+   "manager_title": "VP Payroll",
+   "phone": "x4410"
+  },
+  "Marcus Lee": {
+   "status": "Active",
+   "manager": "Director, IT Infrastructure",
+   "manager_title": "Director, IT Infrastructure",
+   "phone": "x2201"
+  },
+  "Jen Alvarez": {
+   "status": "Active",
+   "manager": "VP Sales Operations",
+   "manager_title": "VP Sales Operations",
+   "phone": "x3302"
+  },
+  "Tom Becker": {
+   "status": "Active",
+   "manager": "VP Customer Support",
+   "manager_title": "VP Customer Support",
+   "phone": "x5120"
+  },
+  "Ana Ruiz": {
+   "status": "Active",
+   "manager": "VP Engineering",
+   "manager_title": "VP Engineering",
+   "phone": "x6011"
+  },
+  "Sam Okoye": {
+   "status": "On leave",
+   "since": "2026-11-10",
+   "manager": "Director, IT Infrastructure",
+   "manager_title": "Director, IT Infrastructure",
+   "phone": "x2215"
+  },
+  "Lena Fischer": {
+   "status": "Active",
+   "manager": "CISO",
+   "manager_title": "CISO",
+   "phone": "x7001"
+  },
+  "Ravi Shah": {
+   "status": "Active",
+   "manager": "VP Marketing",
+   "manager_title": "VP Marketing",
+   "phone": "x3410"
+  },
+  "Facilities team": {
+   "status": "Team",
+   "manager": "Facilities Manager",
+   "manager_title": "Facilities Manager",
+   "phone": "x1000"
+  }
+ },
+ "suppliers": {
+  "PayCadence": {
+   "contract": "Payroll processing",
+   "renewal": "2027-01-15",
+   "soc2": "Reviewed: renew with conditions (2 gaps on our side)"
+  },
+  "Orbital CRM": {
+   "contract": "Customer relationship management",
+   "renewal": "2027-08-01",
+   "soc2": "On file, not reviewed"
+  },
+  "Helix": {
+   "contract": "Contact center telephony (Helix Voice)",
+   "renewal": "2027-03-01",
+   "soc2": "Hold: report doesn't cover Helix Voice"
+  },
+  "CloudVault Backup": {
+   "contract": "Backup for HR file shares",
+   "renewal": "2027-02-09",
+   "soc2": "Hold: report 14 months old"
+  },
+  "Brightline Benefits": {
+   "contract": "Benefits administration",
+   "renewal": "2027-06-30",
+   "soc2": "On file, not reviewed"
+  },
+  "NimbusCloud": {
+   "contract": "Infrastructure hosting",
+   "renewal": "2027-09-30",
+   "soc2": "On file, not reviewed"
+  }
+ },
+ "services": {
+  "Payroll": 41000,
+  "Customer Portal": 68000,
+  "CRM": 22000,
+  "Contact Center": 31000,
+  "Benefits": 6000,
+  "Backups": 12000,
+  "Identity": 95000,
+  "Engineering": 4000,
+  "Office": 500,
+  "Marketing Web": 9000,
+  "Security": 15000
+ },
+ "assets": [
+  {
+   "id": "A01",
+   "truth": {
+    "hostname": "PAY-SFTP-01",
+    "ips": [
+     "10.42.8.17",
+     "203.0.113.24"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Payroll",
+    "criticality": "Tier 1",
+    "owner": "Dale Whitford",
+    "data": "Payroll files: SSNs, bank accounts",
+    "exposure": "TCP 22 (SFTP) open to the internet",
+    "supplier": "PayCadence",
+    "last_seen": "Today, 02:06"
+   },
+   "what": "The file-transfer server that sends payroll files to PayCadence every pay cycle.",
+   "sources": {
+    "cmdb": 412,
+    "dns": 3,
+    "cloud": 0,
+    "ipam": 40,
+    "idp": 60,
+    "asm": 1,
+    "flows": 0,
+    "hr": 0,
+    "proc": 30,
+    "bia": 120
+   },
+   "differ": {
+    "cmdb": {
+     "hostname": "FTP-LEGACY-02",
+     "status": "Decommissioned",
+     "owner": "Infrastructure team",
+     "ips": [
+      "10.42.8.17"
+     ],
+     "service": "Payroll"
+    },
+    "ipam": {
+     "ips": [
+      "10.42.8.17"
+     ]
+    },
+    "dns": {},
+    "cloud": {
+     "ips": [
+      "10.42.8.17"
+     ]
+    },
+    "asm": {
+     "ips": [
+      "203.0.113.24"
+     ]
+    }
+   },
+   "query_examples": [
+    "10.42.8.17",
+    "203.0.113.24",
+    "PAY-SFTP-01",
+    "paysftp"
+   ]
+  },
+  {
+   "id": "A02",
+   "truth": {
+    "hostname": "crm-api",
+    "ips": [
+     "10.20.3.11",
+     "10.20.3.12"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "CRM",
+    "criticality": "Tier 2",
+    "owner": "Jen Alvarez",
+    "data": "Customer contacts and deals",
+    "exposure": "None (internal)",
+    "supplier": "Orbital CRM",
+    "last_seen": "Today, 01:58"
+   },
+   "what": "The integration API that syncs orders into Orbital CRM. Two load-balanced nodes.",
+   "sources": {
+    "cmdb": 45,
+    "dns": 2,
+    "cloud": 0,
+    "ipam": 60,
+    "idp": 20,
+    "flows": 0,
+    "hr": 0,
+    "proc": 30,
+    "bia": 90
+   },
+   "differ": {},
+   "query_examples": [
+    "crm-api"
+   ]
+  },
+  {
+   "id": "A03",
+   "truth": {
+    "hostname": "cust-portal-web",
+    "ips": [
+     "10.30.1.20",
+     "198.51.100.40"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Customer Portal",
+    "criticality": "Tier 1",
+    "owner": "Tom Becker",
+    "data": "Customer accounts and order history",
+    "exposure": "TCP 443 behind the web application firewall",
+    "supplier": "NimbusCloud",
+    "last_seen": "Today, 02:05"
+   },
+   "what": "The web front end customers sign in to.",
+   "sources": {
+    "cmdb": 20,
+    "dns": 1,
+    "cloud": 0,
+    "ipam": 30,
+    "idp": 15,
+    "asm": 1,
+    "flows": 0,
+    "hr": 0,
+    "proc": 30,
+    "bia": 60
+   },
+   "differ": {
+    "cmdb": {
+     "ips": [
+      "10.30.1.20"
+     ]
+    },
+    "cloud": {
+     "ips": [
+      "10.30.1.20"
+     ]
+    },
+    "ipam": {
+     "ips": [
+      "10.30.1.20"
+     ]
+    },
+    "asm": {
+     "ips": [
+      "198.51.100.40"
+     ]
+    }
+   },
+   "query_examples": [
+    "cust-portal-web",
+    "198.51.100.40"
+   ]
+  },
+  {
+   "id": "A04",
+   "truth": {
+    "hostname": "build-ci-03",
+    "ips": [
+     "10.50.7.9",
+     "203.0.113.77"
+    ],
+    "environment": "Development",
+    "status": "Active",
+    "service": "Engineering",
+    "criticality": "Tier 3",
+    "owner": "Ana Ruiz",
+    "data": "Source code and build secrets",
+    "exposure": "TCP 8080 (build console) open to the internet",
+    "supplier": "",
+    "last_seen": "Today, 01:40"
+   },
+   "what": "A build server for the mobile app team.",
+   "sources": {
+    "cmdb": 200,
+    "dns": 10,
+    "cloud": 0,
+    "ipam": 200,
+    "idp": 40,
+    "asm": 1,
+    "flows": 0,
+    "hr": 0,
+    "bia": 300
+   },
+   "differ": {
+    "cmdb": {
+     "owner": "Ana Ruiz",
+     "ips": [
+      "10.50.7.9"
+     ]
+    },
+    "cloud": {
+     "ips": [
+      "10.50.7.9"
+     ]
+    },
+    "ipam": {
+     "ips": [
+      "10.50.7.9"
+     ]
+    },
+    "asm": {
+     "ips": [
+      "203.0.113.77"
+     ]
+    }
+   },
+   "query_examples": [
+    "build-ci-03",
+    "203.0.113.77"
+   ]
+  },
+  {
+   "id": "A05",
+   "truth": {
+    "hostname": "vault-bkp-01",
+    "ips": [
+     "10.42.9.5"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Backups",
+    "criticality": "Tier 1",
+    "owner": "Sam Okoye",
+    "data": "Backups of HR file shares",
+    "exposure": "None (internal)",
+    "supplier": "CloudVault Backup",
+    "last_seen": "Today, 02:00"
+   },
+   "what": "The backup appliance that ships HR file shares to CloudVault.",
+   "sources": {
+    "cmdb": 30,
+    "dns": 5,
+    "cloud": 0,
+    "ipam": 30,
+    "idp": 50,
+    "flows": 0,
+    "hr": 0,
+    "proc": 30,
+    "bia": 150
+   },
+   "differ": {},
+   "query_examples": [
+    "vault-bkp-01",
+    "10.42.9.5"
+   ]
+  },
+  {
+   "id": "A06",
+   "truth": {
+    "hostname": "helix-voice-gw",
+    "ips": [
+     "10.60.2.14"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Contact Center",
+    "criticality": "Tier 2",
+    "owner": "Tom Becker",
+    "data": "Call recordings, customer phone numbers",
+    "exposure": "UDP 5060 (SIP) to Helix only",
+    "supplier": "Helix",
+    "last_seen": "Today, 02:06"
+   },
+   "what": "The gateway that connects the contact center to Helix Voice.",
+   "sources": {
+    "cmdb": 60,
+    "dns": 4,
+    "cloud": 0,
+    "ipam": 60,
+    "idp": 25,
+    "asm": 1,
+    "flows": 0,
+    "hr": 0,
+    "proc": 30,
+    "bia": 100
+   },
+   "differ": {},
+   "query_examples": [
+    "Helix Voice",
+    "helix-voice-gw"
+   ]
+  },
+  {
+   "id": "A07",
+   "truth": {
+    "hostname": "brightline-sso",
+    "ips": [],
+    "environment": "SaaS",
+    "status": "Active",
+    "service": "Benefits",
+    "criticality": "Tier 2",
+    "owner": "Priya Nair",
+    "data": "Benefit elections and dependents",
+    "exposure": "SaaS (vendor-hosted)",
+    "supplier": "Brightline Benefits",
+    "last_seen": "Today, 01:30"
+   },
+   "what": "The single sign-on app for Brightline's benefits portal. No servers of ours.",
+   "sources": {
+    "idp": 10,
+    "hr": 0,
+    "proc": 30,
+    "bia": 200,
+    "cmdb": 90
+   },
+   "differ": {
+    "cmdb": {
+     "owner": "Dale Whitford"
+    }
+   },
+   "query_examples": [
+    "Brightline Benefits",
+    "brightline"
+   ]
+  },
+  {
+   "id": "A08",
+   "truth": {
+    "hostname": "kv-prod-01",
+    "ips": [
+     "10.10.0.8"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Identity",
+    "criticality": "Tier 1",
+    "owner": "Lena Fischer",
+    "data": "Encryption keys and service credentials",
+    "exposure": "None (internal)",
+    "supplier": "NimbusCloud",
+    "last_seen": "Today, 02:06"
+   },
+   "what": "The production key vault. A crown jewel.",
+   "sources": {
+    "cmdb": 10,
+    "dns": 1,
+    "cloud": 0,
+    "ipam": 20,
+    "idp": 10,
+    "flows": 0,
+    "hr": 0,
+    "proc": 30,
+    "bia": 30
+   },
+   "differ": {},
+   "query_examples": [
+    "kv-prod-01"
+   ]
+  },
+  {
+   "id": "A09",
+   "truth": {
+    "hostname": "prn-floor3-02",
+    "ips": [
+     "10.40.2.33"
+    ],
+    "environment": "Office",
+    "status": "Active",
+    "service": "Office",
+    "criticality": "Tier 4",
+    "owner": "Facilities team",
+    "data": "None",
+    "exposure": "None (internal)",
+    "supplier": "",
+    "last_seen": "Today, 01:12"
+   },
+   "what": "A third-floor printer.",
+   "sources": {
+    "cmdb": 500,
+    "dns": 30,
+    "ipam": 500,
+    "flows": 0,
+    "bia": 700
+   },
+   "differ": {},
+   "query_examples": [
+    "10.40.2.33"
+   ]
+  },
+  {
+   "id": "A10",
+   "truth": {
+    "hostname": "www-marketing",
+    "ips": [
+     "10.70.1.4",
+     "192.0.2.10"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Marketing Web",
+    "criticality": "Tier 3",
+    "owner": "Ravi Shah",
+    "data": "Public content only",
+    "exposure": "TCP 443 behind the web application firewall",
+    "supplier": "NimbusCloud",
+    "last_seen": "Today, 02:04"
+   },
+   "what": "The public marketing website.",
+   "sources": {
+    "cmdb": 100,
+    "dns": 1,
+    "cloud": 0,
+    "ipam": 100,
+    "asm": 1,
+    "flows": 0,
+    "hr": 0,
+    "proc": 30,
+    "bia": 200
+   },
+   "differ": {
+    "cmdb": {
+     "ips": [
+      "10.70.1.4"
+     ]
+    },
+    "cloud": {
+     "ips": [
+      "10.70.1.4"
+     ]
+    },
+    "ipam": {
+     "ips": [
+      "10.70.1.4"
+     ]
+    },
+    "asm": {
+     "ips": [
+      "192.0.2.10"
+     ]
+    }
+   },
+   "query_examples": [
+    "www-marketing"
+   ]
+  },
+  {
+   "id": "A11",
+   "truth": {
+    "hostname": "siem-collector-2",
+    "ips": [
+     "10.11.4.21"
+    ],
+    "environment": "Production",
+    "status": "Stopped",
+    "service": "Security",
+    "criticality": "Tier 2",
+    "owner": "Marcus Lee",
+    "data": "Security logs",
+    "exposure": "None (internal)",
+    "supplier": "",
+    "last_seen": "9 days ago"
+   },
+   "what": "A log collector for the SIEM. It stopped sending 9 days ago.",
+   "sources": {
+    "cmdb": 40,
+    "dns": 3,
+    "cloud": 0,
+    "ipam": 40,
+    "flows": 9,
+    "hr": 0,
+    "bia": 120
+   },
+   "differ": {
+    "cmdb": {
+     "status": "Active"
+    },
+    "flows": {
+     "status": "No traffic in 7 days"
+    }
+   },
+   "query_examples": [
+    "siem-collector-2",
+    "10.11.4.21"
+   ]
+  },
+  {
+   "id": "A12",
+   "truth": {
+    "hostname": "pay-db-01",
+    "ips": [
+     "10.42.8.40"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Payroll",
+    "criticality": "Tier 1",
+    "owner": "Priya Nair",
+    "data": "Payroll records: salaries, SSNs, bank accounts",
+    "exposure": "None (internal)",
+    "supplier": "",
+    "last_seen": "Today, 02:06"
+   },
+   "what": "The payroll database. PAY-SFTP-01 reads from it.",
+   "sources": {
+    "cmdb": 15,
+    "dns": 2,
+    "cloud": 0,
+    "ipam": 15,
+    "idp": 20,
+    "flows": 0,
+    "hr": 0,
+    "bia": 40
+   },
+   "differ": {},
+   "query_examples": [
+    "pay-db-01"
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "A01",
+   "A12",
+   "reads payroll files from"
+  ],
+  [
+   "A01",
+   "PayCadence",
+   "sends files to"
+  ],
+  [
+   "A05",
+   "CloudVault Backup",
+   "ships backups to"
+  ],
+  [
+   "A02",
+   "Orbital CRM",
+   "syncs with"
+  ],
+  [
+   "A03",
+   "A08",
+   "gets secrets from"
+  ],
+  [
+   "A12",
+   "A08",
+   "gets secrets from"
+  ],
+  [
+   "A06",
+   "Helix",
+   "routes calls to"
+  ],
+  [
+   "A04",
+   "A08",
+   "gets secrets from"
+  ],
+  [
+   "A11",
+   "A08",
+   "collects logs from"
+  ]
+ ]
+}

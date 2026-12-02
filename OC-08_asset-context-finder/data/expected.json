@@ -1,0 +1,630 @@
+{
+ "created_by": "Aby Rao",
+ "results": {
+  "A01": {
+   "hostname": "PAY-SFTP-01",
+   "conflicts": [
+    "hostname",
+    "status",
+    "owner"
+   ],
+   "manual_minutes": 41,
+   "sources": [
+    "cmdb",
+    "dns",
+    "cloud",
+    "ipam",
+    "idp",
+    "asm",
+    "flows",
+    "hr",
+    "proc",
+    "bia"
+   ],
+   "values": {
+    "hostname": "PAY-SFTP-01",
+    "ips": [
+     "10.42.8.17",
+     "203.0.113.24"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Payroll",
+    "criticality": "Tier 1",
+    "owner": "Dale Whitford",
+    "owner_status": "Left the company (2026-08-03)",
+    "data": "Payroll files: SSNs, bank accounts",
+    "exposure": "TCP 22 (SFTP) open to the internet",
+    "supplier": "PayCadence",
+    "last_seen": "Today, 02:06"
+   },
+   "confidence": {
+    "hostname": "medium",
+    "ips": "high",
+    "environment": "high",
+    "status": "medium",
+    "service": "high",
+    "criticality": "high",
+    "owner": "medium",
+    "owner_status": "high",
+    "data": "high",
+    "exposure": "high",
+    "supplier": "high",
+    "last_seen": "high"
+   },
+   "call": [
+    "Priya Nair",
+    "PayCadence"
+   ]
+  },
+  "A02": {
+   "hostname": "crm-api",
+   "conflicts": [],
+   "manual_minutes": 36,
+   "sources": [
+    "cmdb",
+    "dns",
+    "cloud",
+    "ipam",
+    "idp",
+    "flows",
+    "hr",
+    "proc",
+    "bia"
+   ],
+   "values": {
+    "hostname": "crm-api",
+    "ips": [
+     "10.20.3.11",
+     "10.20.3.12"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "CRM",
+    "criticality": "Tier 2",
+    "owner": "Jen Alvarez",
+    "owner_status": "Active",
+    "data": "Customer contacts and deals",
+    "exposure": null,
+    "supplier": "Orbital CRM",
+    "last_seen": "Today, 01:58"
+   },
+   "confidence": {
+    "hostname": "high",
+    "ips": "high",
+    "environment": "high",
+    "status": "high",
+    "service": "high",
+    "criticality": "high",
+    "owner": "high",
+    "owner_status": "high",
+    "data": "high",
+    "exposure": "none",
+    "supplier": "high",
+    "last_seen": "high"
+   },
+   "call": [
+    "Jen Alvarez",
+    "Orbital CRM"
+   ]
+  },
+  "A03": {
+   "hostname": "cust-portal-web",
+   "conflicts": [],
+   "manual_minutes": 41,
+   "sources": [
+    "cmdb",
+    "dns",
+    "cloud",
+    "ipam",
+    "idp",
+    "asm",
+    "flows",
+    "hr",
+    "proc",
+    "bia"
+   ],
+   "values": {
+    "hostname": "cust-portal-web",
+    "ips": [
+     "10.30.1.20",
+     "198.51.100.40"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Customer Portal",
+    "criticality": "Tier 1",
+    "owner": "Tom Becker",
+    "owner_status": "Active",
+    "data": "Customer accounts and order history",
+    "exposure": "TCP 443 behind the web application firewall",
+    "supplier": "NimbusCloud",
+    "last_seen": "Today, 02:05"
+   },
+   "confidence": {
+    "hostname": "high",
+    "ips": "high",
+    "environment": "high",
+    "status": "high",
+    "service": "high",
+    "criticality": "high",
+    "owner": "high",
+    "owner_status": "high",
+    "data": "high",
+    "exposure": "high",
+    "supplier": "high",
+    "last_seen": "high"
+   },
+   "call": [
+    "Tom Becker",
+    "NimbusCloud"
+   ]
+  },
+  "A04": {
+   "hostname": "build-ci-03",
+   "conflicts": [],
+   "manual_minutes": 37,
+   "sources": [
+    "cmdb",
+    "dns",
+    "cloud",
+    "ipam",
+    "idp",
+    "asm",
+    "flows",
+    "hr",
+    "bia"
+   ],
+   "values": {
+    "hostname": "build-ci-03",
+    "ips": [
+     "10.50.7.9",
+     "203.0.113.77"
+    ],
+    "environment": "Development",
+    "status": "Active",
+    "service": "Engineering",
+    "criticality": "Tier 3",
+    "owner": "Ana Ruiz",
+    "owner_status": "Active",
+    "data": "Source code and build secrets",
+    "exposure": "TCP 8080 (build console) open to the internet",
+    "supplier": null,
+    "last_seen": "Today, 01:40"
+   },
+   "confidence": {
+    "hostname": "high",
+    "ips": "high",
+    "environment": "high",
+    "status": "high",
+    "service": "high",
+    "criticality": "low",
+    "owner": "high",
+    "owner_status": "high",
+    "data": "low",
+    "exposure": "high",
+    "supplier": "none",
+    "last_seen": "high"
+   },
+   "call": [
+    "Ana Ruiz"
+   ]
+  },
+  "A05": {
+   "hostname": "vault-bkp-01",
+   "conflicts": [],
+   "manual_minutes": 36,
+   "sources": [
+    "cmdb",
+    "dns",
+    "cloud",
+    "ipam",
+    "idp",
+    "flows",
+    "hr",
+    "proc",
+    "bia"
+   ],
+   "values": {
+    "hostname": "vault-bkp-01",
+    "ips": [
+     "10.42.9.5"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Backups",
+    "criticality": "Tier 1",
+    "owner": "Sam Okoye",
+    "owner_status": "On leave (2026-11-10)",
+    "data": "Backups of HR file shares",
+    "exposure": null,
+    "supplier": "CloudVault Backup",
+    "last_seen": "Today, 02:00"
+   },
+   "confidence": {
+    "hostname": "high",
+    "ips": "high",
+    "environment": "high",
+    "status": "high",
+    "service": "high",
+    "criticality": "high",
+    "owner": "high",
+    "owner_status": "high",
+    "data": "high",
+    "exposure": "none",
+    "supplier": "high",
+    "last_seen": "high"
+   },
+   "call": [
+    "Director, IT Infrastructure",
+    "CloudVault Backup"
+   ]
+  },
+  "A06": {
+   "hostname": "helix-voice-gw",
+   "conflicts": [],
+   "manual_minutes": 41,
+   "sources": [
+    "cmdb",
+    "dns",
+    "cloud",
+    "ipam",
+    "idp",
+    "asm",
+    "flows",
+    "hr",
+    "proc",
+    "bia"
+   ],
+   "values": {
+    "hostname": "helix-voice-gw",
+    "ips": [
+     "10.60.2.14"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Contact Center",
+    "criticality": "Tier 2",
+    "owner": "Tom Becker",
+    "owner_status": "Active",
+    "data": "Call recordings, customer phone numbers",
+    "exposure": "UDP 5060 (SIP) to Helix only",
+    "supplier": "Helix",
+    "last_seen": "Today, 02:06"
+   },
+   "confidence": {
+    "hostname": "high",
+    "ips": "high",
+    "environment": "high",
+    "status": "high",
+    "service": "high",
+    "criticality": "high",
+    "owner": "high",
+    "owner_status": "high",
+    "data": "high",
+    "exposure": "high",
+    "supplier": "high",
+    "last_seen": "high"
+   },
+   "call": [
+    "Tom Becker",
+    "Helix"
+   ]
+  },
+  "A07": {
+   "hostname": "brightline-sso",
+   "conflicts": [
+    "owner"
+   ],
+   "manual_minutes": 19,
+   "sources": [
+    "cmdb",
+    "idp",
+    "hr",
+    "proc",
+    "bia"
+   ],
+   "values": {
+    "hostname": "brightline-sso",
+    "ips": null,
+    "environment": "SaaS",
+    "status": "Active",
+    "service": "Benefits",
+    "criticality": "Tier 2",
+    "owner": "Priya Nair",
+    "owner_status": "Active",
+    "data": "Benefit elections and dependents",
+    "exposure": null,
+    "supplier": "Brightline Benefits",
+    "last_seen": null
+   },
+   "confidence": {
+    "hostname": "high",
+    "ips": "none",
+    "environment": "high",
+    "status": "high",
+    "service": "high",
+    "criticality": "low",
+    "owner": "medium",
+    "owner_status": "high",
+    "data": "low",
+    "exposure": "none",
+    "supplier": "high",
+    "last_seen": "none"
+   },
+   "call": [
+    "Priya Nair",
+    "Brightline Benefits"
+   ]
+  },
+  "A08": {
+   "hostname": "kv-prod-01",
+   "conflicts": [],
+   "manual_minutes": 36,
+   "sources": [
+    "cmdb",
+    "dns",
+    "cloud",
+    "ipam",
+    "idp",
+    "flows",
+    "hr",
+    "proc",
+    "bia"
+   ],
+   "values": {
+    "hostname": "kv-prod-01",
+    "ips": [
+     "10.10.0.8"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Identity",
+    "criticality": "Tier 1",
+    "owner": "Lena Fischer",
+    "owner_status": "Active",
+    "data": "Encryption keys and service credentials",
+    "exposure": null,
+    "supplier": "NimbusCloud",
+    "last_seen": "Today, 02:06"
+   },
+   "confidence": {
+    "hostname": "high",
+    "ips": "high",
+    "environment": "high",
+    "status": "high",
+    "service": "high",
+    "criticality": "high",
+    "owner": "high",
+    "owner_status": "high",
+    "data": "high",
+    "exposure": "none",
+    "supplier": "high",
+    "last_seen": "high"
+   },
+   "call": [
+    "Lena Fischer",
+    "NimbusCloud"
+   ]
+  },
+  "A09": {
+   "hostname": "prn-floor3-02",
+   "conflicts": [],
+   "manual_minutes": 19,
+   "sources": [
+    "cmdb",
+    "dns",
+    "ipam",
+    "flows",
+    "bia"
+   ],
+   "values": {
+    "hostname": "prn-floor3-02",
+    "ips": [
+     "10.40.2.33"
+    ],
+    "environment": "Office",
+    "status": "Active",
+    "service": "Office",
+    "criticality": "Tier 4",
+    "owner": "Facilities team",
+    "owner_status": null,
+    "data": "None",
+    "exposure": null,
+    "supplier": null,
+    "last_seen": "Today, 01:12"
+   },
+   "confidence": {
+    "hostname": "high",
+    "ips": "high",
+    "environment": "low",
+    "status": "high",
+    "service": "low",
+    "criticality": "low",
+    "owner": "low",
+    "owner_status": "none",
+    "data": "low",
+    "exposure": "none",
+    "supplier": "none",
+    "last_seen": "high"
+   },
+   "call": [
+    "Facilities team"
+   ]
+  },
+  "A10": {
+   "hostname": "www-marketing",
+   "conflicts": [],
+   "manual_minutes": 37,
+   "sources": [
+    "cmdb",
+    "dns",
+    "cloud",
+    "ipam",
+    "asm",
+    "flows",
+    "hr",
+    "proc",
+    "bia"
+   ],
+   "values": {
+    "hostname": "www-marketing",
+    "ips": [
+     "10.70.1.4",
+     "192.0.2.10"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Marketing Web",
+    "criticality": "Tier 3",
+    "owner": "Ravi Shah",
+    "owner_status": "Active",
+    "data": "Public content only",
+    "exposure": "TCP 443 behind the web application firewall",
+    "supplier": "NimbusCloud",
+    "last_seen": "Today, 02:04"
+   },
+   "confidence": {
+    "hostname": "high",
+    "ips": "high",
+    "environment": "high",
+    "status": "high",
+    "service": "high",
+    "criticality": "low",
+    "owner": "high",
+    "owner_status": "high",
+    "data": "low",
+    "exposure": "high",
+    "supplier": "high",
+    "last_seen": "high"
+   },
+   "call": [
+    "Ravi Shah",
+    "NimbusCloud"
+   ]
+  },
+  "A11": {
+   "hostname": "siem-collector-2",
+   "conflicts": [
+    "status"
+   ],
+   "manual_minutes": 28,
+   "sources": [
+    "cmdb",
+    "dns",
+    "cloud",
+    "ipam",
+    "flows",
+    "hr",
+    "bia"
+   ],
+   "values": {
+    "hostname": "siem-collector-2",
+    "ips": [
+     "10.11.4.21"
+    ],
+    "environment": "Production",
+    "status": "No traffic in 7 days",
+    "service": "Security",
+    "criticality": "Tier 2",
+    "owner": "Marcus Lee",
+    "owner_status": "Active",
+    "data": "Security logs",
+    "exposure": null,
+    "supplier": null,
+    "last_seen": "9 days ago"
+   },
+   "confidence": {
+    "hostname": "high",
+    "ips": "high",
+    "environment": "high",
+    "status": "medium",
+    "service": "high",
+    "criticality": "high",
+    "owner": "high",
+    "owner_status": "high",
+    "data": "high",
+    "exposure": "none",
+    "supplier": "none",
+    "last_seen": "high"
+   },
+   "call": [
+    "Marcus Lee"
+   ]
+  },
+  "A12": {
+   "hostname": "pay-db-01",
+   "conflicts": [],
+   "manual_minutes": 32,
+   "sources": [
+    "cmdb",
+    "dns",
+    "cloud",
+    "ipam",
+    "idp",
+    "flows",
+    "hr",
+    "bia"
+   ],
+   "values": {
+    "hostname": "pay-db-01",
+    "ips": [
+     "10.42.8.40"
+    ],
+    "environment": "Production",
+    "status": "Active",
+    "service": "Payroll",
+    "criticality": "Tier 1",
+    "owner": "Priya Nair",
+    "owner_status": "Active",
+    "data": "Payroll records: salaries, SSNs, bank accounts",
+    "exposure": null,
+    "supplier": null,
+    "last_seen": "Today, 02:06"
+   },
+   "confidence": {
+    "hostname": "high",
+    "ips": "high",
+    "environment": "high",
+    "status": "high",
+    "service": "high",
+    "criticality": "high",
+    "owner": "high",
+    "owner_status": "high",
+    "data": "high",
+    "exposure": "none",
+    "supplier": "none",
+    "last_seen": "high"
+   },
+   "call": [
+    "Priya Nair"
+   ]
+  }
+ },
+ "lookups": {
+  "10.42.8.17": [
+   "A01"
+  ],
+  "203.0.113.24": [
+   "A01"
+  ],
+  "10.99.1.250": [],
+  "crm-api": [
+   "A02"
+  ],
+  "Helix Voice": [
+   "A06"
+  ],
+  "payroll": [
+   "A01",
+   "A12"
+  ],
+  "sftp": [
+   "A01"
+  ],
+  "pay-db-01": [
+   "A12"
+  ],
+  "": []
+ }
+}
