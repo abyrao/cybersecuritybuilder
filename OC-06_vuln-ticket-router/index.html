@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Aby Rao">
+<title>Dispatch · Vulnerability ticket router</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><path d="M7.5 12h4l4-6h4M11.5 12l4 6h4"/></svg></div>
+    <div><div class="brand-title">Dispatch</div><div class="brand-sub">OC-06 · vulnerability ticket router</div></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab active" data-view="inbox" role="tab" aria-selected="true"><kbd>1</kbd>Findings</button>
+    <button class="tab" data-view="flow" role="tab" aria-selected="false"><kbd>2</kbd>Before vs after</button>
+    <button class="tab" data-view="tickets" role="tab" aria-selected="false"><kbd>3</kbd>Tickets</button>
+    <button class="tab" data-view="rules" role="tab" aria-selected="false"><kbd>4</kbd>Rules</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="tools">
+    <div class="persona" data-tip="Who is using the router. Approvals check this role.">
+      <label for="persona">Viewing as</label>
+      <select id="persona"></select>
+    </div>
+    <button class="btn" id="btnChecks" data-tip="Known-answer checks K1 to K10, run live against the engine.">Checks <span class="count" id="checkCount">–</span></button>
+    <button class="btn" id="btnLog" data-tip="Every batch, acceptance, reassignment, and rule decision, with who did it and when.">Log <span class="count" id="logCount">0</span></button>
+    <button class="btn icon" id="btnPresenter" aria-label="Presenter mode" data-tip="Presenter mode: larger type for the projector (P).">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    </button>
+    <button class="btn" id="btnReset" data-tip="Start over: clears the batch, ticket decisions, rule changes, and the log.">Reset</button>
+  </div>
+</header>
+
+<div class="strip" id="strip"></div>
+
+<main id="main">
+  <section class="view active" id="view-inbox" role="tabpanel" aria-label="Findings">
+    <div class="view-head"><div><h1>Who fixes each finding?</h1><div class="sub">This week's scan: 46 findings across 9 fixes. Each one is routed to the team that can make the change.</div></div></div>
+    <div class="ib-body">
+      <div class="card"><div class="card-h">Fixes <span class="sub">from this week's scan</span></div><ul class="fams" id="fams"></ul></div>
+      <div class="card"><div class="card-h"><span id="famTitle">Findings</span><div class="spacer"></div><span class="sub" id="famSub"></span></div><div class="ftable" id="ftable"></div></div>
+      <div class="card" id="explain"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-flow" role="tabpanel" aria-label="Before vs after">
+    <div class="view-head"><div><h1>Where would they have gone?</h1><div class="sub">The scanner's default sends everything on a server subnet to Infrastructure. The router sends it to whoever can fix it.</div></div></div>
+    <div class="fl-body">
+      <div class="card"><div class="card-h">46 findings: scanner default → router <span class="sub">width is the number of findings</span></div><div class="chart" id="sankey"></div></div>
+      <div class="fl-side">
+        <div class="card big" id="lost"></div>
+        <div class="card grow"><div class="card-h">By team</div><div class="tt" id="teamTable"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-tickets" role="tabpanel" aria-label="Tickets">
+    <div class="view-head"><div><h1>What lands in each queue?</h1><div class="sub" id="tkSub">One ticket per team and fix, with priority, due date, and how to fix it.</div></div><div class="spacer"></div><div class="batch" id="batch"></div></div>
+    <div class="tk-body">
+      <div class="card"><div class="card-h">Queues</div><ul class="queues" id="queues"></ul></div>
+      <div class="card"><div class="card-h"><span id="qTitle">Tickets</span></div><ul class="tks" id="tks"></ul></div>
+      <div class="card" id="ticket"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-rules" role="tabpanel" aria-label="Rules">
+    <div class="view-head"><div><h1>How does it decide?</h1><div class="sub">Six rules, checked in order; the first that matches wins. Reassignments become rule suggestions for the head of security operations.</div></div></div>
+    <div class="rl-body">
+      <div class="card"><div class="card-h">Routing rules <span class="sub">in order</span></div><ol class="rules" id="rules"></ol></div>
+      <div class="card"><div class="card-h">Suggested changes <span class="sub" id="rcSub"></span></div><ul class="rcs" id="rcs"></ul></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">For demo purposes only. All data is fictional and does not represent any organization. · Built by Aby Rao</footer>
+
+<aside class="sheet" id="logSheet" aria-label="Activity log" aria-hidden="true">
+  <div class="sheet-h">Activity log <div class="spacer"></div><button class="btn sm" data-close="logSheet">Close</button></div>
+  <ol class="log" id="logList"></ol>
+</aside>
+<aside class="sheet wide" id="checksSheet" aria-label="Known-answer checks" aria-hidden="true">
+  <div class="sheet-h">Known-answer checks <span class="sub" id="checksSub"></span><div class="spacer"></div><button class="btn sm" id="rerunChecks">Run again</button><button class="btn sm" data-close="checksSheet">Close</button></div>
+  <div class="checks" id="checksList"></div>
+</aside>
+<div class="dialog-wrap" id="dlgWrap" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dialog-h"><span id="dlgTitle"></span><div class="spacer"></div><button class="btn sm" data-close="dlgWrap">Close</button></div>
+    <div class="dialog-b" id="dlgBody"></div>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
