@@ -26,3 +26,4 @@ Each build lives in its own folder, named by build ID. Every prototype runs offl
 | JA-03 | [Responsible AI release gate](JA-03_rai-release-gate/) | 7 · Graphite & Lime | Prototype built |
 | JA-04 | [Prompt injection test suite for an internal HR chatbot](JA-04_prompt-injection-suite/) | 2 · Midnight Ops | Prototype built |
 | JA-09 | [AI acceptable use self-check and quiz for employees](JA-09_ai-acceptable-use-quiz/) | 11 · Confetti Grid | Prototype built |
+| JA-10 | [Kill-switch runbook for a customer-facing chatbot](JA-10_chatbot-kill-switch-runbook/) | 6 · Terracotta Studio | Prototype built |

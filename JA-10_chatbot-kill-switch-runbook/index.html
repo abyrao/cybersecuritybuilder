@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kill Switch · Nova support chatbot runbook</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/></svg></div>
+    <div><div class="brand-title">Kill Switch</div><div class="brand-sub">JA-10 · Nova support chatbot</div></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab active" data-view="triage" role="tab" aria-selected="true"><kbd>1</kbd>Triage</button>
+    <button class="tab" data-view="levels" role="tab" aria-selected="false"><kbd>2</kbd>Levels</button>
+    <button class="tab" data-view="pull" role="tab" aria-selected="false"><kbd>3</kbd>Pull</button>
+    <button class="tab" data-view="tell" role="tab" aria-selected="false"><kbd>4</kbd>Tell</button>
+    <button class="tab" data-view="restore" role="tab" aria-selected="false"><kbd>5</kbd>Restore</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="tools">
+    <div class="persona" data-tip="Who is using the runbook. Approvals check this role.">
+      <label for="persona">Viewing as</label>
+      <select id="persona"></select>
+    </div>
+    <button class="btn" id="btnChecks" data-tip="Known-answer checks K1 to K10, run live against the engine.">Checks <span class="count" id="checkCount">–</span></button>
+    <button class="btn" id="btnLog" data-tip="Every request, signature, switch, message, and restore step, with who did it and when.">Log <span class="count" id="logCount">0</span></button>
+    <button class="btn icon" id="btnPresenter" aria-label="Presenter mode" data-tip="Presenter mode: larger type for the projector (P).">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    </button>
+    <button class="btn" id="btnReset" data-tip="Start over: clears every request, switch, message, and restore step, and the log.">Reset</button>
+  </div>
+</header>
+
+<div class="strip" id="strip"></div>
+
+<main id="main">
+  <section class="view active" id="view-triage" role="tabpanel" aria-label="Triage">
+    <div class="view-head"><div><h1>What's happening?</h1><div class="sub">An alert from Nova's monitoring, the chats behind it, and four questions.</div></div></div>
+    <div class="tri-body">
+      <div class="card"><div class="card-h">Alerts</div><ul class="alerts" id="alerts"></ul></div>
+      <div class="tri-mid">
+        <div class="card"><div class="card-h" id="telH">Last 24 hours</div><div class="tel" id="tel"></div></div>
+        <div class="card"><div class="card-h">Sample chats <span class="sub">from the alert window</span></div><div class="chats" id="chats"></div></div>
+      </div>
+      <div class="card" id="classify"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-levels" role="tabpanel" aria-label="Levels">
+    <div class="view-head"><div><h1>Which switch?</h1><div class="sub" id="lvSub">Five levels, from watching to fully off. Each one costs something.</div></div></div>
+    <div class="lv-body">
+      <div class="card"><div class="ladder" id="ladder"></div></div>
+      <div class="lv-side">
+        <div class="card headline" id="lvHead"></div>
+        <div class="card"><div class="card-h">Support queue, next 4 hours <span class="sub">wait for a person, by level</span></div><div class="qchart" id="qchart"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-pull" role="tabpanel" aria-label="Pull">
+    <div class="view-head"><div><h1>Who can pull it?</h1><div class="sub" id="pullSub">The people who can approve, how fast they answer, and the switch.</div></div></div>
+    <div class="pull-body">
+      <div class="card"><div class="card-h">On call now <span class="sub" id="rosterSub"></span></div><ul class="roster" id="roster"></ul></div>
+      <div class="card" id="switchCard"></div>
+      <div class="card"><div class="card-h">Drills <span class="sub">minutes to reach an approver</span></div><div class="drills" id="drills"></div><div class="whatif" id="whatif"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-tell" role="tabpanel" aria-label="Tell">
+    <div class="view-head"><div><h1>What do we tell people?</h1><div class="sub">What customers see in the chat, and what the company hears.</div></div></div>
+    <div class="tell-body">
+      <div class="card"><div class="card-h">Customers see <span class="sim-tag" data-tip="Drafted by a simulated AI for the selected level. Comms and legal approve before it goes live.">drafted · simulated</span></div><div class="phone-wrap" id="phone"></div></div>
+      <div class="card" id="internal"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-restore" role="tabpanel" aria-label="Restore">
+    <div class="view-head"><div><h1>When do we turn it back on?</h1><div class="sub">Five checks, five owners, then the incident commander restores Nova.</div></div></div>
+    <div class="rest-body">
+      <div class="card" id="checklist"></div>
+      <div class="card"><div class="card-h">Incident record <div class="spacer"></div><button class="btn sm" id="dlRecord" data-tip="Download the incident record as Markdown.">Download</button></div><ol class="timeline" id="record"></ol></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">For demo purposes only. All data is fictional and does not represent any organization. · Built by Aby Rao</footer>
+
+<aside class="sheet" id="logSheet" aria-label="Activity log" aria-hidden="true">
+  <div class="sheet-h">Activity log <div class="spacer"></div><button class="btn sm" data-close="logSheet">Close</button></div>
+  <ol class="log" id="logList"></ol>
+</aside>
+<aside class="sheet wide" id="checksSheet" aria-label="Known-answer checks" aria-hidden="true">
+  <div class="sheet-h">Known-answer checks <span class="sub" id="checksSub"></span><div class="spacer"></div><button class="btn sm" id="rerunChecks">Run again</button><button class="btn sm" data-close="checksSheet">Close</button></div>
+  <div class="checks" id="checksList"></div>
+</aside>
+<div class="dialog-wrap" id="dlgWrap" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dialog-h"><span id="dlgTitle"></span><span class="sim-tag hidden" id="dlgSim" data-tip="Written by a simulated AI. No model is called.">simulated</span><div class="spacer"></div><button class="btn sm" data-close="dlgWrap">Close</button></div>
+    <div class="dialog-b" id="dlgBody"></div>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
