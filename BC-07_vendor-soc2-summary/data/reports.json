@@ -1,0 +1,344 @@
+{
+ "reports": {
+  "R01": {
+   "vendor": "V01",
+   "product": "PayCadence Payroll Cloud",
+   "we_buy": "PayCadence Payroll Cloud",
+   "type": "Type II",
+   "auditor": "Bramley & Finch LLP",
+   "start": "2025-10-01",
+   "end": "2026-09-30",
+   "issued": "2026-11-14",
+   "opinion": "Unqualified",
+   "criteria": [
+    "Security",
+    "Availability",
+    "Confidentiality",
+    "Processing integrity"
+   ],
+   "pages": 96,
+   "exceptions": [],
+   "bridge": null,
+   "subservice": [
+    {
+     "name": "NimbusCloud",
+     "service": "Infrastructure hosting",
+     "method": "Carve-out",
+     "report_on_file": true
+    }
+   ],
+   "cuecs": [
+    {
+     "id": "CUEC-1",
+     "cat": "transfer",
+     "text": "User entities transmit payroll files to PayCadence only over the encrypted SFTP connection.",
+     "page": 21
+    },
+    {
+     "id": "CUEC-2",
+     "cat": "review",
+     "text": "User entities review who has administrator access to the PayCadence portal at least quarterly.",
+     "page": 21
+    },
+    {
+     "id": "CUEC-3",
+     "cat": "mfa",
+     "text": "User entities require multi-factor authentication through their own single sign-on for all portal users.",
+     "page": 22
+    },
+    {
+     "id": "CUEC-4",
+     "cat": "offboard",
+     "text": "User entities notify PayCadence of terminated users within one business day.",
+     "page": 22
+    }
+   ],
+   "excerpt": {
+    "text": "In our opinion, in all material respects, the controls stated in the description were suitably designed and operated effectively throughout the period October 1, 2025 to September 30, 2026.",
+    "page": 4
+   }
+  },
+  "R02": {
+   "vendor": "V02",
+   "product": "TalentLoop ATS",
+   "we_buy": "TalentLoop ATS",
+   "type": "Type II",
+   "auditor": "Corran Assurance",
+   "start": "2025-07-01",
+   "end": "2026-06-30",
+   "issued": "2026-08-29",
+   "opinion": "Qualified",
+   "qualified_on": "CC8.1 Change management",
+   "criteria": [
+    "Security",
+    "Confidentiality"
+   ],
+   "pages": 74,
+   "exceptions": [
+    {
+     "id": "E-1",
+     "criterion": "CC8.1",
+     "control": "Production changes are approved before release.",
+     "tested": 25,
+     "failed": 7,
+     "response": "Management has added a required approval step to the release pipeline as of July 2026.",
+     "page": 58,
+     "rel": "change"
+    },
+    {
+     "id": "E-2",
+     "criterion": "CC6.2",
+     "control": "New user access is approved by a manager.",
+     "tested": 40,
+     "failed": 1,
+     "response": "The access request was approved after provisioning; the form has been updated.",
+     "page": 55,
+     "rel": "access"
+    }
+   ],
+   "bridge": null,
+   "subservice": [
+    {
+     "name": "Stratus Hosting",
+     "service": "Infrastructure hosting",
+     "method": "Carve-out",
+     "report_on_file": true
+    }
+   ],
+   "cuecs": [
+    {
+     "id": "CUEC-1",
+     "cat": "mfa",
+     "text": "User entities enforce MFA through single sign-on for recruiters and hiring managers.",
+     "page": 19
+    },
+    {
+     "id": "CUEC-2",
+     "cat": "offboard",
+     "text": "User entities remove access for terminated users promptly.",
+     "page": 19
+    }
+   ],
+   "excerpt": {
+    "text": "Except for the matter described in the preceding paragraph, the controls stated in the description operated effectively throughout the period July 1, 2025 to June 30, 2026.",
+    "page": 5
+   }
+  },
+  "R03": {
+   "vendor": "V03",
+   "product": "CloudVault Backup",
+   "we_buy": "CloudVault Backup",
+   "type": "Type II",
+   "auditor": "Bramley & Finch LLP",
+   "start": "2024-10-01",
+   "end": "2025-09-30",
+   "issued": "2025-11-20",
+   "opinion": "Unqualified",
+   "criteria": [
+    "Security",
+    "Availability"
+   ],
+   "pages": 61,
+   "exceptions": [],
+   "bridge": null,
+   "subservice": [
+    {
+     "name": "Granite Data Centers",
+     "service": "Colocation",
+     "method": "Carve-out",
+     "report_on_file": false
+    }
+   ],
+   "cuecs": [
+    {
+     "id": "CUEC-1",
+     "cat": "review",
+     "text": "User entities review administrator access to the backup console at least quarterly.",
+     "page": 17
+    },
+    {
+     "id": "CUEC-2",
+     "cat": "mfa",
+     "text": "User entities require MFA for console access.",
+     "page": 17
+    }
+   ],
+   "excerpt": {
+    "text": "The controls operated effectively throughout the period October 1, 2024 to September 30, 2025.",
+    "page": 4
+   }
+  },
+  "R04": {
+   "vendor": "V04",
+   "product": "Helix Desk (ticketing and knowledge base)",
+   "we_buy": "Helix Voice (contact center telephony)",
+   "type": "Type II",
+   "auditor": "Corran Assurance",
+   "start": "2025-09-01",
+   "end": "2026-08-31",
+   "issued": "2026-10-10",
+   "opinion": "Unqualified",
+   "criteria": [
+    "Security",
+    "Availability",
+    "Confidentiality"
+   ],
+   "pages": 88,
+   "exceptions": [],
+   "bridge": null,
+   "subservice": [
+    {
+     "name": "NimbusCloud",
+     "service": "Infrastructure hosting",
+     "method": "Carve-out",
+     "report_on_file": true
+    }
+   ],
+   "cuecs": [
+    {
+     "id": "CUEC-1",
+     "cat": "mfa",
+     "text": "User entities enforce MFA through single sign-on for agents and administrators.",
+     "page": 24
+    },
+    {
+     "id": "CUEC-2",
+     "cat": "review",
+     "text": "User entities review administrator access at least quarterly.",
+     "page": 24
+    }
+   ],
+   "excerpt": {
+    "text": "The system description covers Helix Desk, the ticketing and knowledge base platform. Helix Voice is outside the scope of this report.",
+    "page": 11
+   }
+  },
+  "R05": {
+   "vendor": "V05",
+   "product": "SignPath eSignature",
+   "we_buy": "SignPath eSignature",
+   "type": "Type II",
+   "auditor": "Bramley & Finch LLP",
+   "start": "2025-11-01",
+   "end": "2026-10-31",
+   "issued": "2026-11-24",
+   "opinion": "Unqualified",
+   "criteria": [
+    "Security",
+    "Confidentiality"
+   ],
+   "pages": 58,
+   "exceptions": [],
+   "bridge": null,
+   "subservice": [
+    {
+     "name": "NimbusCloud",
+     "service": "Infrastructure hosting",
+     "method": "Carve-out",
+     "report_on_file": true
+    }
+   ],
+   "cuecs": [
+    {
+     "id": "CUEC-1",
+     "cat": "mfa",
+     "text": "User entities enforce MFA through single sign-on.",
+     "page": 15
+    },
+    {
+     "id": "CUEC-2",
+     "cat": "offboard",
+     "text": "User entities remove access for terminated users promptly.",
+     "page": 15
+    }
+   ],
+   "excerpt": {
+    "text": "The controls operated effectively throughout the period November 1, 2025 to October 31, 2026.",
+    "page": 4
+   }
+  },
+  "R06": {
+   "vendor": "V06",
+   "product": "LedgerLens AI",
+   "we_buy": "LedgerLens AI",
+   "type": "Type II",
+   "auditor": "Corran Assurance",
+   "start": "2025-08-01",
+   "end": "2026-07-31",
+   "issued": "2026-09-18",
+   "opinion": "Unqualified",
+   "criteria": [
+    "Security",
+    "Confidentiality"
+   ],
+   "pages": 67,
+   "exceptions": [
+    {
+     "id": "E-1",
+     "criterion": "CC6.3",
+     "control": "Access for terminated employees is removed within 1 business day.",
+     "tested": 40,
+     "failed": 2,
+     "response": "Both accounts were disabled within 6 days; HR feed now runs hourly.",
+     "page": 49,
+     "rel": "access"
+    }
+   ],
+   "bridge": {
+    "through": "2026-10-31",
+    "issued": "2026-11-05"
+   },
+   "subservice": [
+    {
+     "name": "NimbusCloud",
+     "service": "Infrastructure hosting",
+     "method": "Carve-out",
+     "report_on_file": true
+    },
+    {
+     "name": "Vectorline",
+     "service": "Model hosting",
+     "method": "Carve-out",
+     "report_on_file": true
+    }
+   ],
+   "cuecs": [
+    {
+     "id": "CUEC-1",
+     "cat": "mfa",
+     "text": "User entities enforce MFA through single sign-on.",
+     "page": 18
+    },
+    {
+     "id": "CUEC-2",
+     "cat": "transfer",
+     "text": "User entities upload statements only through the encrypted connector.",
+     "page": 18
+    },
+    {
+     "id": "CUEC-3",
+     "cat": "review",
+     "text": "User entities review user access at least twice a year.",
+     "page": 18,
+     "max_days": 183
+    }
+   ],
+   "excerpt": {
+    "text": "The controls operated effectively throughout the period August 1, 2025 to July 31, 2026, except for the deviations noted in Section 4.",
+    "page": 4
+   }
+  }
+ },
+ "cat_label": {
+  "mfa": "MFA through SSO",
+  "review": "Admin access review",
+  "offboard": "Offboarding",
+  "transfer": "Encrypted transfer"
+ },
+ "sources": {
+  "mfa": "Identity provider export (app assignments, local accounts)",
+  "review": "Access review log",
+  "offboard": "HR-to-identity deprovisioning feed",
+  "transfer": "Integration inventory"
+ }
+}

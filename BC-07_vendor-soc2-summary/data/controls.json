@@ -1,0 +1,53 @@
+{
+ "ours": {
+  "V01": {
+   "sso": true,
+   "mfa": true,
+   "local_accounts": 38,
+   "last_review": "2025-12-18",
+   "offboard_auto": true,
+   "transfer": "SFTP (encrypted)"
+  },
+  "V02": {
+   "sso": true,
+   "mfa": true,
+   "local_accounts": 0,
+   "last_review": "2026-10-20",
+   "offboard_auto": true,
+   "transfer": "API"
+  },
+  "V03": {
+   "sso": false,
+   "mfa": true,
+   "local_accounts": 4,
+   "last_review": "2026-09-30",
+   "offboard_auto": false,
+   "transfer": "Agent (encrypted)"
+  },
+  "V04": {
+   "sso": true,
+   "mfa": true,
+   "local_accounts": 0,
+   "last_review": "2026-11-01",
+   "offboard_auto": true,
+   "transfer": "API"
+  },
+  "V05": {
+   "sso": true,
+   "mfa": true,
+   "local_accounts": 0,
+   "last_review": "2026-10-02",
+   "offboard_auto": true,
+   "transfer": "API"
+  },
+  "V06": {
+   "sso": true,
+   "mfa": true,
+   "local_accounts": 0,
+   "last_review": "2026-06-12",
+   "offboard_auto": true,
+   "transfer": "Connector (encrypted)"
+  }
+ },
+ "as_of": "2026-12-02"
+}

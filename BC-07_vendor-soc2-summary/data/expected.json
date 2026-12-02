@@ -1,0 +1,246 @@
+{
+ "as_of": "2026-12-02",
+ "vendors": 40,
+ "total_spend": 8192000,
+ "tiers": {
+  "Critical": 16,
+  "High": 12,
+  "Moderate": 6,
+  "Low": 6
+ },
+ "coverage": {
+  "reviewed": 6,
+  "on_file": 19,
+  "gap": 9,
+  "not_needed": 6
+ },
+ "next90": {
+  "n": 17,
+  "spend": 2894000,
+  "ids": [
+   "V02",
+   "V08",
+   "V11",
+   "V28",
+   "V09",
+   "V35",
+   "V01",
+   "V17",
+   "V05",
+   "V19",
+   "V14",
+   "V03",
+   "V21",
+   "V30",
+   "V06",
+   "V26",
+   "V04"
+  ]
+ },
+ "matrix": {
+  "Critical": {
+   "reviewed": {
+    "n": 4,
+    "spend": 1808000
+   },
+   "on_file": {
+    "n": 10,
+    "spend": 2886000
+   },
+   "gap": {
+    "n": 2,
+    "spend": 440000
+   },
+   "not_needed": {
+    "n": 0,
+    "spend": 0
+   }
+  },
+  "High": {
+   "reviewed": {
+    "n": 2,
+    "spend": 334000
+   },
+   "on_file": {
+    "n": 5,
+    "spend": 718000
+   },
+   "gap": {
+    "n": 5,
+    "spend": 1293000
+   },
+   "not_needed": {
+    "n": 0,
+    "spend": 0
+   }
+  },
+  "Moderate": {
+   "reviewed": {
+    "n": 0,
+    "spend": 0
+   },
+   "on_file": {
+    "n": 4,
+    "spend": 396000
+   },
+   "gap": {
+    "n": 2,
+    "spend": 176000
+   },
+   "not_needed": {
+    "n": 0,
+    "spend": 0
+   }
+  },
+  "Low": {
+   "reviewed": {
+    "n": 0,
+    "spend": 0
+   },
+   "on_file": {
+    "n": 0,
+    "spend": 0
+   },
+   "gap": {
+    "n": 0,
+    "spend": 0
+   },
+   "not_needed": {
+    "n": 6,
+    "spend": 141000
+   }
+  }
+ },
+ "gaps": [
+  "V28",
+  "V21",
+  "V15",
+  "V31",
+  "V10",
+  "V37",
+  "V24"
+ ],
+ "gap_spend": 1733000,
+ "reviews": {
+  "R01": {
+   "recommendation": "Renew with conditions",
+   "days": 44,
+   "urgent": false,
+   "tier": "Critical",
+   "kinds": [
+    "cuec",
+    "cuec"
+   ],
+   "sevs": [
+    "High",
+    "High"
+   ],
+   "cuec": "2/4",
+   "clauses": [],
+   "actions": [
+    "CUEC-2",
+    "CUEC-3"
+   ],
+   "gap_days": 63
+  },
+  "R02": {
+   "recommendation": "Hold",
+   "days": 9,
+   "urgent": true,
+   "tier": "High",
+   "kinds": [
+    "qualified",
+    "exception"
+   ],
+   "sevs": [
+    "High",
+    "Medium"
+   ],
+   "cuec": "2/2",
+   "clauses": [
+    "qualified",
+    "exception"
+   ],
+   "actions": [],
+   "gap_days": 155
+  },
+  "R03": {
+   "recommendation": "Hold",
+   "days": 69,
+   "urgent": false,
+   "tier": "Critical",
+   "kinds": [
+    "stale",
+    "subservice",
+    "cuec"
+   ],
+   "sevs": [
+    "High",
+    "Medium",
+    "High"
+   ],
+   "cuec": "1/2",
+   "clauses": [
+    "stale",
+    "subservice"
+   ],
+   "actions": [
+    "CUEC-2"
+   ],
+   "gap_days": 428
+  },
+  "R04": {
+   "recommendation": "Hold",
+   "days": 89,
+   "urgent": false,
+   "tier": "Critical",
+   "kinds": [
+    "scope"
+   ],
+   "sevs": [
+    "High"
+   ],
+   "cuec": "2/2",
+   "clauses": [
+    "scope"
+   ],
+   "actions": [],
+   "gap_days": 93
+  },
+  "R05": {
+   "recommendation": "No conditions",
+   "days": 57,
+   "urgent": false,
+   "tier": "Critical",
+   "kinds": [],
+   "sevs": [],
+   "cuec": "2/2",
+   "clauses": [],
+   "actions": [],
+   "gap_days": 32
+  },
+  "R06": {
+   "recommendation": "Renew with conditions",
+   "days": 80,
+   "urgent": false,
+   "tier": "High",
+   "kinds": [
+    "exception"
+   ],
+   "sevs": [
+    "Medium"
+   ],
+   "cuec": "3/3",
+   "clauses": [
+    "exception"
+   ],
+   "actions": [],
+   "gap_days": 32
+  }
+ },
+ "recs": {
+  "Hold": 3,
+  "Renew with conditions": 2,
+  "No conditions": 1
+ }
+}

@@ -1,0 +1,676 @@
+{
+ "as_of": "2026-12-02",
+ "data_types": {
+  "payroll": "Payroll, SSNs, bank accounts",
+  "customer": "Customer personal data",
+  "employee": "Employee personal data",
+  "financial": "Company financial data",
+  "internal": "Internal business data",
+  "none": "No company data"
+ },
+ "tiers_rule": "Highest-risk data the vendor handles: payroll or customer data is Critical; employee or financial data is High; internal data is Moderate; no data is Low.",
+ "needs": {
+  "Critical": "SOC 2 Type II",
+  "High": "SOC 2 Type II",
+  "Moderate": "SOC 2 or ISO 27001",
+  "Low": "None"
+ },
+ "assurance_label": {
+  "on_file": "SOC 2 Type II on file, not reviewed",
+  "iso": "ISO 27001 certificate",
+  "type1": "SOC 2 Type I only",
+  "none": "Nothing on file"
+ },
+ "vendors": [
+  {
+   "id": "V01",
+   "name": "PayCadence",
+   "service": "Payroll processing",
+   "owner": "VP Payroll",
+   "spend": 1240000,
+   "renewal": "2027-01-15",
+   "data": [
+    "payroll"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "R01",
+   "days": 44,
+   "coverage": "reviewed"
+  },
+  {
+   "id": "V02",
+   "name": "TalentLoop",
+   "service": "Recruiting and applicant tracking",
+   "owner": "VP Talent",
+   "spend": 186000,
+   "renewal": "2026-12-11",
+   "data": [
+    "employee"
+   ],
+   "tier": "High",
+   "needs": "SOC 2 Type II",
+   "assurance": "R02",
+   "days": 9,
+   "coverage": "reviewed"
+  },
+  {
+   "id": "V03",
+   "name": "CloudVault Backup",
+   "service": "Backup for HR file shares",
+   "owner": "Director, IT Infrastructure",
+   "spend": 92000,
+   "renewal": "2027-02-09",
+   "data": [
+    "employee",
+    "payroll"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "R03",
+   "days": 69,
+   "coverage": "reviewed"
+  },
+  {
+   "id": "V04",
+   "name": "Helix",
+   "service": "Contact center telephony (Helix Voice)",
+   "owner": "VP Customer Support",
+   "spend": 412000,
+   "renewal": "2027-03-01",
+   "data": [
+    "customer"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "R04",
+   "days": 89,
+   "coverage": "reviewed"
+  },
+  {
+   "id": "V05",
+   "name": "SignPath",
+   "service": "Electronic signatures",
+   "owner": "General Counsel",
+   "spend": 64000,
+   "renewal": "2027-01-28",
+   "data": [
+    "employee",
+    "customer"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "R05",
+   "days": 57,
+   "coverage": "reviewed"
+  },
+  {
+   "id": "V06",
+   "name": "LedgerLens AI",
+   "service": "Invoice and statement extraction",
+   "owner": "Controller",
+   "spend": 148000,
+   "renewal": "2027-02-20",
+   "data": [
+    "financial"
+   ],
+   "tier": "High",
+   "needs": "SOC 2 Type II",
+   "assurance": "R06",
+   "days": 80,
+   "coverage": "reviewed"
+  },
+  {
+   "id": "V07",
+   "name": "Brightline Benefits",
+   "service": "Benefits administration",
+   "owner": "VP Total Rewards",
+   "spend": 530000,
+   "renewal": "2027-06-30",
+   "data": [
+    "payroll",
+    "employee"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 210,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V08",
+   "name": "Quillstack",
+   "service": "Intranet and content management",
+   "owner": "Director, Internal Comms",
+   "spend": 58000,
+   "renewal": "2026-12-20",
+   "data": [
+    "internal"
+   ],
+   "tier": "Moderate",
+   "needs": "SOC 2 or ISO 27001",
+   "assurance": "iso",
+   "days": 18,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V09",
+   "name": "Parcelwise",
+   "service": "Shipping labels and tracking",
+   "owner": "Director, Operations",
+   "spend": 210000,
+   "renewal": "2027-01-06",
+   "data": [
+    "customer"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 35,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V10",
+   "name": "Ferngate Travel",
+   "service": "Corporate travel booking",
+   "owner": "Travel Manager",
+   "spend": 75000,
+   "renewal": "2027-04-12",
+   "data": [
+    "employee"
+   ],
+   "tier": "High",
+   "needs": "SOC 2 Type II",
+   "assurance": "none",
+   "days": 131,
+   "coverage": "gap"
+  },
+  {
+   "id": "V11",
+   "name": "Monograph Print",
+   "service": "Marketing print and mail",
+   "owner": "VP Marketing",
+   "spend": 44000,
+   "renewal": "2026-12-31",
+   "data": [
+    "none"
+   ],
+   "tier": "Low",
+   "needs": "None",
+   "assurance": "none",
+   "days": 29,
+   "coverage": "not_needed"
+  },
+  {
+   "id": "V12",
+   "name": "Tallyhouse",
+   "service": "Expense management",
+   "owner": "Controller",
+   "spend": 166000,
+   "renewal": "2027-05-18",
+   "data": [
+    "employee",
+    "financial"
+   ],
+   "tier": "High",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 167,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V13",
+   "name": "Orbital CRM",
+   "service": "Customer relationship management",
+   "owner": "VP Sales Operations",
+   "spend": 690000,
+   "renewal": "2027-08-01",
+   "data": [
+    "customer"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 242,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V14",
+   "name": "Northwind Courier",
+   "service": "Office courier service",
+   "owner": "Facilities Manager",
+   "spend": 18000,
+   "renewal": "2027-02-02",
+   "data": [
+    "none"
+   ],
+   "tier": "Low",
+   "needs": "None",
+   "assurance": "none",
+   "days": 62,
+   "coverage": "not_needed"
+  },
+  {
+   "id": "V15",
+   "name": "Sablepoint Security",
+   "service": "Office badge and camera system",
+   "owner": "Director, Facilities",
+   "spend": 96000,
+   "renewal": "2027-03-15",
+   "data": [
+    "employee"
+   ],
+   "tier": "High",
+   "needs": "SOC 2 Type II",
+   "assurance": "type1",
+   "days": 103,
+   "coverage": "gap"
+  },
+  {
+   "id": "V16",
+   "name": "Kestrel Analytics",
+   "service": "Product usage analytics",
+   "owner": "VP Product",
+   "spend": 230000,
+   "renewal": "2027-07-10",
+   "data": [
+    "customer"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 220,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V17",
+   "name": "Larkspur Learning",
+   "service": "Training and LMS",
+   "owner": "Director, L&D",
+   "spend": 82000,
+   "renewal": "2027-01-20",
+   "data": [
+    "employee"
+   ],
+   "tier": "High",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 49,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V18",
+   "name": "Pinecrest Legal Hold",
+   "service": "eDiscovery and legal hold",
+   "owner": "General Counsel",
+   "spend": 120000,
+   "renewal": "2027-09-05",
+   "data": [
+    "employee",
+    "customer"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 277,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V19",
+   "name": "Driftwood Catering",
+   "service": "Office catering",
+   "owner": "Facilities Manager",
+   "spend": 36000,
+   "renewal": "2027-01-31",
+   "data": [
+    "none"
+   ],
+   "tier": "Low",
+   "needs": "None",
+   "assurance": "none",
+   "days": 60,
+   "coverage": "not_needed"
+  },
+  {
+   "id": "V20",
+   "name": "Ironleaf Tax",
+   "service": "Sales tax calculation",
+   "owner": "Tax Director",
+   "spend": 140000,
+   "renewal": "2027-04-01",
+   "data": [
+    "financial",
+    "customer"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 120,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V21",
+   "name": "Bluepeak Surveys",
+   "service": "Employee engagement surveys",
+   "owner": "VP People",
+   "spend": 54000,
+   "renewal": "2027-02-14",
+   "data": [
+    "employee"
+   ],
+   "tier": "High",
+   "needs": "SOC 2 Type II",
+   "assurance": "none",
+   "days": 74,
+   "coverage": "gap"
+  },
+  {
+   "id": "V22",
+   "name": "Copperline Telecom",
+   "service": "Office phones and internet",
+   "owner": "Director, IT Infrastructure",
+   "spend": 260000,
+   "renewal": "2027-10-01",
+   "data": [
+    "internal"
+   ],
+   "tier": "Moderate",
+   "needs": "SOC 2 or ISO 27001",
+   "assurance": "iso",
+   "days": 303,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V23",
+   "name": "Mosaic Design",
+   "service": "Design collaboration",
+   "owner": "VP Marketing",
+   "spend": 48000,
+   "renewal": "2027-03-22",
+   "data": [
+    "internal"
+   ],
+   "tier": "Moderate",
+   "needs": "SOC 2 or ISO 27001",
+   "assurance": "on_file",
+   "days": 110,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V24",
+   "name": "Tidewater Staffing",
+   "service": "Contract staffing",
+   "owner": "VP Talent",
+   "spend": 980000,
+   "renewal": "2027-06-01",
+   "data": [
+    "employee"
+   ],
+   "tier": "High",
+   "needs": "SOC 2 Type II",
+   "assurance": "none",
+   "days": 181,
+   "coverage": "gap"
+  },
+  {
+   "id": "V25",
+   "name": "Ashgrove Treasury",
+   "service": "Treasury and bank connectivity",
+   "owner": "Treasurer",
+   "spend": 210000,
+   "renewal": "2027-11-15",
+   "data": [
+    "financial"
+   ],
+   "tier": "High",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 348,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V26",
+   "name": "Fieldnote",
+   "service": "Meeting transcription (enterprise)",
+   "owner": "CIO",
+   "spend": 72000,
+   "renewal": "2027-02-27",
+   "data": [
+    "internal",
+    "customer"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 87,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V27",
+   "name": "Granary Foods",
+   "service": "Breakroom supplies",
+   "owner": "Facilities Manager",
+   "spend": 22000,
+   "renewal": "2027-05-05",
+   "data": [
+    "none"
+   ],
+   "tier": "Low",
+   "needs": "None",
+   "assurance": "none",
+   "days": 154,
+   "coverage": "not_needed"
+  },
+  {
+   "id": "V28",
+   "name": "Halcyon Wellness",
+   "service": "Employee assistance program",
+   "owner": "VP Total Rewards",
+   "spend": 88000,
+   "renewal": "2027-01-01",
+   "data": [
+    "employee"
+   ],
+   "tier": "High",
+   "needs": "SOC 2 Type II",
+   "assurance": "type1",
+   "days": 30,
+   "coverage": "gap"
+  },
+  {
+   "id": "V29",
+   "name": "Juniper Docs",
+   "service": "Document storage",
+   "owner": "CIO",
+   "spend": 145000,
+   "renewal": "2027-07-30",
+   "data": [
+    "internal",
+    "employee"
+   ],
+   "tier": "High",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 240,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V30",
+   "name": "Keystone Background",
+   "service": "Background checks",
+   "owner": "VP Talent",
+   "spend": 64000,
+   "renewal": "2027-02-18",
+   "data": [
+    "employee",
+    "payroll"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 78,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V31",
+   "name": "Lumen Ads",
+   "service": "Advertising platform",
+   "owner": "VP Marketing",
+   "spend": 380000,
+   "renewal": "2027-03-30",
+   "data": [
+    "customer"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "none",
+   "days": 118,
+   "coverage": "gap"
+  },
+  {
+   "id": "V32",
+   "name": "Meridian Freight",
+   "service": "Freight forwarding",
+   "owner": "Director, Operations",
+   "spend": 150000,
+   "renewal": "2027-09-20",
+   "data": [
+    "internal"
+   ],
+   "tier": "Moderate",
+   "needs": "SOC 2 or ISO 27001",
+   "assurance": "none",
+   "days": 292,
+   "coverage": "gap"
+  },
+  {
+   "id": "V33",
+   "name": "Nettle Notes",
+   "service": "Team wiki",
+   "owner": "CIO",
+   "spend": 30000,
+   "renewal": "2027-04-25",
+   "data": [
+    "internal"
+   ],
+   "tier": "Moderate",
+   "needs": "SOC 2 or ISO 27001",
+   "assurance": "iso",
+   "days": 144,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V34",
+   "name": "Oakridge Pension",
+   "service": "Retirement plan recordkeeping",
+   "owner": "VP Total Rewards",
+   "spend": 310000,
+   "renewal": "2027-12-01",
+   "data": [
+    "payroll"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 364,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V35",
+   "name": "Prism Translate",
+   "service": "Document translation",
+   "owner": "General Counsel",
+   "spend": 26000,
+   "renewal": "2027-01-10",
+   "data": [
+    "internal"
+   ],
+   "tier": "Moderate",
+   "needs": "SOC 2 or ISO 27001",
+   "assurance": "none",
+   "days": 39,
+   "coverage": "gap"
+  },
+  {
+   "id": "V36",
+   "name": "Quarry Fleet",
+   "service": "Vehicle fleet management",
+   "owner": "Director, Operations",
+   "spend": 115000,
+   "renewal": "2027-08-15",
+   "data": [
+    "employee"
+   ],
+   "tier": "High",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 256,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V37",
+   "name": "Redwing Events",
+   "service": "Event registration",
+   "owner": "VP Marketing",
+   "spend": 60000,
+   "renewal": "2027-05-30",
+   "data": [
+    "customer"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "none",
+   "days": 179,
+   "coverage": "gap"
+  },
+  {
+   "id": "V38",
+   "name": "Stonefly Shred",
+   "service": "Document shredding",
+   "owner": "Facilities Manager",
+   "spend": 12000,
+   "renewal": "2027-03-05",
+   "data": [
+    "none"
+   ],
+   "tier": "Low",
+   "needs": "None",
+   "assurance": "none",
+   "days": 93,
+   "coverage": "not_needed"
+  },
+  {
+   "id": "V39",
+   "name": "Thistle Payments",
+   "service": "Customer card payments",
+   "owner": "Treasurer",
+   "spend": 520000,
+   "renewal": "2027-10-20",
+   "data": [
+    "customer",
+    "financial"
+   ],
+   "tier": "Critical",
+   "needs": "SOC 2 Type II",
+   "assurance": "on_file",
+   "days": 322,
+   "coverage": "on_file"
+  },
+  {
+   "id": "V40",
+   "name": "Umber Maps",
+   "service": "Store locator maps",
+   "owner": "VP Marketing",
+   "spend": 9000,
+   "renewal": "2027-06-15",
+   "data": [
+    "none"
+   ],
+   "tier": "Low",
+   "needs": "None",
+   "assurance": "none",
+   "days": 195,
+   "coverage": "not_needed"
+  }
+ ]
+}
