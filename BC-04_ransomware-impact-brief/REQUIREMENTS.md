@@ -260,7 +260,7 @@ Run live in the **Checks** panel; each shows expected, actual, pass or fail.
 
 ## Open questions for Aby
 
-1. Slide 18's tile 4 currently reads "Data location dashboard." Should the tile become "Ransomware impact brief for executives," or is this build replacing a different tile?
+1. ~~Slide 18's tile 4 currently reads "Data location dashboard." Should the tile become "Ransomware impact brief for executives," or is this build replacing a different tile?~~ **Resolved Dec 2, 2026:** in the final deck, tile 4 on the Business communication wall (slide 16) reads "Ransomware impact brief for executives: hours down, customers affected, revenue at risk." This build is that tile.
 2. Keep the company unnamed like the other builds, or give it a fictional name for the brief's letterhead?
 3. Should the demo open with R1 already loaded, to save clicks?
 4. Are $3 per customer and $40 per employee reasonable fictional notification rates, or do you want them hidden and only the counts shown?
