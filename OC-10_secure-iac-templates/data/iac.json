@@ -1,0 +1,558 @@
+{
+ "created_by": "Aby Rao",
+ "as_of": "2026-12-02",
+ "latest": "v2.1",
+ "imds_since": "v2.0 (Oct 2026)",
+ "checks": [
+  {
+   "id": "C1",
+   "name": "Storage blocks public access",
+   "severity": "High"
+  },
+  {
+   "id": "C2",
+   "name": "Storage encrypted with a managed key",
+   "severity": "Medium"
+  },
+  {
+   "id": "C3",
+   "name": "Database encrypted and not publicly reachable",
+   "severity": "High"
+  },
+  {
+   "id": "C4",
+   "name": "No wildcard IAM permissions",
+   "severity": "High"
+  },
+  {
+   "id": "C5",
+   "name": "No admin ports open to the internet",
+   "severity": "High"
+  },
+  {
+   "id": "C6",
+   "name": "Instance metadata v2 required (IMDSv2)",
+   "severity": "Medium"
+  },
+  {
+   "id": "C7",
+   "name": "Access or flow logging on",
+   "severity": "Medium"
+  },
+  {
+   "id": "C8",
+   "name": "Owner and data classification tags",
+   "severity": "Low"
+  }
+ ],
+ "templates": {
+  "storage-bucket": {
+   "title": "Storage bucket",
+   "desc": "Private object storage with encryption, logging, and tags.",
+   "checks": [
+    "C1",
+    "C2",
+    "C7",
+    "C8"
+   ],
+   "lines": [
+    {
+     "code": "module \"bucket\" {",
+     "check": ""
+    },
+    {
+     "code": "  source      = \"git::https://git.example.internal/platform/iac-templates//storage-bucket?ref=v2.1\"",
+     "check": ""
+    },
+    {
+     "code": "  name        = \"{team}-{env}-data\"",
+     "check": ""
+    },
+    {
+     "code": "  block_public_access = true",
+     "check": "C1"
+    },
+    {
+     "code": "  encryption  = { type = \"aws:kms\", key = {kms} }",
+     "check": "C2"
+    },
+    {
+     "code": "  versioning  = true",
+     "check": ""
+    },
+    {
+     "code": "  access_logs = { target = \"org-logs-{env}\" }",
+     "check": "C7"
+    },
+    {
+     "code": "  tags = { owner = \"{team}\", data_class = \"{cls}\", env = \"{env}\" }",
+     "check": "C8"
+    },
+    {
+     "code": "}",
+     "check": ""
+    }
+   ]
+  },
+  "vpc-network": {
+   "title": "Network (VPC)",
+   "desc": "Private subnets, flow logs, and no default internet ingress.",
+   "checks": [
+    "C5",
+    "C7",
+    "C8"
+   ],
+   "lines": [
+    {
+     "code": "module \"network\" {",
+     "check": ""
+    },
+    {
+     "code": "  source          = \"git::https://git.example.internal/platform/iac-templates//vpc-network?ref=v2.1\"",
+     "check": ""
+    },
+    {
+     "code": "  name            = \"{team}-{env}\"",
+     "check": ""
+    },
+    {
+     "code": "  private_subnets = 3",
+     "check": ""
+    },
+    {
+     "code": "  admin_ingress   = []   # SSH and RDP only through the bastion",
+     "check": "C5"
+    },
+    {
+     "code": "  flow_logs       = { destination = \"org-logs-{env}\", traffic = \"ALL\" }",
+     "check": "C7"
+    },
+    {
+     "code": "  tags = { owner = \"{team}\", data_class = \"{cls}\", env = \"{env}\" }",
+     "check": "C8"
+    },
+    {
+     "code": "}",
+     "check": ""
+    }
+   ]
+  },
+  "postgres-db": {
+   "title": "Postgres database",
+   "desc": "Encrypted, private, backed up, with audit logs.",
+   "checks": [
+    "C3",
+    "C7",
+    "C8"
+   ],
+   "lines": [
+    {
+     "code": "module \"db\" {",
+     "check": ""
+    },
+    {
+     "code": "  source              = \"git::https://git.example.internal/platform/iac-templates//postgres-db?ref=v2.1\"",
+     "check": ""
+    },
+    {
+     "code": "  name                = \"{team}-{env}-db\"",
+     "check": ""
+    },
+    {
+     "code": "  publicly_accessible = false",
+     "check": "C3"
+    },
+    {
+     "code": "  storage_encrypted   = true",
+     "check": "C3"
+    },
+    {
+     "code": "  kms_key             = {kms}",
+     "check": "C3"
+    },
+    {
+     "code": "  backup_days         = 14",
+     "check": ""
+    },
+    {
+     "code": "  audit_logs          = true",
+     "check": "C7"
+    },
+    {
+     "code": "  tags = { owner = \"{team}\", data_class = \"{cls}\", env = \"{env}\" }",
+     "check": "C8"
+    },
+    {
+     "code": "}",
+     "check": ""
+    }
+   ]
+  },
+  "iam-role": {
+   "title": "Service role (IAM)",
+   "desc": "Least-privilege role from a list of named actions.",
+   "checks": [
+    "C4",
+    "C8"
+   ],
+   "lines": [
+    {
+     "code": "module \"role\" {",
+     "check": ""
+    },
+    {
+     "code": "  source  = \"git::https://git.example.internal/platform/iac-templates//iam-role?ref=v2.1\"",
+     "check": ""
+    },
+    {
+     "code": "  name    = \"{team}-{env}-app\"",
+     "check": ""
+    },
+    {
+     "code": "  actions = [\"s3:GetObject\", \"s3:PutObject\"]   # named actions only; \"*\" fails the build",
+     "check": "C4"
+    },
+    {
+     "code": "  resources = [\"arn:aws:s3:::{team}-{env}-data/*\"]",
+     "check": "C4"
+    },
+    {
+     "code": "  tags = { owner = \"{team}\", data_class = \"{cls}\", env = \"{env}\" }",
+     "check": "C8"
+    },
+    {
+     "code": "}",
+     "check": ""
+    }
+   ]
+  },
+  "compute-instance": {
+   "title": "Compute instance",
+   "desc": "IMDSv2, no public IP, managed patching.",
+   "checks": [
+    "C5",
+    "C6",
+    "C8"
+   ],
+   "lines": [
+    {
+     "code": "module \"app\" {",
+     "check": ""
+    },
+    {
+     "code": "  source        = \"git::https://git.example.internal/platform/iac-templates//compute-instance?ref=v2.1\"",
+     "check": ""
+    },
+    {
+     "code": "  name          = \"{team}-{env}-app\"",
+     "check": ""
+    },
+    {
+     "code": "  public_ip     = false",
+     "check": "C5"
+    },
+    {
+     "code": "  metadata      = { http_tokens = \"required\" }   # IMDSv2, default since v2.0",
+     "check": "C6"
+    },
+    {
+     "code": "  patch_group   = \"{env}-weekly\"",
+     "check": ""
+    },
+    {
+     "code": "  tags = { owner = \"{team}\", data_class = \"{cls}\", env = \"{env}\" }",
+     "check": "C8"
+    },
+    {
+     "code": "}",
+     "check": ""
+    }
+   ]
+  },
+  "k8s-namespace": {
+   "title": "Kubernetes namespace",
+   "desc": "Network policies, no privileged pods, audit logs.",
+   "checks": [
+    "C5",
+    "C7",
+    "C8"
+   ],
+   "lines": [
+    {
+     "code": "module \"ns\" {",
+     "check": ""
+    },
+    {
+     "code": "  source          = \"git::https://git.example.internal/platform/iac-templates//k8s-namespace?ref=v2.1\"",
+     "check": ""
+    },
+    {
+     "code": "  name            = \"{team}-{env}\"",
+     "check": ""
+    },
+    {
+     "code": "  default_deny    = true    # no ingress until a policy allows it",
+     "check": "C5"
+    },
+    {
+     "code": "  pod_security    = \"restricted\"",
+     "check": ""
+    },
+    {
+     "code": "  audit_logs      = true",
+     "check": "C7"
+    },
+    {
+     "code": "  labels = { owner = \"{team}\", data_class = \"{cls}\", env = \"{env}\" }",
+     "check": "C8"
+    },
+    {
+     "code": "}",
+     "check": ""
+    }
+   ]
+  }
+ },
+ "repos": [
+  {
+   "repo": "payments-api",
+   "team": "Payments",
+   "source": "v2.1",
+   "findings": []
+  },
+  {
+   "repo": "payments-batch",
+   "team": "Payments",
+   "source": "v2.1",
+   "findings": []
+  },
+  {
+   "repo": "core-gateway",
+   "team": "Core Platform",
+   "source": "v2.1",
+   "findings": []
+  },
+  {
+   "repo": "core-search",
+   "team": "Core Platform",
+   "source": "v2.0",
+   "findings": [
+    "C8"
+   ]
+  },
+  {
+   "repo": "portal-web",
+   "team": "Customer Portal",
+   "source": "v2.1",
+   "findings": []
+  },
+  {
+   "repo": "portal-cdn",
+   "team": "Customer Portal",
+   "source": "v2.0",
+   "findings": []
+  },
+  {
+   "repo": "data-lake",
+   "team": "Data and Analytics",
+   "source": "v2.1",
+   "findings": [
+    "C8"
+   ]
+  },
+  {
+   "repo": "mobile-backend",
+   "team": "Mobile",
+   "source": "v2.1",
+   "findings": []
+  },
+  {
+   "repo": "tools-wiki",
+   "team": "Internal Tools",
+   "source": "v2.0",
+   "findings": []
+  },
+  {
+   "repo": "core-auth",
+   "team": "Core Platform",
+   "source": "v1.4",
+   "findings": [
+    "C6"
+   ]
+  },
+  {
+   "repo": "core-queue",
+   "team": "Core Platform",
+   "source": "v1.4",
+   "findings": [
+    "C6"
+   ]
+  },
+  {
+   "repo": "data-etl",
+   "team": "Data and Analytics",
+   "source": "v1.3",
+   "findings": [
+    "C6",
+    "C8"
+   ]
+  },
+  {
+   "repo": "billing-runs",
+   "team": "Payments",
+   "source": "v1.4",
+   "findings": [
+    "C6"
+   ]
+  },
+  {
+   "repo": "corp-sso",
+   "team": "Corporate IT",
+   "source": "v1.2",
+   "findings": [
+    "C6"
+   ]
+  },
+  {
+   "repo": "corp-backup",
+   "team": "Corporate IT",
+   "source": "v1.4",
+   "findings": [
+    "C6"
+   ]
+  },
+  {
+   "repo": "ledgerly-app",
+   "team": "Ledgerly",
+   "source": "hand",
+   "findings": [
+    "C1",
+    "C2",
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+   ]
+  },
+  {
+   "repo": "ledgerly-reports",
+   "team": "Ledgerly",
+   "source": "hand",
+   "findings": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C7"
+   ]
+  },
+  {
+   "repo": "ledgerly-infra",
+   "team": "Ledgerly",
+   "source": "hand",
+   "findings": [
+    "C4",
+    "C5",
+    "C6",
+    "C8"
+   ]
+  },
+  {
+   "repo": "data-sandbox",
+   "team": "Data and Analytics",
+   "source": "hand",
+   "findings": [
+    "C1",
+    "C2",
+    "C4",
+    "C7"
+   ]
+  },
+  {
+   "repo": "portal-legacy",
+   "team": "Customer Portal",
+   "source": "hand",
+   "findings": [
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+   ]
+  },
+  {
+   "repo": "tools-jenkins",
+   "team": "Internal Tools",
+   "source": "hand",
+   "findings": [
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+   ]
+  },
+  {
+   "repo": "mobile-analytics",
+   "team": "Mobile",
+   "source": "hand",
+   "findings": [
+    "C1",
+    "C2",
+    "C8"
+   ]
+  },
+  {
+   "repo": "corp-print",
+   "team": "Corporate IT",
+   "source": "hand",
+   "findings": [
+    "C5",
+    "C6",
+    "C7"
+   ]
+  },
+  {
+   "repo": "core-lab",
+   "team": "Core Platform",
+   "source": "hand",
+   "findings": [
+    "C2",
+    "C3",
+    "C4",
+    "C6",
+    "C8"
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "id": "X-01",
+   "repo": "portal-cdn",
+   "template": "storage-bucket",
+   "check": "C1",
+   "ask": "Allow public read on the docs bucket",
+   "why": "Static help pages for customers; no private data",
+   "by": "lead",
+   "cls": "public"
+  },
+  {
+   "id": "X-02",
+   "repo": "ledgerly-infra",
+   "template": "vpc-network",
+   "check": "C5",
+   "ask": "Keep SSH open to a vendor's IP range",
+   "why": "Vendor supports the Ledgerly reporting server",
+   "by": "lead",
+   "cls": "confidential"
+  },
+  {
+   "id": "X-03",
+   "repo": "tools-jenkins",
+   "template": "iam-role",
+   "check": "C4",
+   "ask": "Wildcard actions for the Terraform runner role",
+   "why": "It creates and deletes many resource types",
+   "by": "dev",
+   "cls": "restricted"
+  }
+ ]
+}

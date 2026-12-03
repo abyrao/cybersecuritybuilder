@@ -1,0 +1,100 @@
+{
+ "summary": {
+  "repos": 24,
+  "templates": 6,
+  "checks": 8,
+  "findings": 47,
+  "template_repos": 15,
+  "v2_per_repo": 0.2,
+  "v1_per_repo": 1.2,
+  "hand_per_repo": 4.2,
+  "hand_high": 19,
+  "template_high": 0,
+  "v1_imds_missing": 6,
+  "hand_share_findings_pct": 80.9,
+  "ledgerly_findings": 15,
+  "top_hand_check": "C4"
+ },
+ "per_source": {
+  "v2": {
+   "repos": 9,
+   "findings": 2,
+   "per_repo": 0.2,
+   "high": 0
+  },
+  "v1": {
+   "repos": 6,
+   "findings": 7,
+   "per_repo": 1.2,
+   "high": 0
+  },
+  "hand": {
+   "repos": 9,
+   "findings": 38,
+   "per_repo": 4.2,
+   "high": 19
+  }
+ },
+ "by_check": {
+  "C1": 4,
+  "C2": 5,
+  "C3": 3,
+  "C4": 7,
+  "C5": 5,
+  "C6": 12,
+  "C7": 5,
+  "C8": 6
+ },
+ "hand_by_check": {
+  "C1": 4,
+  "C2": 5,
+  "C3": 3,
+  "C4": 7,
+  "C5": 5,
+  "C6": 6,
+  "C7": 5,
+  "C8": 3
+ },
+ "by_team": {
+  "Payments": {
+   "repos": 3,
+   "template": 3,
+   "findings": 1
+  },
+  "Core Platform": {
+   "repos": 5,
+   "template": 4,
+   "findings": 8
+  },
+  "Customer Portal": {
+   "repos": 3,
+   "template": 2,
+   "findings": 4
+  },
+  "Data and Analytics": {
+   "repos": 3,
+   "template": 2,
+   "findings": 7
+  },
+  "Mobile": {
+   "repos": 2,
+   "template": 1,
+   "findings": 3
+  },
+  "Internal Tools": {
+   "repos": 2,
+   "template": 1,
+   "findings": 4
+  },
+  "Corporate IT": {
+   "repos": 3,
+   "template": 2,
+   "findings": 5
+  },
+  "Ledgerly": {
+   "repos": 3,
+   "template": 0,
+   "findings": 15
+  }
+ }
+}
