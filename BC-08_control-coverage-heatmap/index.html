@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Aby Rao">
+<title>Scope · SOC 2 and ISO 27001 control coverage by business unit</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="10" y="3" width="5" height="5" rx="1"/><rect x="17" y="3" width="4" height="5" rx="1"/><rect x="3" y="10" width="5" height="5" rx="1"/><rect x="10" y="10" width="5" height="5" rx="1"/><rect x="3" y="17" width="5" height="4" rx="1"/></svg></div>
+    <div><div class="brand-title">Scope</div><div class="brand-sub">BC-08 · SOC 2 and ISO 27001 coverage</div></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab active" data-view="heat" role="tab" aria-selected="true"><kbd>1</kbd>Heatmap</button>
+    <button class="tab" data-view="units" role="tab" aria-selected="false"><kbd>2</kbd>Business units</button>
+    <button class="tab" data-view="act" role="tab" aria-selected="false"><kbd>3</kbd>Actions</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="tools">
+    <div class="persona" data-tip="Who is using the heatmap. Approvals check this role.">
+      <label for="persona">Viewing as</label>
+      <select id="persona"></select>
+    </div>
+    <button class="btn" id="btnChecks" data-tip="Known-answer checks K1 to K8, run live against the engine.">Checks <span class="count" id="checkCount">–</span></button>
+    <button class="btn" id="btnLog" data-tip="Every draft, approval, send, and scope decision, with who did it and when.">Log <span class="count" id="logCount">0</span></button>
+    <button class="btn icon" id="btnPresenter" aria-label="Presenter mode" data-tip="Presenter mode: larger type for the projector (P).">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    </button>
+    <button class="btn" id="btnReset" data-tip="Start over: clears the statement, the scope request, and the log.">Reset</button>
+  </div>
+</header>
+
+<div class="strip" id="strip"></div>
+
+<main id="main">
+  <section class="view active" id="view-heat" role="tabpanel" aria-label="Heatmap">
+    <div class="view-head"><div><h1>Where do our controls hold, and where are we audited?</h1><div class="sub">Q3 2026 test results: share of control tests passed, by business unit and control area.</div></div><div class="spacer"></div><div class="seg" role="group" aria-label="Lens"><button data-lens="all" class="on">All results</button><button data-lens="soc2">SOC 2 scope</button><button data-lens="iso">ISO 27001 scope</button></div></div>
+    <div class="ht-body">
+      <div class="card"><div class="hm" id="hm"></div><div class="legend"><span><i class="lg strong"></i>90%+</span><span><i class="lg ok"></i>75–89%</span><span><i class="lg weak"></i>60–74%</span><span><i class="lg failing"></i>below 60%</span><span><i class="lg out"></i>outside this audit's scope</span><span><b class="inh">↑</b> run centrally by Corporate IT</span></div></div>
+      <div class="card" id="cellCard"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-units" role="tabpanel" aria-label="Business units">
+    <div class="view-head"><div><h1>Which units can we vouch for?</h1><div class="sub">Revenue, customers asking for our reports, readiness, and audit scope for each business unit.</div></div></div>
+    <div class="un-body">
+      <div class="units" id="units"></div>
+      <div class="card callout" id="callout"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-act" role="tabpanel" aria-label="Actions">
+    <div class="view-head"><div><h1>What do we tell customers, and what do we fix?</h1><div class="sub">Compliance drafts, Legal approves what customers hear, Sales sends it, and the CISO approves scope changes.</div></div></div>
+    <div class="ac-body">
+      <div class="card" id="letter"></div>
+      <div class="ac-side">
+        <div class="card" id="scope"></div>
+        <div class="card" id="central"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">For demo purposes only. All data is fictional and does not represent any organization. · Built by Aby Rao</footer>
+
+<aside class="sheet" id="logSheet" aria-label="Activity log" aria-hidden="true">
+  <div class="sheet-h">Activity log <div class="spacer"></div><button class="btn sm" data-close="logSheet">Close</button></div>
+  <ol class="log" id="logList"></ol>
+</aside>
+<aside class="sheet wide" id="checksSheet" aria-label="Known-answer checks" aria-hidden="true">
+  <div class="sheet-h">Known-answer checks <span class="sub" id="checksSub"></span><div class="spacer"></div><button class="btn sm" id="rerunChecks">Run again</button><button class="btn sm" data-close="checksSheet">Close</button></div>
+  <div class="checks" id="checksList"></div>
+</aside>
+<div class="dialog-wrap" id="dlgWrap" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dialog-h"><span id="dlgTitle"></span><div class="spacer"></div><button class="btn sm" data-close="dlgWrap">Close</button></div>
+    <div class="dialog-b" id="dlgBody"></div>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

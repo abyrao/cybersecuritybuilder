@@ -1,0 +1,406 @@
+{
+ "created_by": "Aby Rao",
+ "cells": {
+  "CORE|ACC": [
+   62.5,
+   "weak",
+   "CORP"
+  ],
+  "CORE|HRS": [
+   90.0,
+   "strong",
+   "CORP"
+  ],
+  "CORE|VEN": [
+   70.0,
+   "weak",
+   "CORP"
+  ],
+  "CORE|CHG": [
+   100.0,
+   "strong",
+   "CORE"
+  ],
+  "CORE|LOG": [
+   90.0,
+   "strong",
+   "CORE"
+  ],
+  "CORE|VUL": [
+   90.0,
+   "strong",
+   "CORE"
+  ],
+  "CORE|INC": [
+   90.0,
+   "strong",
+   "CORE"
+  ],
+  "CORE|BCK": [
+   90.0,
+   "strong",
+   "CORE"
+  ],
+  "CORE|ENC": [
+   100.0,
+   "strong",
+   "CORE"
+  ],
+  "CORE|AST": [
+   90.0,
+   "strong",
+   "CORE"
+  ],
+  "PAY|ACC": [
+   62.5,
+   "weak",
+   "CORP"
+  ],
+  "PAY|HRS": [
+   90.0,
+   "strong",
+   "CORP"
+  ],
+  "PAY|VEN": [
+   70.0,
+   "weak",
+   "CORP"
+  ],
+  "PAY|CHG": [
+   100.0,
+   "strong",
+   "PAY"
+  ],
+  "PAY|LOG": [
+   100.0,
+   "strong",
+   "PAY"
+  ],
+  "PAY|VUL": [
+   100.0,
+   "strong",
+   "PAY"
+  ],
+  "PAY|INC": [
+   90.0,
+   "strong",
+   "PAY"
+  ],
+  "PAY|BCK": [
+   100.0,
+   "strong",
+   "PAY"
+  ],
+  "PAY|ENC": [
+   100.0,
+   "strong",
+   "PAY"
+  ],
+  "PAY|AST": [
+   100.0,
+   "strong",
+   "PAY"
+  ],
+  "PORT|ACC": [
+   62.5,
+   "weak",
+   "CORP"
+  ],
+  "PORT|HRS": [
+   90.0,
+   "strong",
+   "CORP"
+  ],
+  "PORT|VEN": [
+   70.0,
+   "weak",
+   "CORP"
+  ],
+  "PORT|CHG": [
+   80.0,
+   "ok",
+   "PORT"
+  ],
+  "PORT|LOG": [
+   70.0,
+   "weak",
+   "PORT"
+  ],
+  "PORT|VUL": [
+   60.0,
+   "weak",
+   "PORT"
+  ],
+  "PORT|INC": [
+   90.0,
+   "strong",
+   "PORT"
+  ],
+  "PORT|BCK": [
+   90.0,
+   "strong",
+   "PORT"
+  ],
+  "PORT|ENC": [
+   90.0,
+   "strong",
+   "PORT"
+  ],
+  "PORT|AST": [
+   70.0,
+   "weak",
+   "PORT"
+  ],
+  "DATA|ACC": [
+   62.5,
+   "weak",
+   "CORP"
+  ],
+  "DATA|HRS": [
+   90.0,
+   "strong",
+   "CORP"
+  ],
+  "DATA|VEN": [
+   70.0,
+   "weak",
+   "CORP"
+  ],
+  "DATA|CHG": [
+   90.0,
+   "strong",
+   "DATA"
+  ],
+  "DATA|LOG": [
+   80.0,
+   "ok",
+   "DATA"
+  ],
+  "DATA|VUL": [
+   80.0,
+   "ok",
+   "DATA"
+  ],
+  "DATA|INC": [
+   80.0,
+   "ok",
+   "DATA"
+  ],
+  "DATA|BCK": [
+   70.0,
+   "weak",
+   "DATA"
+  ],
+  "DATA|ENC": [
+   100.0,
+   "strong",
+   "DATA"
+  ],
+  "DATA|AST": [
+   60.0,
+   "weak",
+   "DATA"
+  ],
+  "LEDG|ACC": [
+   40.0,
+   "failing",
+   "LEDG"
+  ],
+  "LEDG|HRS": [
+   60.0,
+   "weak",
+   "LEDG"
+  ],
+  "LEDG|VEN": [
+   30.0,
+   "failing",
+   "LEDG"
+  ],
+  "LEDG|CHG": [
+   50.0,
+   "failing",
+   "LEDG"
+  ],
+  "LEDG|LOG": [
+   40.0,
+   "failing",
+   "LEDG"
+  ],
+  "LEDG|VUL": [
+   60.0,
+   "weak",
+   "LEDG"
+  ],
+  "LEDG|INC": [
+   50.0,
+   "failing",
+   "LEDG"
+  ],
+  "LEDG|BCK": [
+   80.0,
+   "ok",
+   "LEDG"
+  ],
+  "LEDG|ENC": [
+   90.0,
+   "strong",
+   "LEDG"
+  ],
+  "LEDG|AST": [
+   30.0,
+   "failing",
+   "LEDG"
+  ],
+  "CORP|ACC": [
+   62.5,
+   "weak",
+   "CORP"
+  ],
+  "CORP|HRS": [
+   90.0,
+   "strong",
+   "CORP"
+  ],
+  "CORP|VEN": [
+   70.0,
+   "weak",
+   "CORP"
+  ],
+  "CORP|CHG": [
+   100.0,
+   "strong",
+   "CORP"
+  ],
+  "CORP|LOG": [
+   90.0,
+   "strong",
+   "CORP"
+  ],
+  "CORP|VUL": [
+   80.0,
+   "ok",
+   "CORP"
+  ],
+  "CORP|INC": [
+   90.0,
+   "strong",
+   "CORP"
+  ],
+  "CORP|BCK": [
+   100.0,
+   "strong",
+   "CORP"
+  ],
+  "CORP|ENC": [
+   100.0,
+   "strong",
+   "CORP"
+  ],
+  "CORP|AST": [
+   80.0,
+   "ok",
+   "CORP"
+  ]
+ },
+ "per_unit": {
+  "CORE": {
+   "readiness": 87.8,
+   "passed": 86,
+   "tests": 98,
+   "below70": 1,
+   "failing": 0,
+   "inherited": 3
+  },
+  "PAY": {
+   "readiness": 91.8,
+   "passed": 90,
+   "tests": 98,
+   "below70": 1,
+   "failing": 0,
+   "inherited": 3
+  },
+  "PORT": {
+   "readiness": 77.6,
+   "passed": 76,
+   "tests": 98,
+   "below70": 2,
+   "failing": 0,
+   "inherited": 3
+  },
+  "DATA": {
+   "readiness": 78.6,
+   "passed": 77,
+   "tests": 98,
+   "below70": 2,
+   "failing": 0,
+   "inherited": 3
+  },
+  "LEDG": {
+   "readiness": 53.0,
+   "passed": 53,
+   "tests": 100,
+   "below70": 8,
+   "failing": 6,
+   "inherited": 0
+  },
+  "CORP": {
+   "readiness": 86.7,
+   "passed": 85,
+   "tests": 98,
+   "below70": 1,
+   "failing": 0,
+   "inherited": 0
+  }
+ },
+ "per_area": {
+  "ACC": {
+   "low_units": 6,
+   "worst": 40.0
+  },
+  "HRS": {
+   "low_units": 1,
+   "worst": 60.0
+  },
+  "VEN": {
+   "low_units": 1,
+   "worst": 30.0
+  },
+  "CHG": {
+   "low_units": 1,
+   "worst": 50.0
+  },
+  "LOG": {
+   "low_units": 1,
+   "worst": 40.0
+  },
+  "VUL": {
+   "low_units": 2,
+   "worst": 60.0
+  },
+  "INC": {
+   "low_units": 1,
+   "worst": 50.0
+  },
+  "BCK": {
+   "low_units": 0,
+   "worst": 70.0
+  },
+  "ENC": {
+   "low_units": 0,
+   "worst": 90.0
+  },
+  "AST": {
+   "low_units": 2,
+   "worst": 30.0
+  }
+ },
+ "soc2_cells": 50,
+ "iso_cells": 30,
+ "arr_total": 115.0,
+ "arr_outside_soc2": 17.0,
+ "arr_outside_soc2_pct": 14.8,
+ "arr_outside_iso": 44.5,
+ "requests_total": 623,
+ "requests_outside_soc2": 118,
+ "acc_low_rows": 5
+}
