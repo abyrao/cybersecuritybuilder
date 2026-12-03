@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- Created by Aby Rao · Cybersecurity Builder · https://github.com/abyrao/cybersecuritybuilder -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Aby Rao">
+<title>Diligence · security due diligence one-pager for an acquisition</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <div><div class="brand-title">Diligence</div><div class="brand-sub">BC-10 · acquisition one-pager</div></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab active" data-view="page" role="tab" aria-selected="true"><kbd>1</kbd>One-pager</button>
+    <button class="tab" data-view="ev" role="tab" aria-selected="false"><kbd>2</kbd>Claims and evidence</button>
+    <button class="tab" data-view="cal" role="tab" aria-selected="false"><kbd>3</kbd>Last deal</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="tools">
+    <div class="persona" data-tip="Who is using the one-pager. Drafting, sign-off, and sending check this role.">
+      <label for="persona">Viewing as</label>
+      <select id="persona"></select>
+    </div>
+    <button class="btn" id="btnChecks" data-tip="Known-answer checks K1 to K8, run live against the engine.">Checks <span class="count" id="checkCount">–</span></button>
+    <button class="btn" id="btnLog" data-tip="Every draft, sign-off, and send, with who and when.">Log <span class="count" id="logCount">0</span></button>
+    <button class="btn icon" id="btnPresenter" aria-label="Presenter mode" data-tip="Presenter mode: larger type for the projector (P).">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    </button>
+    <button class="btn" id="btnReset" data-tip="Start over: clears the draft, sign-offs, and the log.">Reset</button>
+  </div>
+</header>
+
+<div class="strip" id="strip"></div>
+
+<main id="main">
+  <section class="view active" id="view-page" role="tabpanel" aria-label="One-pager">
+    <div class="view-head"><div><h1>Should we buy Tallyfin, and on what terms?</h1><div class="sub">The one page the deal committee reads. Drafted by security, rated by the CISO, conditions approved by Legal.</div></div></div>
+    <div class="op-body">
+      <div class="paper" id="paper"></div>
+      <div class="side"><div class="card" id="flow"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-ev" role="tabpanel" aria-label="Claims and evidence">
+    <div class="view-head"><div><h1>What did they say, and what could they show?</h1><div class="sub">12 areas from the questionnaire, each checked against the evidence Tallyfin sent.</div></div><div class="spacer"></div><div class="seg" role="group" aria-label="Score by" id="lens"></div></div>
+    <div class="ev-body">
+      <div class="card"><div class="tbl-wrap" id="evTbl"></div></div>
+      <div class="card" id="evDet"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-cal" role="tabpanel" aria-label="Last deal">
+    <div class="view-head"><div><h1>Which number should we believe?</h1><div class="sub">Ledgerly, acquired Jun 2026: what its answers said, what its evidence said, and what our tests found after close.</div></div></div>
+    <div class="ca-body">
+      <div class="card"><div class="card-h"><span>Readiness by source</span><span class="sub">same 12 areas, same scoring</span><div class="spacer"></div><button class="why" data-why="calib">Why?</button></div><div class="chart" id="chart"></div></div>
+      <div class="card finding" id="finding"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">For demo purposes only. All data is fictional and does not represent any organization. · Built by Aby Rao</footer>
+
+<aside class="sheet" id="logSheet" aria-label="Activity log" aria-hidden="true">
+  <div class="sheet-h">Activity log <div class="spacer"></div><button class="btn sm" data-close="logSheet">Close</button></div>
+  <ol class="log" id="logList"></ol>
+</aside>
+<aside class="sheet wide" id="checksSheet" aria-label="Known-answer checks" aria-hidden="true">
+  <div class="sheet-h">Known-answer checks <span class="sub" id="checksSub"></span><div class="spacer"></div><button class="btn sm" id="rerunChecks">Run again</button><button class="btn sm" data-close="checksSheet">Close</button></div>
+  <div class="checks" id="checksList"></div>
+</aside>
+<div class="dialog-wrap" id="dlgWrap" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="dialog-h"><span id="dlgTitle"></span><div class="spacer"></div><button class="btn sm" data-close="dlgWrap">Close</button></div>
+    <div class="dialog-b" id="dlgBody"></div>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

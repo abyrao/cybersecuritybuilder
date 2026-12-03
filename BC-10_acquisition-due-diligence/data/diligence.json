@@ -1,0 +1,172 @@
+{
+ "created_by": "Aby Rao",
+ "as_of": "2026-12-02",
+ "target": {
+  "name": "Tallyfin",
+  "what": "Expense management SaaS",
+  "employees": 210,
+  "arr_m": 24.0,
+  "customers": 900,
+  "price_m": 96.0,
+  "close": "2027-02-15",
+  "products": [
+   "Tallyfin Expenses",
+   "Tallyfin Cards"
+  ]
+ },
+ "areas": [
+  {
+   "id": "IAM",
+   "area": "Identity and access",
+   "claim": "yes",
+   "evidence": "partial",
+   "severity": "High",
+   "cost_k": 180,
+   "months": 4,
+   "claimed": "SSO and MFA for everyone",
+   "found": "MFA for staff, but 14 admin and service accounts sign in with passwords only; separate identity provider"
+  },
+  {
+   "id": "VUL",
+   "area": "Vulnerability management",
+   "claim": "yes",
+   "evidence": "verified",
+   "severity": "",
+   "cost_k": 0,
+   "months": 0,
+   "claimed": "Weekly scans, 30-day patch target",
+   "found": "Scan reports for 6 months; 94% of criticals fixed within 30 days"
+  },
+  {
+   "id": "LOG",
+   "area": "Logging and monitoring",
+   "claim": "yes",
+   "evidence": "none",
+   "severity": "High",
+   "cost_k": 220,
+   "months": 5,
+   "claimed": "Centralized logging with alerting",
+   "found": "No SIEM; application logs kept 7 days; no alerting evidence provided"
+  },
+  {
+   "id": "INC",
+   "area": "Incident response",
+   "claim": "yes",
+   "evidence": "partial",
+   "severity": "Medium",
+   "cost_k": 40,
+   "months": 2,
+   "claimed": "Documented and tested plan",
+   "found": "Plan exists; no tabletop or test on record"
+  },
+  {
+   "id": "BCK",
+   "area": "Backup and recovery",
+   "claim": "yes",
+   "evidence": "verified",
+   "severity": "",
+   "cost_k": 0,
+   "months": 0,
+   "claimed": "Daily backups, quarterly restore tests",
+   "found": "Restore test reports for 3 quarters"
+  },
+  {
+   "id": "ENC",
+   "area": "Encryption",
+   "claim": "yes",
+   "evidence": "verified",
+   "severity": "",
+   "cost_k": 0,
+   "months": 0,
+   "claimed": "Encrypted at rest and in transit",
+   "found": "Cloud configuration export confirms it"
+  },
+  {
+   "id": "VEN",
+   "area": "Vendor management",
+   "claim": "partial",
+   "evidence": "none",
+   "severity": "Medium",
+   "cost_k": 60,
+   "months": 3,
+   "claimed": "Key vendors reviewed",
+   "found": "No vendor inventory; 3 processors of card data not assessed"
+  },
+  {
+   "id": "SDL",
+   "area": "Secure development",
+   "claim": "yes",
+   "evidence": "verified",
+   "severity": "",
+   "cost_k": 0,
+   "months": 0,
+   "claimed": "Code review and dependency scanning",
+   "found": "Pipeline configuration and 6 months of scan results"
+  },
+  {
+   "id": "TEAM",
+   "area": "Security team and ownership",
+   "claim": "partial",
+   "evidence": "partial",
+   "severity": "Medium",
+   "cost_k": 150,
+   "months": 3,
+   "claimed": "Security handled by engineering",
+   "found": "One engineer, part time; no security leader"
+  },
+  {
+   "id": "RPT",
+   "area": "Compliance reports",
+   "claim": "yes",
+   "evidence": "partial",
+   "severity": "High",
+   "cost_k": 120,
+   "months": 9,
+   "claimed": "SOC 2 Type II",
+   "found": "SOC 2 Type I only, covering Tallyfin Expenses and not Tallyfin Cards; Type II needs a 6-month observation period"
+  },
+  {
+   "id": "PRIV",
+   "area": "Customer data and privacy",
+   "claim": "yes",
+   "evidence": "verified",
+   "severity": "",
+   "cost_k": 0,
+   "months": 0,
+   "claimed": "DPAs with all customers",
+   "found": "DPA template and signed sample of 20"
+  },
+  {
+   "id": "BRCH",
+   "area": "Breach history",
+   "claim": "yes",
+   "evidence": "partial",
+   "severity": "High",
+   "cost_k": 30,
+   "months": 1,
+   "claimed": "No security incidents",
+   "found": "A 2024 credential-stuffing incident affected 1,100 customer accounts; a customer notice is public, but it wasn't in the questionnaire"
+  }
+ ],
+ "ledgerly": {
+  "claimed_yes": 11,
+  "claimed_partial": 1,
+  "verified": 4,
+  "evidence_partial": 3,
+  "evidence_none": 5,
+  "tested_after_close": 53.0,
+  "arr_m": 17.0,
+  "diligence": "Apr 2026"
+ },
+ "claim_weight": {
+  "yes": 1,
+  "partial": 0.5,
+  "no": 0
+ },
+ "evidence_weight": {
+  "verified": 1,
+  "partial": 0.5,
+  "none": 0
+ },
+ "escrow_contingency": 0.25
+}

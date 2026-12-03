@@ -19,6 +19,7 @@ Each build lives in its own folder, named by build ID. Every prototype runs offl
 | BC-07 | [Vendor SOC 2 report summary for procurement](BC-07_vendor-soc2-summary/) | 10 · Monochrome Swiss | Prototype built |
 | BC-08 | [SOC 2 and ISO 27001 control coverage heatmap by business unit](BC-08_control-coverage-heatmap/) | 9 · Plum & Gold | Prototype built |
 | BC-09 | [Phishing simulation results by department, with next steps](BC-09_phishing-results-by-department/) | 1 · Paper & Signal | Prototype built |
+| BC-10 | [Security due diligence one-pager for an acquisition](BC-10_acquisition-due-diligence/) | 10 · Monochrome Swiss | Prototype built |
 | OC-01 | [SOC 2 audit evidence collector](OC-01_soc2-evidence-collector/) | 3 · Glacier | Prototype built |
 | OC-02 | [Cloud storage and firewall drift checker (CIS baseline)](OC-02_storage-firewall-drift-checker/) | 4 · Forest Ledger | Prototype built |
 | OC-03 | [Vulnerability enhancer](OC-03_vulnerability-enhancer/) | 6 · Terracotta Studio | Prototype built |

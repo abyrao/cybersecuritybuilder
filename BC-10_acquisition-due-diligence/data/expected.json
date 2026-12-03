@@ -1,0 +1,30 @@
+{
+ "summary": {
+  "areas": 12,
+  "claimed_pct": 91.7,
+  "evidenced_pct": 62.5,
+  "gap_pts": 29.2,
+  "verified": 5,
+  "evidence_partial": 5,
+  "evidence_none": 2,
+  "claimed_not_evidenced": 5,
+  "high": 4,
+  "remediation_k": 800,
+  "remediation_m": 0.8,
+  "months": 9,
+  "escrow_m": 1.0,
+  "escrow_pct_price": 1.0,
+  "ledg_claimed_pct": 95.8,
+  "ledg_evidenced_pct": 45.8,
+  "ledg_tested": 53.0,
+  "ledg_claim_error": 42.8,
+  "ledg_evidence_error": 7.2,
+  "top_ids": [
+   "RPT",
+   "LOG",
+   "IAM",
+   "BRCH",
+   "TEAM"
+  ]
+ }
+}
