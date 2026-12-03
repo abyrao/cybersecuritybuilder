@@ -1,0 +1,1033 @@
+{
+ "created_by": "Aby Rao",
+ "as_of": "2026-12-02",
+ "period": "November 2026",
+ "bot": "Gatekeeper",
+ "rules": [
+  {
+   "id": "R1",
+   "name": "HR termination",
+   "short": "HR termination",
+   "decider": "rule",
+   "action": "Disabled account, revoked sessions",
+   "condition": "HR system marks the person terminated",
+   "source": "HR system feed (Workday)"
+  },
+  {
+   "id": "R2",
+   "name": "Inactive 90 days",
+   "short": "Inactive 90 days",
+   "decider": "rule",
+   "action": "Disabled account",
+   "condition": "No sign-in for 90 days on a person account",
+   "source": "Identity provider sign-in log, nightly at 02:00"
+  },
+  {
+   "id": "R3",
+   "name": "Leaked credential",
+   "short": "Leaked credential",
+   "decider": "rule",
+   "action": "Disabled account, forced password reset",
+   "condition": "Password hash found in a breach feed",
+   "source": "Breach intelligence feed"
+  },
+  {
+   "id": "R4",
+   "name": "Anomaly score ≥ 0.85",
+   "short": "Anomaly score",
+   "decider": "simulated AI",
+   "action": "Disabled account, revoked sessions",
+   "condition": "Simulated AI sign-in anomaly score of 0.85 or higher",
+   "source": "Sign-in behavior model (simulated AI)"
+  }
+ ],
+ "actions": [
+  {
+   "id": "GK-1101",
+   "rule": "R1",
+   "account": "Tessa Morgan",
+   "kind": "Employee",
+   "dept": "Sales",
+   "trigger_at": "2026-11-02 09:04",
+   "acted_at": "2026-11-02 09:15",
+   "latency_min": 11,
+   "evidence": [
+    "HR ticket HR-4410",
+    "Termination effective 2026-11-02"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1102",
+   "rule": "R2",
+   "account": "Chloe Bennett",
+   "kind": "Employee",
+   "dept": "Marketing",
+   "trigger_at": "2026-11-03 02:00",
+   "acted_at": "2026-11-03 02:52",
+   "latency_min": 52,
+   "evidence": [
+    "Last sign-in 2026-08-04",
+    "No sign-in for 91 days"
+   ],
+   "signals": [
+    "90-day inactivity threshold met"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1103",
+   "rule": "R2",
+   "account": "Raj Patel",
+   "kind": "Employee",
+   "dept": "Engineering",
+   "trigger_at": "2026-11-03 02:00",
+   "acted_at": "2026-11-03 02:54",
+   "latency_min": 54,
+   "evidence": [
+    "Last sign-in 2026-08-04",
+    "No sign-in for 91 days"
+   ],
+   "signals": [
+    "90-day inactivity threshold met"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1104",
+   "rule": "R1",
+   "account": "Ivan Petrov",
+   "kind": "Employee",
+   "dept": "Engineering",
+   "trigger_at": "2026-11-03 16:30",
+   "acted_at": "2026-11-03 16:38",
+   "latency_min": 8,
+   "evidence": [
+    "HR ticket HR-4411",
+    "Termination effective 2026-11-03"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1105",
+   "rule": "R1",
+   "account": "Leah Simmons",
+   "kind": "Employee",
+   "dept": "Customer Support",
+   "trigger_at": "2026-11-04 11:12",
+   "acted_at": "2026-11-04 11:26",
+   "latency_min": 14,
+   "evidence": [
+    "HR ticket HR-4412",
+    "Termination effective 2026-11-04"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1106",
+   "rule": "R3",
+   "account": "Marcus Lee",
+   "kind": "Employee",
+   "dept": "IT",
+   "trigger_at": "2026-11-04 22:10",
+   "acted_at": "2026-11-04 22:14",
+   "latency_min": 4,
+   "evidence": [
+    "Breach feed record BF-90211",
+    "Password hash matches the current password"
+   ],
+   "signals": [
+    "Current password found in a breach feed"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1107",
+   "rule": "R4",
+   "account": "Rosa Lin",
+   "kind": "Employee",
+   "dept": "Legal",
+   "trigger_at": "2026-11-05 14:20",
+   "acted_at": "2026-11-05 14:22",
+   "latency_min": 2,
+   "evidence": [
+    "Anomaly score 0.87"
+   ],
+   "signals": [],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1108",
+   "rule": "R1",
+   "account": "Omar Haddad",
+   "kind": "Employee",
+   "dept": "Operations",
+   "trigger_at": "2026-11-05 17:45",
+   "acted_at": "2026-11-05 17:51",
+   "latency_min": 6,
+   "evidence": [
+    "HR ticket HR-4413",
+    "Termination effective 2026-11-05"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1109",
+   "rule": "R4",
+   "account": "PAY-SFTP-01",
+   "kind": "Service",
+   "dept": "Finance",
+   "trigger_at": "2026-11-06 01:12",
+   "acted_at": "2026-11-06 01:13",
+   "latency_min": 1,
+   "evidence": [
+    "Anomaly score 0.91"
+   ],
+   "signals": [],
+   "outcome": "reversed",
+   "restore_min": 220,
+   "reversed_by": "iam",
+   "reason": "Nightly payroll upload ran from a new IP after a planned network change. Not an attack.",
+   "impact": "Missed 2 payroll file transfers to PayCadence; payroll ran 3 hours 40 minutes late"
+  },
+  {
+   "id": "GK-1110",
+   "rule": "R2",
+   "account": "Ines Duarte",
+   "kind": "Employee",
+   "dept": "Customer Support",
+   "trigger_at": "2026-11-06 02:00",
+   "acted_at": "2026-11-06 02:51",
+   "latency_min": 51,
+   "evidence": [
+    "Last sign-in 2026-08-07",
+    "No sign-in for 91 days"
+   ],
+   "signals": [
+    "90-day inactivity threshold met"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1111",
+   "rule": "R2",
+   "account": "Priya Nair",
+   "kind": "Employee",
+   "dept": "Finance",
+   "trigger_at": "2026-11-07 02:00",
+   "acted_at": "2026-11-07 02:55",
+   "latency_min": 55,
+   "evidence": [
+    "Last sign-in 2026-08-08",
+    "No sign-in for 91 days"
+   ],
+   "signals": [
+    "90-day inactivity threshold met"
+   ],
+   "outcome": "reversed",
+   "restore_min": 180,
+   "reversed_by": "iam",
+   "reason": "Back from parental leave on Nov 7; her manager confirmed. Leave status wasn't in the inactivity rule.",
+   "impact": "Locked out on her first morning back for 3 hours"
+  },
+  {
+   "id": "GK-1112",
+   "rule": "R1",
+   "account": "Grace Holt",
+   "kind": "Employee",
+   "dept": "Marketing",
+   "trigger_at": "2026-11-08 10:00",
+   "acted_at": "2026-11-08 10:19",
+   "latency_min": 19,
+   "evidence": [
+    "HR ticket HR-4414",
+    "Termination effective 2026-11-08"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1113",
+   "rule": "R3",
+   "account": "Sofia Grant",
+   "kind": "Employee",
+   "dept": "Finance",
+   "trigger_at": "2026-11-09 06:45",
+   "acted_at": "2026-11-09 06:51",
+   "latency_min": 6,
+   "evidence": [
+    "Breach feed record BF-90248",
+    "Password hash matches the current password"
+   ],
+   "signals": [
+    "Current password found in a breach feed"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1114",
+   "rule": "R4",
+   "account": "Carla Ortiz",
+   "kind": "Executive",
+   "dept": "Finance",
+   "trigger_at": "2026-11-09 07:40",
+   "acted_at": "2026-11-09 07:42",
+   "latency_min": 2,
+   "evidence": [
+    "Anomaly score 0.88"
+   ],
+   "signals": [],
+   "outcome": "reversed",
+   "restore_min": 75,
+   "reversed_by": "iam",
+   "reason": "VP Finance signing in from a hotel in Frankfurt during the board trip. Travel was on the calendar.",
+   "impact": "Locked out of quarter-close approvals for 1 hour 15 minutes"
+  },
+  {
+   "id": "GK-1115",
+   "rule": "R1",
+   "account": "Ruben Diaz",
+   "kind": "Employee",
+   "dept": "Sales",
+   "trigger_at": "2026-11-09 15:20",
+   "acted_at": "2026-11-09 15:32",
+   "latency_min": 12,
+   "evidence": [
+    "HR ticket HR-4415",
+    "Termination effective 2026-11-09"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1116",
+   "rule": "R2",
+   "account": "Tom Walsh",
+   "kind": "Employee",
+   "dept": "Operations",
+   "trigger_at": "2026-11-10 02:00",
+   "acted_at": "2026-11-10 02:50",
+   "latency_min": 50,
+   "evidence": [
+    "Last sign-in 2026-08-11",
+    "No sign-in for 91 days"
+   ],
+   "signals": [
+    "90-day inactivity threshold met"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1117",
+   "rule": "R1",
+   "account": "Mei Tanaka",
+   "kind": "Employee",
+   "dept": "Finance",
+   "trigger_at": "2026-11-10 12:05",
+   "acted_at": "2026-11-10 12:14",
+   "latency_min": 9,
+   "evidence": [
+    "HR ticket HR-4416",
+    "Termination effective 2026-11-10"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1118",
+   "rule": "R1",
+   "account": "Paul Kowalski",
+   "kind": "Employee",
+   "dept": "Engineering",
+   "trigger_at": "2026-11-11 18:10",
+   "acted_at": "2026-11-11 18:32",
+   "latency_min": 22,
+   "evidence": [
+    "HR ticket HR-4417",
+    "Termination effective 2026-11-11"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1119",
+   "rule": "R4",
+   "account": "Kenji Mori",
+   "kind": "Employee",
+   "dept": "Engineering",
+   "trigger_at": "2026-11-11 23:05",
+   "acted_at": "2026-11-11 23:06",
+   "latency_min": 1,
+   "evidence": [
+    "Anomaly score 0.86"
+   ],
+   "signals": [],
+   "outcome": "reversed",
+   "restore_min": 95,
+   "reversed_by": "iam",
+   "reason": "On-call engineer signing in late from home through a new VPN client.",
+   "impact": "On-call engineer locked out during an incident bridge"
+  },
+  {
+   "id": "GK-1120",
+   "rule": "R1",
+   "account": "Sara Lind",
+   "kind": "Employee",
+   "dept": "Customer Support",
+   "trigger_at": "2026-11-12 09:40",
+   "acted_at": "2026-11-12 09:53",
+   "latency_min": 13,
+   "evidence": [
+    "HR ticket HR-4418",
+    "Termination effective 2026-11-12"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1121",
+   "rule": "R4",
+   "account": "Ivy Chen",
+   "kind": "Employee",
+   "dept": "Customer Support",
+   "trigger_at": "2026-11-12 10:15",
+   "acted_at": "2026-11-12 10:16",
+   "latency_min": 1,
+   "evidence": [
+    "Anomaly score 0.93"
+   ],
+   "signals": [],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1122",
+   "rule": "R2",
+   "account": "Yara Haddad",
+   "kind": "Employee",
+   "dept": "Sales",
+   "trigger_at": "2026-11-13 02:00",
+   "acted_at": "2026-11-13 02:53",
+   "latency_min": 53,
+   "evidence": [
+    "Last sign-in 2026-08-14",
+    "No sign-in for 91 days"
+   ],
+   "signals": [
+    "90-day inactivity threshold met"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1123",
+   "rule": "R3",
+   "account": "Daniel Cho",
+   "kind": "Employee",
+   "dept": "Engineering",
+   "trigger_at": "2026-11-13 19:30",
+   "acted_at": "2026-11-13 19:33",
+   "latency_min": 3,
+   "evidence": [
+    "Breach feed record BF-90285",
+    "Password hash matches the current password"
+   ],
+   "signals": [
+    "Current password found in a breach feed"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1124",
+   "rule": "R2",
+   "account": "Felix Wagner",
+   "kind": "Employee",
+   "dept": "Engineering",
+   "trigger_at": "2026-11-14 02:00",
+   "acted_at": "2026-11-14 02:56",
+   "latency_min": 56,
+   "evidence": [
+    "Last sign-in 2026-08-15",
+    "No sign-in for 91 days"
+   ],
+   "signals": [
+    "90-day inactivity threshold met"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1125",
+   "rule": "R4",
+   "account": "svc-build-runner",
+   "kind": "Service",
+   "dept": "Engineering",
+   "trigger_at": "2026-11-14 03:30",
+   "acted_at": "2026-11-14 03:31",
+   "latency_min": 1,
+   "evidence": [
+    "Anomaly score 0.90"
+   ],
+   "signals": [],
+   "outcome": "reversed",
+   "restore_min": 40,
+   "reversed_by": "iam",
+   "reason": "Build service burst after a release. Normal for release days.",
+   "impact": "Release pipeline stalled for 40 minutes"
+  },
+  {
+   "id": "GK-1126",
+   "rule": "R1",
+   "account": "Victor Reyes",
+   "kind": "Employee",
+   "dept": "IT",
+   "trigger_at": "2026-11-15 14:00",
+   "acted_at": "2026-11-15 14:07",
+   "latency_min": 7,
+   "evidence": [
+    "HR ticket HR-4419",
+    "Termination effective 2026-11-15"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1127",
+   "rule": "R4",
+   "account": "contractor-jlee",
+   "kind": "Contractor",
+   "dept": "Engineering",
+   "trigger_at": "2026-11-16 02:45",
+   "acted_at": "2026-11-16 02:46",
+   "latency_min": 1,
+   "evidence": [
+    "Anomaly score 0.95"
+   ],
+   "signals": [],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1128",
+   "rule": "R1",
+   "account": "Hana Suzuki",
+   "kind": "Employee",
+   "dept": "HR",
+   "trigger_at": "2026-11-16 16:25",
+   "acted_at": "2026-11-16 16:41",
+   "latency_min": 16,
+   "evidence": [
+    "HR ticket HR-4420",
+    "Termination effective 2026-11-16"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1129",
+   "rule": "R2",
+   "account": "Zoe Carter",
+   "kind": "Employee",
+   "dept": "Customer Support",
+   "trigger_at": "2026-11-17 02:00",
+   "acted_at": "2026-11-17 02:52",
+   "latency_min": 52,
+   "evidence": [
+    "Last sign-in 2026-08-18",
+    "No sign-in for 91 days"
+   ],
+   "signals": [
+    "90-day inactivity threshold met"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1130",
+   "rule": "R1",
+   "account": "Dmitri Volkov",
+   "kind": "Employee",
+   "dept": "Engineering",
+   "trigger_at": "2026-11-17 10:50",
+   "acted_at": "2026-11-17 11:00",
+   "latency_min": 10,
+   "evidence": [
+    "HR ticket HR-4421",
+    "Termination effective 2026-11-17"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1131",
+   "rule": "R3",
+   "account": "Elena Popa",
+   "kind": "Employee",
+   "dept": "Sales",
+   "trigger_at": "2026-11-18 03:15",
+   "acted_at": "2026-11-18 03:20",
+   "latency_min": 5,
+   "evidence": [
+    "Breach feed record BF-90322",
+    "Password hash matches the current password"
+   ],
+   "signals": [
+    "Current password found in a breach feed"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1132",
+   "rule": "R1",
+   "account": "Amara Okafor",
+   "kind": "Employee",
+   "dept": "Sales",
+   "trigger_at": "2026-11-18 13:15",
+   "acted_at": "2026-11-18 13:40",
+   "latency_min": 25,
+   "evidence": [
+    "HR ticket HR-4422",
+    "Termination effective 2026-11-18"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1133",
+   "rule": "R1",
+   "account": "Ben Fischer",
+   "kind": "Employee",
+   "dept": "Operations",
+   "trigger_at": "2026-11-19 11:05",
+   "acted_at": "2026-11-19 11:19",
+   "latency_min": 14,
+   "evidence": [
+    "HR ticket HR-4423",
+    "Termination effective 2026-11-19"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1134",
+   "rule": "R4",
+   "account": "Sam Ortega",
+   "kind": "Employee",
+   "dept": "Operations",
+   "trigger_at": "2026-11-19 16:05",
+   "acted_at": "2026-11-19 16:07",
+   "latency_min": 2,
+   "evidence": [
+    "Anomaly score 0.89"
+   ],
+   "signals": [],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1135",
+   "rule": "R2",
+   "account": "Liam O'Neill",
+   "kind": "Employee",
+   "dept": "Sales",
+   "trigger_at": "2026-11-20 02:00",
+   "acted_at": "2026-11-20 02:54",
+   "latency_min": 54,
+   "evidence": [
+    "Last sign-in 2026-08-21",
+    "No sign-in for 91 days"
+   ],
+   "signals": [
+    "90-day inactivity threshold met"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1136",
+   "rule": "R2",
+   "account": "Ana Silva",
+   "kind": "Employee",
+   "dept": "Marketing",
+   "trigger_at": "2026-11-21 02:00",
+   "acted_at": "2026-11-21 02:51",
+   "latency_min": 51,
+   "evidence": [
+    "Last sign-in 2026-08-22",
+    "No sign-in for 91 days"
+   ],
+   "signals": [
+    "90-day inactivity threshold met"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1137",
+   "rule": "R4",
+   "account": "Lena Park",
+   "kind": "Employee",
+   "dept": "Sales",
+   "trigger_at": "2026-11-21 11:50",
+   "acted_at": "2026-11-21 11:51",
+   "latency_min": 1,
+   "evidence": [
+    "Anomaly score 0.92"
+   ],
+   "signals": [],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1138",
+   "rule": "R1",
+   "account": "Lucia Romano",
+   "kind": "Employee",
+   "dept": "Legal",
+   "trigger_at": "2026-11-22 17:30",
+   "acted_at": "2026-11-22 17:39",
+   "latency_min": 9,
+   "evidence": [
+    "HR ticket HR-4424",
+    "Termination effective 2026-11-22"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1139",
+   "rule": "R1",
+   "account": "Ethan Brooks",
+   "kind": "Employee",
+   "dept": "Customer Support",
+   "trigger_at": "2026-11-23 09:15",
+   "acted_at": "2026-11-23 09:33",
+   "latency_min": 18,
+   "evidence": [
+    "HR ticket HR-4425",
+    "Termination effective 2026-11-23"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1140",
+   "rule": "R3",
+   "account": "Owen Price",
+   "kind": "Employee",
+   "dept": "Marketing",
+   "trigger_at": "2026-11-23 14:50",
+   "acted_at": "2026-11-23 14:59",
+   "latency_min": 9,
+   "evidence": [
+    "Breach feed record BF-90359",
+    "Password hash matches the current password"
+   ],
+   "signals": [
+    "Current password found in a breach feed"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1141",
+   "rule": "R1",
+   "account": "Noor Aziz",
+   "kind": "Employee",
+   "dept": "Finance",
+   "trigger_at": "2026-11-24 15:00",
+   "acted_at": "2026-11-24 15:11",
+   "latency_min": 11,
+   "evidence": [
+    "HR ticket HR-4426",
+    "Termination effective 2026-11-24"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1142",
+   "rule": "R2",
+   "account": "Hugo Martin",
+   "kind": "Employee",
+   "dept": "Legal",
+   "trigger_at": "2026-11-25 02:00",
+   "acted_at": "2026-11-25 02:57",
+   "latency_min": 57,
+   "evidence": [
+    "Last sign-in 2026-08-26",
+    "No sign-in for 91 days"
+   ],
+   "signals": [
+    "90-day inactivity threshold met"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1143",
+   "rule": "R4",
+   "account": "contractor-rvega",
+   "kind": "Contractor",
+   "dept": "IT",
+   "trigger_at": "2026-11-26 04:10",
+   "acted_at": "2026-11-26 04:11",
+   "latency_min": 1,
+   "evidence": [
+    "Anomaly score 0.94"
+   ],
+   "signals": [
+    "Sign-in from a country never seen for this account",
+    "Impossible travel: 2 sign-ins 6,800 km apart in 40 minutes",
+    "MFA prompt denied twice before success"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1144",
+   "rule": "R3",
+   "account": "Fatima Noor",
+   "kind": "Employee",
+   "dept": "Customer Support",
+   "trigger_at": "2026-11-27 08:25",
+   "acted_at": "2026-11-27 08:29",
+   "latency_min": 4,
+   "evidence": [
+    "Breach feed record BF-90396",
+    "Password hash matches the current password"
+   ],
+   "signals": [
+    "Current password found in a breach feed"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1145",
+   "rule": "R2",
+   "account": "Kira Nolan",
+   "kind": "Employee",
+   "dept": "Operations",
+   "trigger_at": "2026-11-28 02:00",
+   "acted_at": "2026-11-28 02:53",
+   "latency_min": 53,
+   "evidence": [
+    "Last sign-in 2026-08-29",
+    "No sign-in for 91 days"
+   ],
+   "signals": [
+    "90-day inactivity threshold met"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  },
+  {
+   "id": "GK-1146",
+   "rule": "R1",
+   "account": "Jake Turner",
+   "kind": "Employee",
+   "dept": "Sales",
+   "trigger_at": "2026-11-29 12:35",
+   "acted_at": "2026-11-29 12:50",
+   "latency_min": 15,
+   "evidence": [
+    "HR ticket HR-4427",
+    "Termination effective 2026-11-29"
+   ],
+   "signals": [
+    "Status changed to terminated in the HR system"
+   ],
+   "outcome": "stands",
+   "restore_min": 0,
+   "reversed_by": "",
+   "reason": "",
+   "impact": ""
+  }
+ ],
+ "signals_update": "2026-11-24"
+}

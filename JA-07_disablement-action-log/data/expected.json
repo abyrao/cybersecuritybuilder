@@ -1,0 +1,67 @@
+{
+ "per_rule": {
+  "R1": {
+   "count": 18,
+   "with_why": 18,
+   "reversed": 0,
+   "median_latency_min": 12.5,
+   "wrong_pct": 0.0
+  },
+  "R2": {
+   "count": 12,
+   "with_why": 12,
+   "reversed": 1,
+   "median_latency_min": 53.0,
+   "wrong_pct": 8.3
+  },
+  "R3": {
+   "count": 6,
+   "with_why": 6,
+   "reversed": 0,
+   "median_latency_min": 4.5,
+   "wrong_pct": 0.0
+  },
+  "R4": {
+   "count": 10,
+   "with_why": 1,
+   "reversed": 4,
+   "median_latency_min": 1.0,
+   "wrong_pct": 40.0
+  }
+ },
+ "summary": {
+  "actions": 46,
+  "with_why": 37,
+  "no_why": 9,
+  "with_why_pct": 80.4,
+  "reversed": 5,
+  "reversed_no_why": 4,
+  "wrong_pct_no_why": 44.4,
+  "wrong_pct_explained": 2.7,
+  "disrupted_min": 610,
+  "disrupted_min_no_why": 430,
+  "svc_exec": 3,
+  "svc_exec_reversed": 3,
+  "accounts": 46,
+  "first_id": "GK-1101",
+  "last_id": "GK-1146"
+ },
+ "no_why_ids": [
+  "GK-1107",
+  "GK-1109",
+  "GK-1114",
+  "GK-1119",
+  "GK-1121",
+  "GK-1125",
+  "GK-1127",
+  "GK-1134",
+  "GK-1137"
+ ],
+ "reversed_ids": [
+  "GK-1109",
+  "GK-1111",
+  "GK-1114",
+  "GK-1119",
+  "GK-1125"
+ ]
+}
