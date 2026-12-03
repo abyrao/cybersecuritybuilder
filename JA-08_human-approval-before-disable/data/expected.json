@@ -1,0 +1,65 @@
+{
+ "summary": {
+  "nov_actions": 46,
+  "nov_held": 3,
+  "nov_auto": 43,
+  "nov_held_reversed": 3,
+  "nov_held_true": 0,
+  "nov_min_avoided": 335,
+  "nov_min_remaining": 275,
+  "nov_reversed_remaining": 2,
+  "execs": 18,
+  "services": 41,
+  "services_no_owner": 9,
+  "protected": 59,
+  "queue": 6,
+  "queue_overdue": 2,
+  "queue_compromise": 3,
+  "queue_to_iam": 1,
+  "queue_to_ciso": 2,
+  "queue_to_ceo": 1
+ },
+ "approvers": {
+  "H-01": [
+   "Marcus Lee",
+   "Chris Yoon",
+   15,
+   false
+  ],
+  "H-02": [
+   "Dev Mehta",
+   "Morgan Hale",
+   60,
+   false
+  ],
+  "H-03": [
+   "Marcus Lee",
+   "Chris Yoon",
+   60,
+   false
+  ],
+  "H-04": [
+   "Morgan Hale",
+   null,
+   60,
+   false
+  ],
+  "H-05": [
+   "Chris Yoon",
+   "Dev Mehta",
+   60,
+   true
+  ],
+  "H-06": [
+   "Dev Mehta",
+   "Morgan Hale",
+   15,
+   true
+  ]
+ },
+ "held_ids": [
+  "GK-1109",
+  "GK-1114",
+  "GK-1125"
+ ]
+}
