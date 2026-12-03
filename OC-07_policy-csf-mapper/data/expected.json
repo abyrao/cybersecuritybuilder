@@ -1,0 +1,146 @@
+{
+ "created_by": "Aby Rao",
+ "statements": 49,
+ "policies": 9,
+ "categories": 22,
+ "base": {
+  "GV.OC": "partial",
+  "GV.RM": "full",
+  "GV.RR": "full",
+  "GV.PO": "full",
+  "GV.OV": "partial",
+  "GV.SC": "full",
+  "ID.AM": "full",
+  "ID.RA": "full",
+  "ID.IM": "none",
+  "PR.AA": "full",
+  "PR.AT": "partial",
+  "PR.DS": "full",
+  "PR.PS": "full",
+  "PR.IR": "full",
+  "DE.CM": "full",
+  "DE.AE": "none",
+  "RS.MA": "full",
+  "RS.AN": "full",
+  "RS.CO": "full",
+  "RS.MI": "partial",
+  "RC.RP": "none",
+  "RC.CO": "none"
+ },
+ "base_counts": {
+  "full": 14,
+  "partial": 4,
+  "none": 4
+ },
+ "all_low_accepted_counts": {
+  "full": 15,
+  "partial": 5,
+  "none": 2
+ },
+ "low_suggestions": [
+  "S10|GV.OV",
+  "S15|PR.DS",
+  "S26|GV.SC",
+  "S26|RS.CO",
+  "S32|PR.DS",
+  "S34|GV.OV",
+  "S41|RC.RP",
+  "S49|DE.AE"
+ ],
+ "orphans": [
+  "S17",
+  "S27"
+ ],
+ "stale": [
+  "POL-02",
+  "POL-04",
+  "POL-08"
+ ],
+ "months": {
+  "POL-01": 8,
+  "POL-02": 43,
+  "POL-03": 14,
+  "POL-04": 33,
+  "POL-05": 12,
+  "POL-06": 17,
+  "POL-07": 10,
+  "POL-08": 49,
+  "POL-09": 3
+ },
+ "by_function": {
+  "GV": {
+   "full": 4,
+   "total": 6
+  },
+  "ID": {
+   "full": 2,
+   "total": 3
+  },
+  "PR": {
+   "full": 4,
+   "total": 5
+  },
+  "DE": {
+   "full": 1,
+   "total": 2
+  },
+  "RS": {
+   "full": 3,
+   "total": 4
+  },
+  "RC": {
+   "full": 0,
+   "total": 2
+  }
+ },
+ "per_policy": {
+  "POL-01": [
+   "GV.OC",
+   "GV.OV",
+   "GV.PO",
+   "GV.RM",
+   "GV.RR",
+   "ID.RA"
+  ],
+  "POL-02": [
+   "PR.AA"
+  ],
+  "POL-03": [
+   "ID.AM",
+   "ID.RA",
+   "PR.PS"
+  ],
+  "POL-04": [
+   "DE.CM",
+   "RS.AN",
+   "RS.CO",
+   "RS.MA",
+   "RS.MI"
+  ],
+  "POL-05": [
+   "GV.SC"
+  ],
+  "POL-06": [
+   "ID.AM",
+   "PR.DS"
+  ],
+  "POL-07": [
+   "DE.CM",
+   "ID.RA",
+   "PR.PS"
+  ],
+  "POL-08": [
+   "PR.DS",
+   "PR.IR"
+  ],
+  "POL-09": [
+   "GV.PO",
+   "GV.RR",
+   "GV.SC",
+   "PR.AT",
+   "PR.DS",
+   "PR.PS",
+   "RS.MA"
+  ]
+ }
+}

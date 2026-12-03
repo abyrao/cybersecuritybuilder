@@ -1,0 +1,823 @@
+{
+ "created_by": "Aby Rao",
+ "as_of": "2026-12-02",
+ "stale_months": 24,
+ "framework": "NIST Cybersecurity Framework 2.0 (categories)",
+ "functions": [
+  {
+   "id": "GV",
+   "name": "Govern"
+  },
+  {
+   "id": "ID",
+   "name": "Identify"
+  },
+  {
+   "id": "PR",
+   "name": "Protect"
+  },
+  {
+   "id": "DE",
+   "name": "Detect"
+  },
+  {
+   "id": "RS",
+   "name": "Respond"
+  },
+  {
+   "id": "RC",
+   "name": "Recover"
+  }
+ ],
+ "categories": [
+  {
+   "id": "GV.OC",
+   "name": "Organizational Context"
+  },
+  {
+   "id": "GV.RM",
+   "name": "Risk Management Strategy"
+  },
+  {
+   "id": "GV.RR",
+   "name": "Roles, Responsibilities, and Authorities"
+  },
+  {
+   "id": "GV.PO",
+   "name": "Policy"
+  },
+  {
+   "id": "GV.OV",
+   "name": "Oversight"
+  },
+  {
+   "id": "GV.SC",
+   "name": "Cybersecurity Supply Chain Risk Management"
+  },
+  {
+   "id": "ID.AM",
+   "name": "Asset Management"
+  },
+  {
+   "id": "ID.RA",
+   "name": "Risk Assessment"
+  },
+  {
+   "id": "ID.IM",
+   "name": "Improvement"
+  },
+  {
+   "id": "PR.AA",
+   "name": "Identity Management, Authentication, and Access Control"
+  },
+  {
+   "id": "PR.AT",
+   "name": "Awareness and Training"
+  },
+  {
+   "id": "PR.DS",
+   "name": "Data Security"
+  },
+  {
+   "id": "PR.PS",
+   "name": "Platform Security"
+  },
+  {
+   "id": "PR.IR",
+   "name": "Technology Infrastructure Resilience"
+  },
+  {
+   "id": "DE.CM",
+   "name": "Continuous Monitoring"
+  },
+  {
+   "id": "DE.AE",
+   "name": "Adverse Event Analysis"
+  },
+  {
+   "id": "RS.MA",
+   "name": "Incident Management"
+  },
+  {
+   "id": "RS.AN",
+   "name": "Incident Analysis"
+  },
+  {
+   "id": "RS.CO",
+   "name": "Incident Response Reporting and Communication"
+  },
+  {
+   "id": "RS.MI",
+   "name": "Incident Mitigation"
+  },
+  {
+   "id": "RC.RP",
+   "name": "Incident Recovery Plan Execution"
+  },
+  {
+   "id": "RC.CO",
+   "name": "Incident Recovery Communication"
+  }
+ ],
+ "policies": [
+  {
+   "id": "POL-01",
+   "name": "Information Security Policy",
+   "owner": "Dev Mehta",
+   "reviewed": "2026-03-15",
+   "months": 8
+  },
+  {
+   "id": "POL-02",
+   "name": "Access Control Policy",
+   "owner": "Chris Yoon",
+   "reviewed": "2023-05-02",
+   "months": 43
+  },
+  {
+   "id": "POL-03",
+   "name": "Asset Management Policy",
+   "owner": "Marcus Lee",
+   "reviewed": "2025-09-10",
+   "months": 14
+  },
+  {
+   "id": "POL-04",
+   "name": "Incident Response Policy",
+   "owner": "Nadia Cole",
+   "reviewed": "2024-02-20",
+   "months": 33
+  },
+  {
+   "id": "POL-05",
+   "name": "Vendor Risk Policy",
+   "owner": "Elena Park",
+   "reviewed": "2025-11-04",
+   "months": 12
+  },
+  {
+   "id": "POL-06",
+   "name": "Data Classification and Handling Policy",
+   "owner": "Grace Kim",
+   "reviewed": "2025-06-18",
+   "months": 17
+  },
+  {
+   "id": "POL-07",
+   "name": "Change Management Policy",
+   "owner": "Kenji Mori",
+   "reviewed": "2026-01-12",
+   "months": 10
+  },
+  {
+   "id": "POL-08",
+   "name": "Backup and Recovery Policy",
+   "owner": "Marcus Lee",
+   "reviewed": "2022-10-03",
+   "months": 49
+  },
+  {
+   "id": "POL-09",
+   "name": "AI Acceptable Use Policy v2.1",
+   "owner": "Morgan Hale",
+   "reviewed": "2026-09-01",
+   "months": 3
+  }
+ ],
+ "statements": [
+  {
+   "id": "S01",
+   "policy": "POL-01",
+   "text": "The CISO must report security risk to the board audit committee every quarter.",
+   "modal": "must",
+   "maps": [
+    [
+     "GV.OV",
+     "high"
+    ],
+    [
+     "GV.RR",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S02",
+   "policy": "POL-01",
+   "text": "Security risks must be recorded in the risk register with an owner and a treatment.",
+   "modal": "must",
+   "maps": [
+    [
+     "ID.RA",
+     "high"
+    ],
+    [
+     "GV.RM",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S03",
+   "policy": "POL-01",
+   "text": "Risk appetite must be approved by the executive team each year.",
+   "modal": "must",
+   "maps": [
+    [
+     "GV.RM",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S04",
+   "policy": "POL-01",
+   "text": "Every policy must have a named owner and be reviewed at least every two years.",
+   "modal": "must",
+   "maps": [
+    [
+     "GV.PO",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S05",
+   "policy": "POL-01",
+   "text": "Roles with security duties must be written into job descriptions.",
+   "modal": "must",
+   "maps": [
+    [
+     "GV.RR",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S06",
+   "policy": "POL-01",
+   "text": "Security priorities should reflect the company's mission and legal obligations.",
+   "modal": "should",
+   "maps": [
+    [
+     "GV.OC",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S07",
+   "policy": "POL-02",
+   "text": "Access must be granted on least privilege and approved by the system owner.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.AA",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S08",
+   "policy": "POL-02",
+   "text": "Multi-factor authentication must be used for remote and privileged access.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.AA",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S09",
+   "policy": "POL-02",
+   "text": "Access must be removed within one business day of termination.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.AA",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S10",
+   "policy": "POL-02",
+   "text": "Privileged access must be reviewed every quarter.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.AA",
+     "high"
+    ],
+    [
+     "GV.OV",
+     "low"
+    ]
+   ]
+  },
+  {
+   "id": "S11",
+   "policy": "POL-02",
+   "text": "Shared accounts should not be used.",
+   "modal": "should",
+   "maps": [
+    [
+     "PR.AA",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S12",
+   "policy": "POL-02",
+   "text": "Passwords must be changed every 60 days.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.AA",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S13",
+   "policy": "POL-03",
+   "text": "All hardware and software assets must be recorded in the CMDB with an owner.",
+   "modal": "must",
+   "maps": [
+    [
+     "ID.AM",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S14",
+   "policy": "POL-03",
+   "text": "Assets must be classified by business criticality.",
+   "modal": "must",
+   "maps": [
+    [
+     "ID.AM",
+     "high"
+    ],
+    [
+     "ID.RA",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S15",
+   "policy": "POL-03",
+   "text": "Data flows for systems holding Restricted data must be documented.",
+   "modal": "must",
+   "maps": [
+    [
+     "ID.AM",
+     "high"
+    ],
+    [
+     "PR.DS",
+     "low"
+    ]
+   ]
+  },
+  {
+   "id": "S16",
+   "policy": "POL-03",
+   "text": "Unsupported software must be removed or isolated.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.PS",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S17",
+   "policy": "POL-03",
+   "text": "Fax machines must be kept in locked rooms.",
+   "modal": "must",
+   "maps": []
+  },
+  {
+   "id": "S18",
+   "policy": "POL-04",
+   "text": "Security incidents must be reported to the security operations center within one hour.",
+   "modal": "must",
+   "maps": [
+    [
+     "RS.MA",
+     "high"
+    ],
+    [
+     "RS.CO",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S19",
+   "policy": "POL-04",
+   "text": "The incident commander must classify severity and lead the response.",
+   "modal": "must",
+   "maps": [
+    [
+     "RS.MA",
+     "high"
+    ],
+    [
+     "RS.AN",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S20",
+   "policy": "POL-04",
+   "text": "Incidents must be contained before systems are restored.",
+   "modal": "must",
+   "maps": [
+    [
+     "RS.MI",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S21",
+   "policy": "POL-04",
+   "text": "Evidence should be preserved for investigation.",
+   "modal": "should",
+   "maps": [
+    [
+     "RS.AN",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S22",
+   "policy": "POL-04",
+   "text": "Regulators and customers must be notified as the law requires.",
+   "modal": "must",
+   "maps": [
+    [
+     "RS.CO",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S23",
+   "policy": "POL-04",
+   "text": "Security alerts must be monitored around the clock.",
+   "modal": "must",
+   "maps": [
+    [
+     "DE.CM",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S24",
+   "policy": "POL-05",
+   "text": "New suppliers that handle company data must complete security due diligence before contract.",
+   "modal": "must",
+   "maps": [
+    [
+     "GV.SC",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S25",
+   "policy": "POL-05",
+   "text": "Supplier SOC 2 reports should be reviewed each year.",
+   "modal": "should",
+   "maps": [
+    [
+     "GV.SC",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S26",
+   "policy": "POL-05",
+   "text": "Contracts should include breach notification terms.",
+   "modal": "should",
+   "maps": [
+    [
+     "GV.SC",
+     "low"
+    ],
+    [
+     "RS.CO",
+     "low"
+    ]
+   ]
+  },
+  {
+   "id": "S27",
+   "policy": "POL-05",
+   "text": "Supplier invoices must be approved by two people.",
+   "modal": "must",
+   "maps": []
+  },
+  {
+   "id": "S28",
+   "policy": "POL-06",
+   "text": "Data must be classified as Public, Internal, Confidential, or Restricted.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.DS",
+     "high"
+    ],
+    [
+     "ID.AM",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S29",
+   "policy": "POL-06",
+   "text": "Restricted data must be encrypted at rest and in transit.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.DS",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S30",
+   "policy": "POL-06",
+   "text": "Restricted data must not be emailed outside the company unencrypted.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.DS",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S31",
+   "policy": "POL-06",
+   "text": "Records must be kept for the retention period and then destroyed.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.DS",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S32",
+   "policy": "POL-06",
+   "text": "Printed confidential documents should be shredded.",
+   "modal": "should",
+   "maps": [
+    [
+     "PR.DS",
+     "low"
+    ]
+   ]
+  },
+  {
+   "id": "S33",
+   "policy": "POL-07",
+   "text": "Production changes must be approved before deployment.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.PS",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S34",
+   "policy": "POL-07",
+   "text": "Emergency changes must be reviewed within two business days.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.PS",
+     "high"
+    ],
+    [
+     "GV.OV",
+     "low"
+    ]
+   ]
+  },
+  {
+   "id": "S35",
+   "policy": "POL-07",
+   "text": "Systems must be built from hardened, approved configurations.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.PS",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S36",
+   "policy": "POL-07",
+   "text": "Security patches must be applied within the vulnerability SLA.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.PS",
+     "high"
+    ],
+    [
+     "ID.RA",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S37",
+   "policy": "POL-07",
+   "text": "System logs must be kept for one year.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.PS",
+     "medium"
+    ],
+    [
+     "DE.CM",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S38",
+   "policy": "POL-08",
+   "text": "Backups of critical systems must run daily.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.DS",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S39",
+   "policy": "POL-08",
+   "text": "Backups must be stored offsite.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.DS",
+     "high"
+    ],
+    [
+     "PR.IR",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S40",
+   "policy": "POL-08",
+   "text": "Backup tapes must be rotated weekly.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.DS",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S41",
+   "policy": "POL-08",
+   "text": "Restores should be attempted when data is lost.",
+   "modal": "should",
+   "maps": [
+    [
+     "RC.RP",
+     "low"
+    ]
+   ]
+  },
+  {
+   "id": "S42",
+   "policy": "POL-08",
+   "text": "Critical systems must have redundant power and network.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.IR",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S43",
+   "policy": "POL-09",
+   "text": "Only AI tools on the approved list may be used for company work.",
+   "modal": "should",
+   "maps": [
+    [
+     "PR.PS",
+     "medium"
+    ],
+    [
+     "GV.PO",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S44",
+   "policy": "POL-09",
+   "text": "Restricted data must never be pasted into any AI tool.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.DS",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S45",
+   "policy": "POL-09",
+   "text": "AI-generated output must be reviewed by a person before it's sent to a customer.",
+   "modal": "must",
+   "maps": [
+    [
+     "GV.RR",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S46",
+   "policy": "POL-09",
+   "text": "Employees must complete AI acceptable-use training each year.",
+   "modal": "must",
+   "maps": [
+    [
+     "PR.AT",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S47",
+   "policy": "POL-09",
+   "text": "New AI vendors must go through the AI vendor intake.",
+   "modal": "must",
+   "maps": [
+    [
+     "GV.SC",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": "S48",
+   "policy": "POL-09",
+   "text": "Suspected misuse of AI tools must be reported to security.",
+   "modal": "must",
+   "maps": [
+    [
+     "RS.MA",
+     "medium"
+    ]
+   ]
+  },
+  {
+   "id": "S49",
+   "policy": "POL-09",
+   "text": "Staff must report suspected AI-enabled phishing or deepfakes.",
+   "modal": "must",
+   "maps": [
+    [
+     "DE.AE",
+     "low"
+    ]
+   ]
+  }
+ ]
+}
