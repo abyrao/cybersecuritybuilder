@@ -27,6 +27,7 @@ Each build lives in its own folder, named by build ID. Every prototype runs offl
 | OC-06 | [Vulnerability ticket router: each finding to the team that can fix it, with fix guidance](OC-06_vuln-ticket-router/) | 7 · Graphite & Lime | Prototype built |
 | OC-07 | [Policy-to-NIST CSF 2.0 control mapper](OC-07_policy-csf-mapper/) | 3 · Glacier | Prototype built |
 | OC-08 | [Asset context finder: IP, hostname, or app in; business use, exposure, and supplier out](OC-08_asset-context-finder/) | 5 · Neon Grid | Prototype built |
+| OC-09 | [Risk exception tracker with 90-day expiry reminders](OC-09_risk-exception-tracker/) | 7 · Graphite & Lime | Prototype built |
 | JA-01 | [Shadow AI inventory and response](JA-01_shadow-ai-inventory/) | 1 · Paper & Signal | Prototype built |
 | JA-02 | [AI vendor intake and risk triage](JA-02_ai-vendor-intake/) | 2 · Midnight Ops | Prototype built |
 | JA-03 | [Responsible AI release gate](JA-03_rai-release-gate/) | 7 · Graphite & Lime | Prototype built |

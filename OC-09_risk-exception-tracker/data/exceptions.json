@@ -1,0 +1,961 @@
+{
+ "created_by": "Aby Rao",
+ "as_of": "2026-12-02",
+ "cycle_days": 90,
+ "remind_days": [
+  30,
+  14,
+  7,
+  0
+ ],
+ "approver": "Priya Nair",
+ "people": {
+  "Marcus Lee": {
+   "title": "Infrastructure lead",
+   "active": true
+  },
+  "Dale Whitford": {
+   "title": "Facilities and HR systems manager",
+   "active": false,
+   "left": "2026-08-03"
+  },
+  "Kenji Mori": {
+   "title": "Application engineering manager",
+   "active": true
+  },
+  "Daniel Cho": {
+   "title": "Data platform lead",
+   "active": true
+  },
+  "Felix Wagner": {
+   "title": "Endpoint engineering lead",
+   "active": true
+  },
+  "Ruth Adler": {
+   "title": "Finance systems manager",
+   "active": true
+  },
+  "Owen Price": {
+   "title": "Web lead, Marketing",
+   "active": true
+  },
+  "Kira Nolan": {
+   "title": "Retail operations manager",
+   "active": true
+  },
+  "Hugo Lam": {
+   "title": "Plant systems engineer",
+   "active": true
+  },
+  "Jordan Ellis": {
+   "title": "HR systems partner",
+   "active": true
+  },
+  "Ana Silva": {
+   "title": "Video production lead",
+   "active": true
+  },
+  "Ivy Chen": {
+   "title": "Support operations lead",
+   "active": true
+  },
+  "Leo Grant": {
+   "title": "Developer platform lead",
+   "active": true
+  }
+ },
+ "exceptions": [
+  {
+   "id": "EX-301",
+   "title": "Legacy SSH ciphers for the PayCadence payroll transfer",
+   "system": "PAY-SFTP-01",
+   "category": "Encryption",
+   "risk": "High",
+   "owner": "Marcus Lee",
+   "approver": "Priya Nair",
+   "opened": "2025-09-28",
+   "renewals": 4,
+   "expiry": "2026-12-22",
+   "days_left": 20,
+   "age_days": 430,
+   "status": "soon",
+   "compensating": "Source IP allow-list; file-level PGP",
+   "reminders": [
+    {
+     "date": "2026-11-22",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Marcus Lee",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-302",
+   "title": "Windows Server 2012 R2 on HR kiosks",
+   "system": "HR-KIOSK-02",
+   "category": "Patching",
+   "risk": "High",
+   "owner": "Dale Whitford",
+   "approver": "Priya Nair",
+   "opened": "2026-02-05",
+   "renewals": 2,
+   "expiry": "2026-11-02",
+   "days_left": -30,
+   "age_days": 300,
+   "status": "expired",
+   "compensating": "Kiosk VLAN, no internet",
+   "reminders": [
+    {
+     "date": "2026-10-03",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Dale Whitford",
+     "delivered": false
+    },
+    {
+     "date": "2026-10-19",
+     "kind": "owner",
+     "label": "14 days before expiry",
+     "to": "Dale Whitford",
+     "delivered": false
+    },
+    {
+     "date": "2026-10-26",
+     "kind": "owner",
+     "label": "7 days before expiry",
+     "to": "Dale Whitford",
+     "delivered": false
+    },
+    {
+     "date": "2026-11-02",
+     "kind": "owner",
+     "label": "Expiry day",
+     "to": "Dale Whitford",
+     "delivered": false
+    },
+    {
+     "date": "2026-11-09",
+     "kind": "escalation",
+     "label": "Escalation, week 1 after expiry",
+     "to": "Priya Nair",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-16",
+     "kind": "escalation",
+     "label": "Escalation, week 2 after expiry",
+     "to": "Priya Nair",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "escalation",
+     "label": "Escalation, week 3 after expiry",
+     "to": "Priya Nair",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-30",
+     "kind": "escalation",
+     "label": "Escalation, week 4 after expiry",
+     "to": "Priya Nair",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-303",
+   "title": "No MFA on the HVAC vendor's support account",
+   "system": "FAC-BMS-01",
+   "category": "Access",
+   "risk": "High",
+   "owner": "Dale Whitford",
+   "approver": "Priya Nair",
+   "opened": "2026-05-16",
+   "renewals": 1,
+   "expiry": "2026-11-12",
+   "days_left": -20,
+   "age_days": 200,
+   "status": "expired",
+   "compensating": "Account enabled on request only",
+   "reminders": [
+    {
+     "date": "2026-10-13",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Dale Whitford",
+     "delivered": false
+    },
+    {
+     "date": "2026-10-29",
+     "kind": "owner",
+     "label": "14 days before expiry",
+     "to": "Dale Whitford",
+     "delivered": false
+    },
+    {
+     "date": "2026-11-05",
+     "kind": "owner",
+     "label": "7 days before expiry",
+     "to": "Dale Whitford",
+     "delivered": false
+    },
+    {
+     "date": "2026-11-12",
+     "kind": "owner",
+     "label": "Expiry day",
+     "to": "Dale Whitford",
+     "delivered": false
+    },
+    {
+     "date": "2026-11-19",
+     "kind": "escalation",
+     "label": "Escalation, week 1 after expiry",
+     "to": "Priya Nair",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-26",
+     "kind": "escalation",
+     "label": "Escalation, week 2 after expiry",
+     "to": "Priya Nair",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-304",
+   "title": "Shared admin account on the lab firewall",
+   "system": "LAB-FW-01",
+   "category": "Access",
+   "risk": "Medium",
+   "owner": "Dale Whitford",
+   "approver": "Priya Nair",
+   "opened": "2026-07-05",
+   "renewals": 1,
+   "expiry": "2027-01-01",
+   "days_left": 30,
+   "age_days": 150,
+   "status": "soon",
+   "compensating": "Password in the vault, rotated monthly",
+   "reminders": [
+    {
+     "date": "2026-12-02",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Dale Whitford",
+     "delivered": false
+    }
+   ]
+  },
+  {
+   "id": "EX-305",
+   "title": "30-day log retention on the marketing site",
+   "system": "MKT-WEB-01",
+   "category": "Logging",
+   "risk": "Low",
+   "owner": "Dale Whitford",
+   "approver": "Priya Nair",
+   "opened": "2026-08-29",
+   "renewals": 0,
+   "expiry": "2026-11-27",
+   "days_left": -5,
+   "age_days": 95,
+   "status": "expired",
+   "compensating": "",
+   "reminders": [
+    {
+     "date": "2026-10-28",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Dale Whitford",
+     "delivered": false
+    },
+    {
+     "date": "2026-11-13",
+     "kind": "owner",
+     "label": "14 days before expiry",
+     "to": "Dale Whitford",
+     "delivered": false
+    },
+    {
+     "date": "2026-11-20",
+     "kind": "owner",
+     "label": "7 days before expiry",
+     "to": "Dale Whitford",
+     "delivered": false
+    },
+    {
+     "date": "2026-11-27",
+     "kind": "owner",
+     "label": "Expiry day",
+     "to": "Dale Whitford",
+     "delivered": false
+    }
+   ]
+  },
+  {
+   "id": "EX-306",
+   "title": "Java 8 on the billing batch server",
+   "system": "BILL-BATCH-03",
+   "category": "Patching",
+   "risk": "High",
+   "owner": "Kenji Mori",
+   "approver": "Priya Nair",
+   "opened": "2025-11-17",
+   "renewals": 3,
+   "expiry": "2026-11-12",
+   "days_left": -20,
+   "age_days": 380,
+   "status": "expired",
+   "compensating": "No inbound internet; host firewall",
+   "reminders": [
+    {
+     "date": "2026-10-13",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Kenji Mori",
+     "delivered": true
+    },
+    {
+     "date": "2026-10-29",
+     "kind": "owner",
+     "label": "14 days before expiry",
+     "to": "Kenji Mori",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-05",
+     "kind": "owner",
+     "label": "7 days before expiry",
+     "to": "Kenji Mori",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-12",
+     "kind": "owner",
+     "label": "Expiry day",
+     "to": "Kenji Mori",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-19",
+     "kind": "escalation",
+     "label": "Escalation, week 1 after expiry",
+     "to": "Priya Nair",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-26",
+     "kind": "escalation",
+     "label": "Escalation, week 2 after expiry",
+     "to": "Priya Nair",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-307",
+   "title": "Delayed CVE patch on the VPN gateway",
+   "system": "VPN-GW-02",
+   "category": "Patching",
+   "risk": "High",
+   "owner": "Marcus Lee",
+   "approver": "Priya Nair",
+   "opened": "2026-10-03",
+   "renewals": 0,
+   "expiry": "2027-01-01",
+   "days_left": 30,
+   "age_days": 60,
+   "status": "soon",
+   "compensating": "Vulnerable feature turned off",
+   "reminders": [
+    {
+     "date": "2026-12-02",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Marcus Lee",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-308",
+   "title": "TLS 1.0 for a legacy partner API",
+   "system": "API-PARTNER-01",
+   "category": "Encryption",
+   "risk": "Medium",
+   "owner": "Kenji Mori",
+   "approver": "Priya Nair",
+   "opened": "2026-01-06",
+   "renewals": 3,
+   "expiry": "2027-01-01",
+   "days_left": 30,
+   "age_days": 330,
+   "status": "soon",
+   "compensating": "Partner IP allow-list",
+   "reminders": [
+    {
+     "date": "2026-12-02",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Kenji Mori",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-309",
+   "title": "Local admin rights for finance analysts",
+   "system": "FIN-WS (group)",
+   "category": "Endpoint",
+   "risk": "Medium",
+   "owner": "Ruth Adler",
+   "approver": "Priya Nair",
+   "opened": "2026-08-04",
+   "renewals": 1,
+   "expiry": "2027-01-31",
+   "days_left": 60,
+   "age_days": 120,
+   "status": "ok",
+   "compensating": "EDR in block mode",
+   "reminders": []
+  },
+  {
+   "id": "EX-310",
+   "title": "Open SMB from the data warehouse to reporting",
+   "system": "DW-01",
+   "category": "Network",
+   "risk": "Medium",
+   "owner": "Daniel Cho",
+   "approver": "Priya Nair",
+   "opened": "2026-10-23",
+   "renewals": 0,
+   "expiry": "2027-01-21",
+   "days_left": 50,
+   "age_days": 40,
+   "status": "ok",
+   "compensating": "Restricted to two hosts",
+   "reminders": []
+  },
+  {
+   "id": "EX-311",
+   "title": "EDR excluded on CAD workstations",
+   "system": "ENG-CAD (group)",
+   "category": "Endpoint",
+   "risk": "Medium",
+   "owner": "Felix Wagner",
+   "approver": "Priya Nair",
+   "opened": "2026-09-08",
+   "renewals": 0,
+   "expiry": "2026-12-07",
+   "days_left": 5,
+   "age_days": 85,
+   "status": "due",
+   "compensating": "Application allow-listing",
+   "reminders": [
+    {
+     "date": "2026-11-07",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Felix Wagner",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "owner",
+     "label": "14 days before expiry",
+     "to": "Felix Wagner",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-30",
+     "kind": "owner",
+     "label": "7 days before expiry",
+     "to": "Felix Wagner",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-312",
+   "title": "Unsupported Oracle 11g for the ERP",
+   "system": "ERP-DB-01",
+   "category": "Patching",
+   "risk": "High",
+   "owner": "Daniel Cho",
+   "approver": "Priya Nair",
+   "opened": "2025-07-20",
+   "renewals": 5,
+   "expiry": "2027-01-11",
+   "days_left": 40,
+   "age_days": 500,
+   "status": "ok",
+   "compensating": "Database firewall; quarterly access review",
+   "reminders": []
+  },
+  {
+   "id": "EX-313",
+   "title": "Public read on the docs site bucket",
+   "system": "DOCS-CDN-01",
+   "category": "Network",
+   "risk": "Low",
+   "owner": "Owen Price",
+   "approver": "Priya Nair",
+   "opened": "2026-11-22",
+   "renewals": 0,
+   "expiry": "2027-02-20",
+   "days_left": 80,
+   "age_days": 10,
+   "status": "ok",
+   "compensating": "Public content only, checked weekly",
+   "reminders": []
+  },
+  {
+   "id": "EX-314",
+   "title": "Service account password never expires",
+   "system": "svc-backup",
+   "category": "Access",
+   "risk": "Medium",
+   "owner": "Marcus Lee",
+   "approver": "Priya Nair",
+   "opened": "2026-03-27",
+   "renewals": 2,
+   "expiry": "2026-12-22",
+   "days_left": 20,
+   "age_days": 250,
+   "status": "soon",
+   "compensating": "Interactive sign-in blocked",
+   "reminders": [
+    {
+     "date": "2026-11-22",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Marcus Lee",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-315",
+   "title": "No disk encryption on store tablets",
+   "system": "RET-TAB (group)",
+   "category": "Encryption",
+   "risk": "Medium",
+   "owner": "Kira Nolan",
+   "approver": "Priya Nair",
+   "opened": "2026-09-05",
+   "renewals": 0,
+   "expiry": "2026-12-04",
+   "days_left": 2,
+   "age_days": 88,
+   "status": "due",
+   "compensating": "Remote wipe enabled",
+   "reminders": [
+    {
+     "date": "2026-11-04",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Kira Nolan",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-20",
+     "kind": "owner",
+     "label": "14 days before expiry",
+     "to": "Kira Nolan",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-27",
+     "kind": "owner",
+     "label": "7 days before expiry",
+     "to": "Kira Nolan",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-316",
+   "title": "Plant network syslog not forwarded",
+   "system": "OT-SW-04",
+   "category": "Logging",
+   "risk": "Medium",
+   "owner": "Hugo Lam",
+   "approver": "Priya Nair",
+   "opened": "2026-06-10",
+   "renewals": 1,
+   "expiry": "2026-12-07",
+   "days_left": 5,
+   "age_days": 175,
+   "status": "due",
+   "compensating": "Local logs kept 14 days",
+   "reminders": [
+    {
+     "date": "2026-11-07",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Hugo Lam",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "owner",
+     "label": "14 days before expiry",
+     "to": "Hugo Lam",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-30",
+     "kind": "owner",
+     "label": "7 days before expiry",
+     "to": "Hugo Lam",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-317",
+   "title": "Delayed Citrix gateway patch",
+   "system": "CTX-01",
+   "category": "Patching",
+   "risk": "High",
+   "owner": "Marcus Lee",
+   "approver": "Priya Nair",
+   "opened": "2026-08-24",
+   "renewals": 0,
+   "expiry": "2026-11-22",
+   "days_left": -10,
+   "age_days": 100,
+   "status": "expired",
+   "compensating": "WAF rule for the known exploit",
+   "reminders": [
+    {
+     "date": "2026-10-23",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Marcus Lee",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-08",
+     "kind": "owner",
+     "label": "14 days before expiry",
+     "to": "Marcus Lee",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-15",
+     "kind": "owner",
+     "label": "7 days before expiry",
+     "to": "Marcus Lee",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-22",
+     "kind": "owner",
+     "label": "Expiry day",
+     "to": "Marcus Lee",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-29",
+     "kind": "escalation",
+     "label": "Escalation, week 1 after expiry",
+     "to": "Priya Nair",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-318",
+   "title": "Weak password policy on the legacy HR app",
+   "system": "HR-LEGACY-01",
+   "category": "Access",
+   "risk": "Medium",
+   "owner": "Jordan Ellis",
+   "approver": "Priya Nair",
+   "opened": "2026-05-16",
+   "renewals": 2,
+   "expiry": "2027-02-10",
+   "days_left": 70,
+   "age_days": 200,
+   "status": "ok",
+   "compensating": "Behind SSO for most users",
+   "reminders": []
+  },
+  {
+   "id": "EX-319",
+   "title": "Any-any firewall rule for a data center migration",
+   "system": "DC-FW-02",
+   "category": "Network",
+   "risk": "High",
+   "owner": "Marcus Lee",
+   "approver": "Priya Nair",
+   "opened": "2026-07-15",
+   "renewals": 1,
+   "expiry": "2027-01-11",
+   "days_left": 40,
+   "age_days": 140,
+   "status": "ok",
+   "compensating": "Rule logged and reviewed weekly",
+   "reminders": []
+  },
+  {
+   "id": "EX-320",
+   "title": "USB storage allowed for the video team",
+   "system": "MKT-VID (group)",
+   "category": "Endpoint",
+   "risk": "Low",
+   "owner": "Ana Silva",
+   "approver": "Priya Nair",
+   "opened": "2026-11-02",
+   "renewals": 0,
+   "expiry": "2027-01-31",
+   "days_left": 60,
+   "age_days": 30,
+   "status": "ok",
+   "compensating": "Encrypted drives issued",
+   "reminders": []
+  },
+  {
+   "id": "EX-321",
+   "title": "Printer firmware behind on patches",
+   "system": "PRN (fleet)",
+   "category": "Patching",
+   "risk": "Low",
+   "owner": "Hugo Lam",
+   "approver": "Priya Nair",
+   "opened": "2026-03-07",
+   "renewals": 2,
+   "expiry": "2026-12-02",
+   "days_left": 0,
+   "age_days": 270,
+   "status": "due",
+   "compensating": "Printer VLAN",
+   "reminders": [
+    {
+     "date": "2026-11-02",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Hugo Lam",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-18",
+     "kind": "owner",
+     "label": "14 days before expiry",
+     "to": "Hugo Lam",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-25",
+     "kind": "owner",
+     "label": "7 days before expiry",
+     "to": "Hugo Lam",
+     "delivered": true
+    },
+    {
+     "date": "2026-12-02",
+     "kind": "owner",
+     "label": "Expiry day",
+     "to": "Hugo Lam",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-322",
+   "title": "No WAF on the careers site",
+   "system": "HR-CAREERS",
+   "category": "Network",
+   "risk": "Medium",
+   "owner": "Jordan Ellis",
+   "approver": "Priya Nair",
+   "opened": "2026-09-23",
+   "renewals": 0,
+   "expiry": "2026-12-22",
+   "days_left": 20,
+   "age_days": 70,
+   "status": "soon",
+   "compensating": "Static pages only",
+   "reminders": [
+    {
+     "date": "2026-11-22",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Jordan Ellis",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-323",
+   "title": "Device management console exposed to the internet",
+   "system": "MDM-01",
+   "category": "Network",
+   "risk": "High",
+   "owner": "Felix Wagner",
+   "approver": "Priya Nair",
+   "opened": "2026-09-01",
+   "renewals": 0,
+   "expiry": "2026-11-30",
+   "days_left": -2,
+   "age_days": 92,
+   "status": "expired",
+   "compensating": "Admin MFA",
+   "reminders": [
+    {
+     "date": "2026-10-31",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Felix Wagner",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-16",
+     "kind": "owner",
+     "label": "14 days before expiry",
+     "to": "Felix Wagner",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-23",
+     "kind": "owner",
+     "label": "7 days before expiry",
+     "to": "Felix Wagner",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-30",
+     "kind": "owner",
+     "label": "Expiry day",
+     "to": "Felix Wagner",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-324",
+   "title": "Shared support mailbox without MFA",
+   "system": "support@",
+   "category": "Access",
+   "risk": "Medium",
+   "owner": "Ivy Chen",
+   "approver": "Priya Nair",
+   "opened": "2026-10-18",
+   "renewals": 0,
+   "expiry": "2027-01-16",
+   "days_left": 45,
+   "age_days": 45,
+   "status": "ok",
+   "compensating": "Conditional access by location",
+   "reminders": []
+  },
+  {
+   "id": "EX-325",
+   "title": "Audit logging off on a development database",
+   "system": "DEV-DB-02",
+   "category": "Logging",
+   "risk": "Low",
+   "owner": "Leo Grant",
+   "approver": "Priya Nair",
+   "opened": "2026-05-26",
+   "renewals": 1,
+   "expiry": "2026-11-22",
+   "days_left": -10,
+   "age_days": 190,
+   "status": "expired",
+   "compensating": "No production data",
+   "reminders": [
+    {
+     "date": "2026-10-23",
+     "kind": "owner",
+     "label": "30 days before expiry",
+     "to": "Leo Grant",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-08",
+     "kind": "owner",
+     "label": "14 days before expiry",
+     "to": "Leo Grant",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-15",
+     "kind": "owner",
+     "label": "7 days before expiry",
+     "to": "Leo Grant",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-22",
+     "kind": "owner",
+     "label": "Expiry day",
+     "to": "Leo Grant",
+     "delivered": true
+    },
+    {
+     "date": "2026-11-29",
+     "kind": "escalation",
+     "label": "Escalation, week 1 after expiry",
+     "to": "Priya Nair",
+     "delivered": true
+    }
+   ]
+  },
+  {
+   "id": "EX-326",
+   "title": "Vendor VPN without a device check",
+   "system": "VPN-VENDOR",
+   "category": "Access",
+   "risk": "High",
+   "owner": "Kenji Mori",
+   "approver": "Priya Nair",
+   "opened": "2026-11-17",
+   "renewals": 0,
+   "expiry": "2027-02-15",
+   "days_left": 75,
+   "age_days": 15,
+   "status": "ok",
+   "compensating": "Vendor accounts time-boxed",
+   "reminders": []
+  },
+  {
+   "id": "EX-327",
+   "title": "Legacy FTP for bank lockbox files",
+   "system": "FIN-FTP-01",
+   "category": "Encryption",
+   "risk": "High",
+   "owner": "Ruth Adler",
+   "approver": "Priya Nair",
+   "opened": "2025-10-28",
+   "renewals": 4,
+   "expiry": "2027-01-21",
+   "days_left": 50,
+   "age_days": 400,
+   "status": "ok",
+   "compensating": "Dedicated line to the bank",
+   "reminders": []
+  },
+  {
+   "id": "EX-328",
+   "title": "Delayed kernel patch on build servers",
+   "system": "BUILD (fleet)",
+   "category": "Patching",
+   "risk": "Medium",
+   "owner": "Felix Wagner",
+   "approver": "Priya Nair",
+   "opened": "2026-10-13",
+   "renewals": 0,
+   "expiry": "2027-01-11",
+   "days_left": 40,
+   "age_days": 50,
+   "status": "ok",
+   "compensating": "No inbound internet",
+   "reminders": []
+  }
+ ]
+}
